@@ -30,7 +30,8 @@
             "Gecikme cezası",
             "Ödeme planı",
             "Garanti süreleri"
-          ]
+          ],
+          "img": "montaj-960.webp"
         },
         {
           "sablon": "liste",
@@ -85,8 +86,7 @@
         {
           "t": 3.0,
           "tur": "video",
-          "h": "Tek başınıza <em>hayır.</em>",
-          "p": "Ruhsata tüm hissedarların noter onayı gerekir."
+          "h": "Tek başınıza <em>hayır.</em>"
         },
         {
           "t": 8.16,
@@ -120,7 +120,38 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.78,
+          "Hisseli tarlaya ev yapılır mı?"
+        ],
+        [
+          2.22,
+          3.42,
+          "Tek başınıza hayır."
+        ],
+        [
+          4.08,
+          5.76,
+          "Ruhsat için tüm hissedarların"
+        ],
+        [
+          5.76,
+          7.7,
+          "noterden yazılı onayı gerekir."
+        ],
+        [
+          8.16,
+          10.14,
+          "Haziran'dan beri izinsiz yapıya"
+        ],
+        [
+          10.14,
+          11.94,
+          "elektrik ve su da bağlanmıyor."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-11-29-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
