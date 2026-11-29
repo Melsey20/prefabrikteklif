@@ -1,0 +1,77 @@
+{
+  "tarih": "2026-11-29",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Konteyner ev fiyatları 2026: 20, 30 ve 40 m² konteyner ev kaça çıkar? Kaba hesabı tek kartta topladık 👇\n\n23 Kasım 2026 itibarıyla listemizde konteyner evde m² ortancası 8.929 TL. Kaba hesapla 20 m² yaklaşık 179.000 TL, 30 m² yaklaşık 268.000 TL, 40 m² yaklaşık 357.000 TL; en ucuz model 67.000 TL'den başlıyor. Teklifte KDV, nakliye ve temelin dahil olup olmadığını mutlaka sorun.\n\nPrefabrikTeklif konteyner ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² düşünüyorsunuz?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #konteynerevfiyatları #konteynerevmodelleri #prefabrikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "Konteyner ev<br><em>kaça çıkar?</em>",
+          "boy": 92,
+          "p": "20, 30 ve 40 m² için kaba hesap. Kaydırın.",
+          "img": "konteyner-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "m²'ye göre <em>kaba hesap</em>",
+          "boy": 84,
+          "p": "m² × ortanca 8.929 TL · 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "20 m²",
+              "Yaklaşık 179.000 TL"
+            ],
+            [
+              "30 m²",
+              "Yaklaşık 268.000 TL"
+            ],
+            [
+              "40 m²",
+              "Yaklaşık 357.000 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 4",
+          "h": "Listemizde <em>konteyner ev</em>",
+          "boy": 84,
+          "p": "Teklifte sorun: KDV, nakliye ve temel dahil mi?",
+          "maddeler": [
+            [
+              "En ucuz model",
+              "67.000 TL'den"
+            ],
+            [
+              "Ortanca fiyat",
+              "259.500 TL"
+            ],
+            [
+              "Fiyatlı model",
+              "80 model"
+            ]
+          ]
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
+          "p": "Ölçünüzü yazın; teklifler 48 saatte gelsin.",
+          "img": "konteyner-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
