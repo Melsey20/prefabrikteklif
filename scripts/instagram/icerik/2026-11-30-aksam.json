@@ -6,14 +6,14 @@
     {
       "ad": "A",
       "aciklama": "Prefabrik ev satan firmalar: panelimizde fiyat bekleyen müşteriler var, talepler fiyatınızı bekliyor 👇\n\nPrefabrikTeklif'te talep il, ev tipi, m², oda sayısı, bütçe, arsa durumu ve başlama zamanıyla firma paneline gelir; size yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden talep düşer. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz üyelik; vergi levhası yeter, kart bilgisi istenmez, komisyon yok.\n\nPrefabrikTeklif ev arayanların sorularını yanıtlar, fiyatları karşılaştırır ve talepleri doğru firmalara getirir.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikevfirmaları #prefabrikevüreticisi #çelikevfirmaları #prefabrikev",
-      "alt_text": "Üstte: Prefabrik satan firmalara. Başlık: Talepler panelde fiyatınızı bekliyor. Altında: Panelimizde fiyat bekleyen müşteriler var; ilk 50 firmaya 1 ay ücretsiz. Mavi gökyüzü altında modern bir çelik evin temsilî fotoğrafı; altta PrefabrikTeklif logosu ve prefabrikteklif.com.tr/firmalar-icin adresi.",
+      "alt_text": "Üstte: Prefabrik satan firmalara. Başlık: Talepler panelde fiyatınızı bekliyor. Altında: Fiyat bekleyen müşteriler var. İlk 50 firmaya 1 ay ücretsiz. Mavi gökyüzü altında modern bir çelik evin temsilî fotoğrafı; altta PrefabrikTeklif logosu ve prefabrikteklif.com.tr/firmalar-icin adresi.",
       "kartlar": [
         {
           "sablon": "kapak",
           "etiket": "Prefabrik satan firmalara",
           "h": "Talepler panelde<br><em>fiyatınızı bekliyor.</em>",
           "boy": 88,
-          "p": "Panelimizde fiyat bekleyen müşteriler var; ilk 50 firmaya 1 ay ücretsiz.",
+          "p": "Fiyat bekleyen müşteriler var. İlk 50 firmaya 1&nbsp;ay ücretsiz.",
           "img": "celik-c-960.webp",
           "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
           "alt_sag": "Başvuru →"
@@ -29,7 +29,7 @@
         {
           "t": 0,
           "tur": "video",
-          "h": "Tiny house'u B ehliyetle<br><em>çekebilir misiniz?</em>"
+          "h": "Tiny house'u<br>B ehliyetle<br><em>çekebilir misiniz?</em>"
         },
         {
           "t": 3.08,
@@ -39,7 +39,7 @@
         {
           "t": 8.38,
           "tur": "sayi",
-          "h": "Çoğu tiny house'a <em>BE gerekir</em>",
+          "h": "Çoğu tiny house'a<br><em>BE gerekir.</em>",
           "n": 3500,
           "birim": "kg'a kadar · BE sınırı"
         },
@@ -106,7 +106,7 @@
         {
           "t": 0,
           "tur": "foto",
-          "h": "Tiny house ya da bungalov<br><em>mu üretiyorsunuz?</em>",
+          "h": "Tiny house ya da<br>bungalov mu<br><em>üretiyorsunuz?</em>",
           "img": "bungalov-c-960.webp"
         },
         {
