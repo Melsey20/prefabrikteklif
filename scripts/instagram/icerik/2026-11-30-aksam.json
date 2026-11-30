@@ -32,24 +32,24 @@
           "h": "Tiny house'u B ehliyetle<br><em>çekebilir misiniz?</em>"
         },
         {
-          "t": 3.0,
+          "t": 3.08,
           "tur": "video",
           "h": "Çoğu zaman hayır:<br><em>B'de sınır 750 kg.</em>"
         },
         {
-          "t": 8.0,
+          "t": 8.38,
           "tur": "sayi",
           "h": "Çoğu tiny house'a <em>BE gerekir</em>",
           "n": 3500,
           "birim": "kg'a kadar · BE sınırı"
         },
         {
-          "t": 12.0,
+          "t": 13.86,
           "tur": "son",
           "h": "Kendiniz mi<br><em>çekeceksiniz?</em>"
         }
       ],
-      "sure": 16.0,
+      "sure": 18.14,
       "video": {
         "klipler": [
           {
@@ -60,12 +60,38 @@
           {
             "kaynak": "https://videos.pexels.com/video-files/29810975/12806184_1080_1920_30fps.mp4",
             "bas": 0,
-            "bit": 7
+            "bit": 7.5
           }
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.6,
+          "Tiny house'u B ehliyetle"
+        ],
+        [
+          1.6,
+          2.9,
+          "çekebilir misiniz?"
+        ],
+        [
+          3.08,
+          4.3,
+          "Çoğu zaman hayır."
+        ],
+        [
+          4.42,
+          6.3,
+          "B ehliyet yalnız 750"
+        ],
+        [
+          6.3,
+          8.2,
+          "kiloya kadar çeker."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-11-30-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
@@ -84,13 +110,13 @@
           "img": "bungalov-c-960.webp"
         },
         {
-          "t": 3.0,
+          "t": 3.18,
           "tur": "foto",
           "h": "Panelde fiyat bekleyen<br><em>müşteriler var.</em>",
           "img": "ahsap-b-960.webp"
         },
         {
-          "t": 6.2,
+          "t": 6.6,
           "tur": "liste",
           "h": "Talepler <em>panelinize gelir</em>",
           "ikon": "✓",
@@ -101,7 +127,7 @@
           ]
         },
         {
-          "t": 11.0,
+          "t": 12.62,
           "tur": "sayi",
           "h": "İlk 50 firmaya",
           "n": 1,
@@ -112,12 +138,12 @@
           ]
         },
         {
-          "t": 16.0,
+          "t": 18.6,
           "tur": "son",
           "h": "Başvuru bağlantısı<br><em>profilde.</em>"
         }
       ],
-      "sure": 19.5,
+      "sure": 21.68,
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-11-30-aksam-2.mp3",
       "ses": {
         "kaynak": "elevenlabs",
