@@ -113,9 +113,12 @@ document.querySelectorAll<HTMLElement>('[data-slider]').forEach((s) => {
 // ---- Çerez onayı + Google Analytics 4 (ölçüm kimliği Firebase'den gelir) ----
 declare global { interface Window { dataLayer: unknown[]; gtag?: (...a: unknown[]) => void } }
 async function gaYukle() {
+  // Yalnızca canlı sitede ölç (yerel/test sunucuları istatistiği kirletmesin)
+  if (!/(^|\.)prefabrikteklif\.com\.tr$/.test(location.hostname)) return;
   try {
-    const cfg = await (await fetch('/__/firebase/init.json')).json();
-    const id = cfg.measurementId; if (!id) return;
+    // Ölçüm kimliği sabit: Firebase'in init.json'u kimliği olmayan web uygulamasını döndürünce (13 Kasım) Analytics hiç yüklenmiyordu
+    const cfg = await fetch('/__/firebase/init.json').then((r) => r.json()).catch(() => ({}));
+    const id = cfg.measurementId || 'G-YVB2XJGJES';
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
