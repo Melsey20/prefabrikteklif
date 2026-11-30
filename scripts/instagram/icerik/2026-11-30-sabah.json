@@ -1,0 +1,90 @@
+{
+  "tarih": "2026-11-30",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev fiyatları 2026: 60, 80 ve 100 m² prefabrik ev kaça çıkar? Kaba hesabı tek karuselde topladık 👇\n\n23 Kasım 2026 itibarıyla listemizde prefabrik ev 225.000 TL'den başlıyor; ortanca fiyat 835.000 TL, m² ortancası 10.000 TL. Kaba hesapla 60 m² yaklaşık 600.000 TL, 80 m² yaklaşık 800.000 TL, 100 m² yaklaşık 1.000.000 TL. Panel ve yalıtım kalınlığı, doğrama tipi ve kaba/anahtar teslim farkı fiyatı değiştirir; temel ve nakliyeyi ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² ev arıyorsunuz?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #prefabrikevmodelleri #anahtarteslimprefabrikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "Prefabrik ev fiyatları<br><em>m²'ye göre kaç TL?</em>",
+          "boy": 88,
+          "p": "60, 80 ve 100 m² için kaba hesap. Kaydırın.",
+          "img": "prefabrik-c-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "Listemizde <em>prefabrik ev</em>",
+          "boy": 84,
+          "p": "23 Kasım 2026 itibarıyla listemizde; 343 fiyatlı model.",
+          "maddeler": [
+            [
+              "En ucuz model",
+              "225.000 TL'den"
+            ],
+            [
+              "Ortanca fiyat",
+              "835.000 TL"
+            ],
+            [
+              "m² ortancası",
+              "10.000 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "m²'ye göre <em>kaba hesap</em>",
+          "boy": 84,
+          "p": "m² × ortanca 10.000 TL. Temel ve nakliyeyi ayrıca sorun.",
+          "maddeler": [
+            [
+              "60 m²",
+              "Yaklaşık 600.000 TL"
+            ],
+            [
+              "80 m²",
+              "Yaklaşık 800.000 TL"
+            ],
+            [
+              "100 m²",
+              "Yaklaşık 1.000.000 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Fiyatı değiştiren <em>4 kalem</em>",
+          "p": "Aynı kapsamla gelen teklifler kıyaslanır.",
+          "maddeler": [
+            "Panel kalınlığı",
+            "Yalıtım kalınlığı",
+            "Doğrama tipi",
+            "Kaba / anahtar teslim"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "60 mı, 100 mü?<br><em>Yoruma yazın.</em>",
+          "p": "İl ve m² yazın; teklifler 48 saatte gelsin.",
+          "img": "hero-1344.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
