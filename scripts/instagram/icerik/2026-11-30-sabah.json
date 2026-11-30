@@ -89,7 +89,7 @@
   "reels": [],
   "yayin": {
     "hesap": "17841474767654199",
-    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "durum": "yayında (Meta Graph API): 2/2 öğe yayınlandı",
     "medya": {
       "tasarim": [
         "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/8fa8adda-3d38-4712-af1e-4f67c4582cc0.jpg",
@@ -105,6 +105,10 @@
       "tasarim": {
         "id": "18082624343758596",
         "zaman": "2026-11-30 10:00"
+      },
+      "story": {
+        "id": "18021313016956191",
+        "zaman": "2026-11-30 10:45"
       }
     }
   }
