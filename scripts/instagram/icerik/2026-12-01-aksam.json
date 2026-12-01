@@ -1,194 +1,200 @@
 {
- "tarih": "2026-12-01",
- "slot": "aksam",
- "saat": "19:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Tiny house kaç m² olmalı? Tiny house ölçüleri: kişi sayısına göre m² ve yoldaki 2,55 m sınırı 👇\n\nTek kişi için 15–20 m², iki kişi için 20–30 m², küçük aile için 30 m² ve üzeri makul başlangıç aralıklarıdır. Tekerlekli modellerde genişlik en fazla 2,55 m, yükseklik 4,00 m, römork uzunluğu 12,00 m; ek alan çoğunlukla asma katla kazanılır. Teklifte zemin kat ve asma kat m²'sini ayrı isteyin.\n\nPrefabrikTeklif tiny house sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Tiny house'ta kaç kişi yaşayacaksınız?\n📌 Kaydedin, model seçerken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhousefiyat #tekerleklitinyhouse #tinyhouseölçüleri",
-   "kartlar": [
+  "tarih": "2026-12-01",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kopya kâğıdı",
-     "h": "Tiny house<br><em>kaç m² olmalı?</em>",
-     "boy": 88,
-     "p": "Kişi sayısına göre ölçü ve yol sınırları, kaydedin.",
-     "img": "tiny-house-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "etiket": "2 / 5",
-     "h": "Kişi sayısına göre <em>m²</em>",
-     "boy": 84,
-     "p": "Eşya, depolama ve çalışma alanınızı da hesaba katın.",
-     "maddeler": [
-      [
-       "Tek kişi",
-       "15–20 m²"
-      ],
-      [
-       "İki kişi",
-       "20–30 m²"
-      ],
-      [
-       "Küçük aile",
-       "30 m² ve üzeri"
+      "ad": "A",
+      "aciklama": "Tiny house kaç m² olmalı? Tiny house ölçüleri: kişi sayısına göre m² ve yoldaki 2,55 m sınırı 👇\n\nTek kişi için 15–20 m², iki kişi için 20–30 m², küçük aile için 30 m² ve üzeri makul başlangıç aralıklarıdır. Tekerlekli modellerde genişlik en fazla 2,55 m, yükseklik 4,00 m, römork uzunluğu 12,00 m; ek alan çoğunlukla asma katla kazanılır. Teklifte zemin kat ve asma kat m²'sini ayrı isteyin.\n\nPrefabrikTeklif tiny house sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Tiny house'ta kaç kişi yaşayacaksınız?\n📌 Kaydedin, model seçerken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhousefiyat #tekerleklitinyhouse #tinyhouseölçüleri",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "Tiny house<br><em>kaç m² olmalı?</em>",
+          "boy": 88,
+          "p": "Kişi sayısına göre ölçü ve yol sınırları, kaydedin.",
+          "img": "tiny-house-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "2 / 5",
+          "h": "Kişi sayısına göre <em>m²</em>",
+          "boy": 84,
+          "p": "Eşya, depolama ve çalışma alanınızı da hesaba katın.",
+          "maddeler": [
+            [
+              "Tek kişi",
+              "15–20 m²"
+            ],
+            [
+              "İki kişi",
+              "20–30 m²"
+            ],
+            [
+              "Küçük aile",
+              "30 m² ve üzeri"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "3 / 5",
+          "h": "Tekerlekliyse <em>yol sınırı</em>",
+          "boy": 84,
+          "p": "Ek alan çoğunlukla asma katla kazanılır.",
+          "maddeler": [
+            [
+              "Genişlik",
+              "En fazla 2,55 m"
+            ],
+            [
+              "Yükseklik",
+              "En fazla 4,00 m"
+            ],
+            [
+              "Römork boyu",
+              "En fazla 12,00 m"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Teklifte <em>ayrı isteyin</em>",
+          "boy": 84,
+          "p": "Firmalar m²'yi farklı hesaplayabilir.",
+          "maddeler": [
+            "Zemin kat m²",
+            "Asma kat m²",
+            "Şasi ve ağırlık",
+            "Nakliye ücreti"
+          ],
+          "img": "montaj-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Kaç kişi<br><em>yaşayacaksınız?</em>",
+          "p": "Tiny house tekliflerini yan yana görün.",
+          "img": "tiny-house-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
+    }
+  ],
+  "reels": [
     {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "3 / 5",
-     "h": "Tekerlekliyse <em>yol sınırı</em>",
-     "boy": 84,
-     "p": "Ek alan çoğunlukla asma katla kazanılır.",
-     "maddeler": [
-      [
-       "Genişlik",
-       "En fazla 2,55 m"
+      "seslendirme": "Çelik ev soğuk olur mu? Yalıtımsızsa evet. Çelik ısıyı iyi iletir, profiller ısı köprüsü yapar. Çözüm, profillerin dışında kesintisiz yalıtım. Teklifte kalınlığını yazılı isteyin. Siz çelik ev mi düşünüyorsunuz? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Çelik ev soğuk olur mu? Çelik ev alırken kışın üşümemek için tek kritik detay 👇\n\nÇelik ısıyı iyi iletir; profillerin dışında kesintisiz yalıtım (mantolama) yapılmazsa ısı köprüleri oluşur. Doğru yalıtımla çelik ev, betonarme kadar ve hatta daha iyi ısı performansı gösterebilir. Teklifte dış yalıtımın kalınlığını ve ses yalıtımını yazılı isteyin.\n\nPrefabrikTeklif çelik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir. (Temsilî görüntü.)\n\n👇 Yoruma yazın: Çelik ev mi düşünüyorsunuz?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikkonstrüksiyonev #hafifçelikev #çelikevfiyatları",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Çelik ev<br><em>soğuk olur mu?</em>"
+        },
+        {
+          "t": 3.54,
+          "tur": "video",
+          "h": "Yalıtımsızsa evet:<br><em>ısı köprüsü.</em>"
+        },
+        {
+          "t": 7.26,
+          "tur": "liste",
+          "h": "Çözüm:<br><em>dıştan yalıtım</em>",
+          "ikon": "✓",
+          "maddeler": [
+            "Kesintisiz mantolama",
+            "Kalınlığı teklifte yazılı"
+          ]
+        },
+        {
+          "t": 12.8,
+          "tur": "son",
+          "h": "Çelik ev mi<br><em>düşünüyorsunuz?</em>"
+        }
       ],
-      [
-       "Yükseklik",
-       "En fazla 4,00 m"
+      "sure": 17.44,
+      "video": {
+        "klipler": [
+          {
+            "kaynak": "https://videos.pexels.com/video-files/29472707/12686987_2160_3840_50fps.mp4",
+            "bas": 0,
+            "bit": 3.54
+          },
+          {
+            "kaynak": "https://videos.pexels.com/video-files/17506637/17506637-hd_1080_1920_24fps.mp4",
+            "bas": 0,
+            "bit": 3.8
+          }
+        ],
+        "ses": "seslendirme"
+      },
+      "altyazi": [
+        [
+          0.0,
+          1.58,
+          "Çelik ev soğuk olur mu?"
+        ],
+        [
+          1.72,
+          3.22,
+          "Yalıtımsızsa evet."
+        ],
+        [
+          3.54,
+          5.0,
+          "Çelik ısıyı iyi iletir."
+        ],
+        [
+          5.12,
+          7.0,
+          "Profiller ısı köprüsü yapar."
+        ],
+        [
+          8.0,
+          10.36,
+          "Profillerin dışında kesintisiz yalıtım."
+        ],
+        [
+          10.58,
+          12.6,
+          "Teklifte kalınlığını yazılı isteyin."
+        ]
       ],
-      [
-       "Römork boyu",
-       "En fazla 12,00 m"
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-01-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
+    }
+  ],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/4 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ec27e6ba-989c-433e-b965-9fd54a2a6079.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/04814c20-02e4-4c05-b627-cd1a5ae6eb48.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/54655701-da0e-4097-a88f-0856d96ad3fe.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1027375e-03e3-4eb9-95c3-b8dc6deeff56.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/e5b99801-39b0-4c63-aa02-428f1001389b.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a73c80d8-2411-41d9-b1b8-70d74884a8de.jpg",
+      "reels": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/83fbb574-a1bc-4987-9aa1-a0d65beb817f.mp4"
       ]
-     ]
     },
-    {
-     "sablon": "kontrol",
-     "etiket": "4 / 5",
-     "h": "Teklifte <em>ayrı isteyin</em>",
-     "boy": 84,
-     "p": "Firmalar m²'yi farklı hesaplayabilir.",
-     "maddeler": [
-      "Zemin kat m²",
-      "Asma kat m²",
-      "Şasi ve ağırlık",
-      "Nakliye ücreti"
-     ],
-     "img": "montaj-960.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "5 / 5",
-     "h": "Kaç kişi<br><em>yaşayacaksınız?</em>",
-     "p": "Tiny house tekliflerini yan yana görün.",
-     "img": "tiny-house-c-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18129485161686731",
+        "zaman": "2026-12-01 19:00"
+      }
     }
-   ]
   }
- ],
- "reels": [
-  {
-   "seslendirme": "Çelik ev soğuk olur mu? Yalıtımsızsa evet. Çelik ısıyı iyi iletir, profiller ısı köprüsü yapar. Çözüm, profillerin dışında kesintisiz yalıtım. Teklifte kalınlığını yazılı isteyin. Siz çelik ev mi düşünüyorsunuz? Yoruma yazın, bağlantı profilde.",
-   "aciklama": "Çelik ev soğuk olur mu? Çelik ev alırken kışın üşümemek için tek kritik detay 👇\n\nÇelik ısıyı iyi iletir; profillerin dışında kesintisiz yalıtım (mantolama) yapılmazsa ısı köprüleri oluşur. Doğru yalıtımla çelik ev, betonarme kadar ve hatta daha iyi ısı performansı gösterebilir. Teklifte dış yalıtımın kalınlığını ve ses yalıtımını yazılı isteyin.\n\nPrefabrikTeklif çelik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir. (Temsilî görüntü.)\n\n👇 Yoruma yazın: Çelik ev mi düşünüyorsunuz?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikkonstrüksiyonev #hafifçelikev #çelikevfiyatları",
-   "sahneler": [
-    {
-     "t": 0,
-     "tur": "video",
-     "h": "Çelik ev<br><em>soğuk olur mu?</em>"
-    },
-    {
-     "t": 3.54,
-     "tur": "video",
-     "h": "Yalıtımsızsa evet:<br><em>ısı köprüsü.</em>"
-    },
-    {
-     "t": 7.26,
-     "tur": "liste",
-     "h": "Çözüm:<br><em>dıştan yalıtım</em>",
-     "ikon": "✓",
-     "maddeler": [
-      "Kesintisiz mantolama",
-      "Kalınlığı teklifte yazılı"
-     ]
-    },
-    {
-     "t": 12.8,
-     "tur": "son",
-     "h": "Çelik ev mi<br><em>düşünüyorsunuz?</em>"
-    }
-   ],
-   "sure": 17.44,
-   "video": {
-    "klipler": [
-     {
-      "kaynak": "https://videos.pexels.com/video-files/29472707/12686987_2160_3840_50fps.mp4",
-      "bas": 0,
-      "bit": 3.54
-     },
-     {
-      "kaynak": "https://videos.pexels.com/video-files/17506637/17506637-hd_1080_1920_24fps.mp4",
-      "bas": 0,
-      "bit": 3.8
-     }
-    ],
-    "ses": "seslendirme"
-   },
-   "altyazi": [
-    [
-     0.0,
-     1.58,
-     "Çelik ev soğuk olur mu?"
-    ],
-    [
-     1.72,
-     3.22,
-     "Yalıtımsızsa evet."
-    ],
-    [
-     3.54,
-     5.0,
-     "Çelik ısıyı iyi iletir."
-    ],
-    [
-     5.12,
-     7.0,
-     "Profiller ısı köprüsü yapar."
-    ],
-    [
-     8.0,
-     10.36,
-     "Profillerin dışında kesintisiz yalıtım."
-    ],
-    [
-     10.58,
-     12.6,
-     "Teklifte kalınlığını yazılı isteyin."
-    ]
-   ],
-   "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-01-aksam-1.mp3",
-   "ses": {
-    "kaynak": "elevenlabs",
-    "model": "eleven_multilingual_v2",
-    "voice_id": "IuRRIAcbQK5AQk1XevPj"
-   }
-  }
- ],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ec27e6ba-989c-433e-b965-9fd54a2a6079.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/04814c20-02e4-4c05-b627-cd1a5ae6eb48.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/54655701-da0e-4097-a88f-0856d96ad3fe.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1027375e-03e3-4eb9-95c3-b8dc6deeff56.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/e5b99801-39b0-4c63-aa02-428f1001389b.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a73c80d8-2411-41d9-b1b8-70d74884a8de.jpg",
-   "reels": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/83fbb574-a1bc-4987-9aa1-a0d65beb817f.mp4"
-   ]
-  }
- }
 }
