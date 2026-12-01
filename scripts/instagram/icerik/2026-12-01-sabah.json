@@ -1,0 +1,82 @@
+{
+ "tarih": "2026-12-01",
+ "slot": "sabah",
+ "saat": "10:00",
+ "tasarimlar": [
+  {
+   "ad": "A",
+   "aciklama": "1 milyon TL'ye kaç m² ev çıkar? Prefabrik ev fiyatları tipe göre 4 kat değişiyor 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 1.000.000 TL yaklaşık 112 m² konteyner ev, 100 m² prefabrik ev, 56 m² çelik ev, 52 m² bungalov, 38 m² ahşap ev ya da 26 m² tiny house ediyor. Temel, nakliye, KDV ve iç bitişi ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz kaç TL?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerevfiyatları #çelikevfiyatları #tinyhouse",
+   "kartlar": [
+    {
+     "sablon": "kapak",
+     "etiket": "Kaba hesap",
+     "h": "1 milyon TL'ye<br><em>kaç m² ev çıkar?</em>",
+     "boy": 88,
+     "p": "Tipe göre 4 katlık fark var, kaydırın.",
+     "img": "prefabrik-960.webp"
+    },
+    {
+     "sablon": "liste",
+     "koyu": true,
+     "etiket": "2 / 4",
+     "h": "1 milyon TL <em>≈ kaç m²?</em>",
+     "boy": 84,
+     "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+     "maddeler": [
+      [
+       "Konteyner ev",
+       "Yaklaşık 112 m²"
+      ],
+      [
+       "Prefabrik ev",
+       "Yaklaşık 100 m²"
+      ],
+      [
+       "Çelik ev",
+       "Yaklaşık 56 m²"
+      ],
+      [
+       "Bungalov",
+       "Yaklaşık 52 m²"
+      ],
+      [
+       "Ahşap ev",
+       "Yaklaşık 38 m²"
+      ],
+      [
+       "Tiny house",
+       "Yaklaşık 26 m²"
+      ]
+     ]
+    },
+    {
+     "sablon": "kontrol",
+     "etiket": "3 / 4",
+     "h": "Bütçeye <em>ayrıca ekleyin</em>",
+     "boy": 84,
+     "p": "Bu kalemler çoğu ilan fiyatında yoktur.",
+     "maddeler": [
+      "Temel",
+      "Nakliye ve montaj",
+      "KDV",
+      "İç bitiş"
+     ],
+     "img": "ic-mekan-1344.webp"
+    },
+    {
+     "sablon": "cta",
+     "etiket": "4 / 4",
+     "h": "Bütçeniz kaç?<br><em>Yoruma yazın.</em>",
+     "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+     "img": "celik-c-960.webp",
+     "cipler": [
+      "Ücretsiz",
+      "{firmaSayisi} firma",
+      "{modelSayisi} model"
+     ]
+    }
+   ]
+  }
+ ],
+ "reels": []
+}
