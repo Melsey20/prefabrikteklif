@@ -74,7 +74,10 @@ async function mail(to, subject, html, o = {}) {
   }
 }
 const ayar = () => ({
-  site: SITE_URL.value(), admin: ADMIN_EMAIL.value(), placesKey: PLACES_API_KEY.value() || '',
+  site: SITE_URL.value(), admin: ADMIN_EMAIL.value(),
+  // Yeni talep bildirimlerinin ayrıca gideceği adresler (prefabrikteklif@gmail.com takip edilmiyordu)
+  bildirim: ['mitragrup4@gmail.com'],
+  placesKey: PLACES_API_KEY.value() || '',
   iyzico: { apiKey: IYZICO_API_KEY.value(), secretKey: IYZICO_SECRET_KEY.value(), base: IYZICO_BASE.value(), planKodu: IYZICO_PLAN.value() },
   iletimerkezi: { key: ILETIMERKEZI_KEY.value(), hash: ILETIMERKEZI_HASH.value(), baslik: ILETIMERKEZI_BASLIK.value() },
   netgsm: { kullanici: NETGSM_KULLANICI.value(), sifre: NETGSM_SIFRE.value(), baslik: NETGSM_BASLIK.value(), appkey: NETGSM_APPKEY.value() },

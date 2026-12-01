@@ -16,7 +16,7 @@ function kur(o = {}) {
     db, FieldValue, Timestamp, FIRMS, MODELS, saat: 48, simdi: zaman.simdi, fetch: o.fetch, kuyruk: o.kuyruk,
     auth: { verifyIdToken: async (t) => { if (!KULLANICI[t]) throw new Error('bad'); return KULLANICI[t]; }, olusan: [], getUserByEmail: async () => { const e = new Error('yok'); e.code = 'auth/user-not-found'; throw e; }, async createUser(x) { this.olusan.push(x); return x; }, generatePasswordResetLink: async (e) => `https://p.firebaseapp.com/__/auth/action?mode=resetPassword&oobCode=KOD123&apiKey=k&continueUrl=x` },
     mail: async (to, subject, html) => { mails.push({ to, subject, html }); },
-    ayar: () => ({ site: 'https://www.prefabrikteklif.com.tr', admin: 'info@mitraajans.com', yoneticiler: ['info@mitraajans.com'], placesKey: '' }),
+    ayar: () => ({ site: 'https://www.prefabrikteklif.com.tr', admin: 'info@mitraajans.com', bildirim: o.bildirim || [], yoneticiler: ['info@mitraajans.com'], placesKey: '' }),
   });
   const call = async (method, path, { body, query, tok } = {}) => { const r = res(); await app.handle({ method, path, body, query: query || {}, headers: { 'x-forwarded-for': '1.2.3.' + Math.floor(Math.random() * 250), ...(tok ? { authorization: 'Bearer ' + tok } : {}) } }, r); return r; };
   return { db, mails, call, app };
@@ -765,4 +765,14 @@ test('talep: kuyruğa yazılamazsa e-postalar doğrudan gönderilir', async () =
   const r = await call('POST', '/api/teklif', { body: TALEP });
   assert.equal(r.statusCode, 200);
   assert.ok(mails.some((m) => m.to === 'ali@ornek.com') && mails.some((m) => m.to === 'satis@kardesler.com'));
+});
+
+test('yeni talep bildirimi ek bildirim adresine de ayrı e-posta olarak gider', async () => {
+  const { db, mails, call } = kur({ bildirim: ['mitragrup4@gmail.com', 'info@mitraajans.com'] });
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', tipler: ['prefabrik'], iller: ['*'], abonelik: { durum: 'aktif' } });
+  const r = await call('POST', '/api/teklif', { body: TALEP });
+  assert.equal(r.statusCode, 200);
+  const yonetim = mails.filter((m) => m.subject.startsWith('Yeni talep:') && m.to !== 'satis@kardesler.com');
+  assert.deepEqual(yonetim.map((m) => m.to).sort(), ['info@mitraajans.com', 'mitragrup4@gmail.com'], 'yinelenen adrese tek e-posta');
+  assert.ok(yonetim[0].html.includes('Ali Veli'), 'yönetici bildirimi müşteri bilgisini içerir');
 });
