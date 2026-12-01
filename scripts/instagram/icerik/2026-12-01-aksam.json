@@ -105,7 +105,7 @@
     {
      "t": 7.26,
      "tur": "liste",
-     "h": "Çözüm: <em>dıştan yalıtım</em>",
+     "h": "Çözüm:<br><em>dıştan yalıtım</em>",
      "ikon": "✓",
      "maddeler": [
       "Kesintisiz mantolama",
@@ -134,7 +134,38 @@
     ],
     "ses": "seslendirme"
    },
-   "altyazi": "otomatik",
+   "altyazi": [
+    [
+     0.0,
+     1.58,
+     "Çelik ev soğuk olur mu?"
+    ],
+    [
+     1.72,
+     3.22,
+     "Yalıtımsızsa evet."
+    ],
+    [
+     3.54,
+     5.0,
+     "Çelik ısıyı iyi iletir."
+    ],
+    [
+     5.12,
+     7.0,
+     "Profiller ısı köprüsü yapar."
+    ],
+    [
+     8.0,
+     10.36,
+     "Profillerin dışında kesintisiz yalıtım."
+    ],
+    [
+     10.58,
+     12.6,
+     "Teklifte kalınlığını yazılı isteyin."
+    ]
+   ],
    "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-01-aksam-1.mp3",
    "ses": {
     "kaynak": "elevenlabs",
