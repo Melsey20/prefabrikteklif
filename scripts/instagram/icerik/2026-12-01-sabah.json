@@ -1,96 +1,102 @@
 {
- "tarih": "2026-12-01",
- "slot": "sabah",
- "saat": "10:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "1 milyon TL'ye kaç m² ev çıkar? Prefabrik ev fiyatları tipe göre 4 kat değişiyor 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 1.000.000 TL yaklaşık 112 m² konteyner ev, 100 m² prefabrik ev, 56 m² çelik ev, 52 m² bungalov, 38 m² ahşap ev ya da 26 m² tiny house ediyor. Temel, nakliye, KDV ve iç bitişi ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz kaç TL?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerevfiyatları #çelikevfiyatları #tinyhouse",
-   "kartlar": [
+  "tarih": "2026-12-01",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kaba hesap",
-     "h": "1 milyon TL'ye<br><em>kaç m² ev çıkar?</em>",
-     "boy": 88,
-     "p": "Tipe göre 4 katlık fark var, kaydırın.",
-     "img": "prefabrik-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 4",
-     "h": "1 milyon TL <em>≈ kaç m²?</em>",
-     "boy": 84,
-     "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "Yaklaşık 112 m²"
-      ],
-      [
-       "Prefabrik ev",
-       "Yaklaşık 100 m²"
-      ],
-      [
-       "Çelik ev",
-       "Yaklaşık 56 m²"
-      ],
-      [
-       "Bungalov",
-       "Yaklaşık 52 m²"
-      ],
-      [
-       "Ahşap ev",
-       "Yaklaşık 38 m²"
-      ],
-      [
-       "Tiny house",
-       "Yaklaşık 26 m²"
+      "ad": "A",
+      "aciklama": "1 milyon TL'ye kaç m² ev çıkar? Prefabrik ev fiyatları tipe göre 4 kat değişiyor 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 1.000.000 TL yaklaşık 112 m² konteyner ev, 100 m² prefabrik ev, 56 m² çelik ev, 52 m² bungalov, 38 m² ahşap ev ya da 26 m² tiny house ediyor. Temel, nakliye, KDV ve iç bitişi ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz kaç TL?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerevfiyatları #çelikevfiyatları #tinyhouse",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "1 milyon TL'ye<br><em>kaç m² ev çıkar?</em>",
+          "boy": 88,
+          "p": "Tipe göre 4 katlık fark var, kaydırın.",
+          "img": "prefabrik-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "1 milyon TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 112 m²"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 100 m²"
+            ],
+            [
+              "Çelik ev",
+              "Yaklaşık 56 m²"
+            ],
+            [
+              "Bungalov",
+              "Yaklaşık 52 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 38 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 26 m²"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bütçeye <em>ayrıca ekleyin</em>",
+          "boy": 84,
+          "p": "Bu kalemler çoğu ilan fiyatında yoktur.",
+          "maddeler": [
+            "Temel",
+            "Nakliye ve montaj",
+            "KDV",
+            "İç bitiş"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Bütçeniz kaç?<br><em>Yoruma yazın.</em>",
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "celik-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "3 / 4",
-     "h": "Bütçeye <em>ayrıca ekleyin</em>",
-     "boy": 84,
-     "p": "Bu kalemler çoğu ilan fiyatında yoktur.",
-     "maddeler": [
-      "Temel",
-      "Nakliye ve montaj",
-      "KDV",
-      "İç bitiş"
-     ],
-     "img": "ic-mekan-1344.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "4 / 4",
-     "h": "Bütçeniz kaç?<br><em>Yoruma yazın.</em>",
-     "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
-     "img": "celik-c-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ea3d2c49-d932-4103-922c-24d5308983a4.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1a2d8de2-c68f-4248-82b6-117aabe095d6.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c692b1c5-2c4e-4144-88e8-08f663a2de82.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/0b5d2479-aa57-47bd-88dd-0557d984af4a.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1becf9c5-7ed9-4259-bd27-8a3ae4239b48.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18118180720861196",
+        "zaman": "2026-12-01 10:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ea3d2c49-d932-4103-922c-24d5308983a4.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1a2d8de2-c68f-4248-82b6-117aabe095d6.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c692b1c5-2c4e-4144-88e8-08f663a2de82.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/0b5d2479-aa57-47bd-88dd-0557d984af4a.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1becf9c5-7ed9-4259-bd27-8a3ae4239b48.jpg",
-   "reels": []
-  }
- }
 }
