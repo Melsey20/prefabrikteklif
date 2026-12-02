@@ -102,12 +102,12 @@
           "h": "Prefabrik eve<br><em>ruhsat gerekir mi?</em>"
         },
         {
-          "t": 3.5,
+          "t": 3.04,
           "tur": "video",
           "h": "Evet: hukuken<br><em>bir yapı.</em>"
         },
         {
-          "t": 7.0,
+          "t": 6.78,
           "tur": "liste",
           "h": "İskân yoksa:",
           "ikon": "✕",
@@ -117,23 +117,23 @@
           ]
         },
         {
-          "t": 12.0,
+          "t": 12.06,
           "tur": "son",
           "h": "Arsanızın imarı<br><em>belli mi?</em>"
         }
       ],
-      "sure": 15.5,
+      "sure": 16.88,
       "video": {
         "klipler": [
           {
             "kaynak": "https://videos.pexels.com/video-files/29810985/12806220_1080_1920_30fps.mp4",
             "bas": 0,
-            "bit": 3.5
+            "bit": 3.04
           },
           {
             "kaynak": "https://videos.pexels.com/video-files/7817215/7817215-hd_1080_1920_25fps.mp4",
             "bas": 0,
-            "bit": 3.5
+            "bit": 3.74
           }
         ],
         "ses": "seslendirme"
