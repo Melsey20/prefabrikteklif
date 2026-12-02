@@ -1,0 +1,144 @@
+{
+  "tarih": "2026-12-02",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "30 m² bungalov kaça mal olur? Bungalov ev fiyatları m²'ye göre kaba hesap 👇\n\n23 Kasım 2026 itibarıyla listemizde bungalovun m² ortancası 19.333 TL. Kaba hesapla 25 m² yaklaşık 483.000 TL, 30 m² yaklaşık 580.000 TL, 40 m² yaklaşık 773.000 TL, 60 m² yaklaşık 1.160.000 TL. En düşük fiyat 162.000 TL'den başlıyor; temel, nakliye, KDV ve iç bitişi ayrıca sorun.\n\nPrefabrikTeklif bungalov sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Kaç m² bungalov düşünüyorsunuz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #bağevi #ahşapbungalov",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "30 m² bungalov<br><em>kaça çıkar?</em>",
+          "boy": 88,
+          "p": "25'ten 60 m²'ye bütçe tablosu, kaydırın.",
+          "img": "bungalov-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "m²'ye göre <em>kaba hesap</em>",
+          "boy": 84,
+          "p": "m² ortancası 19.333 TL; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "25 m²",
+              "Yaklaşık 483.000 TL"
+            ],
+            [
+              "30 m²",
+              "Yaklaşık 580.000 TL"
+            ],
+            [
+              "40 m²",
+              "Yaklaşık 773.000 TL"
+            ],
+            [
+              "60 m²",
+              "Yaklaşık 1.160.000 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Listemizde <em>bungalov</em>",
+          "boy": 84,
+          "p": "Fiyat; m², malzeme ve dahil kalemlere göre değişir.",
+          "maddeler": [
+            [
+              "En düşük",
+              "162.000 TL"
+            ],
+            [
+              "Ortanca fiyat",
+              "455.000 TL"
+            ],
+            [
+              "m² ortancası",
+              "19.333 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Fiyata <em>dahil mi?</em>",
+          "boy": 84,
+          "p": "Bu kalemler çoğu ilan fiyatında yoktur.",
+          "maddeler": [
+            "Temel",
+            "Nakliye ve montaj",
+            "KDV",
+            "İç bitiş"
+          ],
+          "img": "ahsap-b-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Kaç m²<br><em>düşünüyorsunuz?</em>",
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "bungalov-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Prefabrik eve ruhsat gerekir mi? Evet. Zemine sabitlenen prefabrik ev, hukuken bir yapıdır. İskân yoksa elektrik ve su kalıcı bağlanmaz, satış ve kredi de zorlaşır. Arsanızın imar durumu belli mi? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Prefabrik eve ruhsat gerekir mi? Evet: zemine sabitlenen prefabrik ev hukuken bir yapıdır 👇\n\n3194 sayılı İmar Kanunu'nda prefabrik yapılar için ayrı bir istisna yok; kurulumdan önce yapı ruhsatı, kullanmadan önce iskân gerekir. İskân olmadan elektrik, su ve doğal gaz kalıcı bağlanmaz, satış ve kredide sorun çıkar. İlk adım: belediyeden imar durumu belgesi.\n\nPrefabrikTeklif prefabrik ev ruhsatı sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir. (Temsilî görüntü.)\n\n👇 Yoruma yazın: Arsanızın imar durumu belli mi?\n📌 Kaydedin, arsa alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevruhsatı #tarlayaprefabrikev #prefabrikevfiyatları",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Prefabrik eve<br><em>ruhsat gerekir mi?</em>"
+        },
+        {
+          "t": 3.5,
+          "tur": "video",
+          "h": "Evet: hukuken<br><em>bir yapı.</em>"
+        },
+        {
+          "t": 7.0,
+          "tur": "liste",
+          "h": "İskân yoksa:",
+          "ikon": "✕",
+          "maddeler": [
+            "Kalıcı elektrik, su yok",
+            "Satış ve kredi zor"
+          ]
+        },
+        {
+          "t": 12.0,
+          "tur": "son",
+          "h": "Arsanızın imarı<br><em>belli mi?</em>"
+        }
+      ],
+      "sure": 15.5,
+      "video": {
+        "klipler": [
+          {
+            "kaynak": "https://videos.pexels.com/video-files/29810985/12806220_1080_1920_30fps.mp4",
+            "bas": 0,
+            "bit": 3.5
+          },
+          {
+            "kaynak": "https://videos.pexels.com/video-files/7817215/7817215-hd_1080_1920_25fps.mp4",
+            "bas": 0,
+            "bit": 3.5
+          }
+        ],
+        "ses": "seslendirme"
+      },
+      "altyazi": "otomatik"
+    }
+  ]
+}

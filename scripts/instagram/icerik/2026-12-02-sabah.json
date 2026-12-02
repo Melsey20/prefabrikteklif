@@ -1,0 +1,90 @@
+{
+  "tarih": "2026-12-02",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Bağ evi yapma şartları 2026: haberlere göre 5 dönüm ve 30 m² sınırı geldi, kaydedin 👇\n\nHaberlere göre 4 Nisan 2026 yönetmelik değişikliğiyle bağ evi için en az 5 dönüm arazi ve en fazla 30 m² yapı şartı getirildi; Haziran 2026'dan beri tarım arazisindeki izinsiz yapılara elektrik, su ve doğal gaz aboneliği verilmiyor. Tarlaya ev yapmadan önce il tarım ve orman müdürlüğünden güncel şartları teyit edin.\n\nPrefabrikTeklif bağ evi ve tarlaya ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Araziniz kaç dönüm?\n📌 Kaydedin, başvuru yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bağevi #bağeviyapmaşartları #tarlayaevyapılırmı #hobibahçesi #bungalovev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "Bağ evi şartları<br><em>2026'da değişti.</em>",
+          "boy": 88,
+          "p": "Haberlere göre yeni sınırlar, kaydedin.",
+          "img": "bungalov-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "Haberlere göre <em>yeni şartlar</em>",
+          "boy": 84,
+          "p": "4 Nisan 2026 yönetmelik değişikliği; il tarım müdürlüğünden teyit edin.",
+          "maddeler": [
+            [
+              "Arazi",
+              "En az 5 dönüm"
+            ],
+            [
+              "Yapı alanı",
+              "En fazla 30 m²"
+            ],
+            [
+              "İzinsiz yapı",
+              "Abonelik verilmiyor"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 5",
+          "h": "İzin sırası: <em>4 adım</em>",
+          "boy": 84,
+          "p": "Evi en son, izinli ölçüye göre seçin.",
+          "maddeler": [
+            "Tapu niteliği",
+            "Tarım müdürlüğü görüşü",
+            "Belediye ruhsatı",
+            "Ölçüye uygun ev"
+          ],
+          "img": "montaj-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "4 / 5",
+          "h": "Sık yapılan <em>3 hata</em>",
+          "boy": 84,
+          "maddeler": [
+            [
+              "Hisseli tarlada onaysız yapı",
+              "Diğer hissedarların onayı gerekir."
+            ],
+            [
+              "Konteyneri izinsiz koymak",
+              "\"Taşınabilir\" olması izin yerine geçmez."
+            ],
+            [
+              "\"Ruhsat gerekmez\" sözü",
+              "Firmanın sözüne değil, kurumlara güvenin."
+            ]
+          ]
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Araziniz<br><em>kaç dönüm?</em>",
+          "p": "30 m²'ye uyan modellerin tekliflerini yan yana görün.",
+          "img": "bungalov-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
