@@ -138,7 +138,38 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.98,
+          "Prefabrik eve ruhsat gerekir mi?"
+        ],
+        [
+          2.1,
+          2.9,
+          "Evet."
+        ],
+        [
+          3.04,
+          4.98,
+          "Zemine sabitlenen prefabrik ev,"
+        ],
+        [
+          4.98,
+          6.5,
+          "hukuken bir yapıdır."
+        ],
+        [
+          6.78,
+          9.6,
+          "İskân yoksa elektrik ve su kalıcı bağlanmaz,"
+        ],
+        [
+          9.9,
+          11.8,
+          "satış ve kredi de zorlaşır."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-02-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
