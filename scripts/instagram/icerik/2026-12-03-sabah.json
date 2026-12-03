@@ -1,88 +1,94 @@
 {
- "tarih": "2026-12-03",
- "slot": "sabah",
- "saat": "10:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Prefabrik ev için arsanıza kaç m² sığar? Modeli seçmeden önce imar durumundaki bu 3 rakama bakın 👇\n\nPlanlı Alanlar İmar Yönetmeliği'ndeki örneğe göre 500 m² arsada TAKS 0,30 ise taban en fazla 150 m², KAKS 0,60 ise tüm katların toplamı en fazla 300 m² olur. Planda aksine hüküm yoksa ön bahçe mesafesi en az 5 m, yan ve arka en az 3 m'dir; kesin değerler imar durum belgenizde yazar. İmar durumu bazı belediyelerde e-Devlet'ten, ayrıca belediyenin imar müdürlüğünden öğrenilir.\n\nÖnce imar durumu, sonra model. PrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Arsanız kaç m²?\n📌 Kaydedin, arsa bakarken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #imardurumu #arsa #prefabrikevruhsatı",
-   "kartlar": [
+  "tarih": "2026-12-03",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Arsa ve imar",
-     "h": "Arsanıza kaç m²<br><em>ev sığar?</em>",
-     "boy": 88,
-     "p": "Modeli seçmeden önce bu 3 rakama bakın. Kaydırın.",
-     "img": "prefabrik-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 4",
-     "h": "500 m² arsada<br><em>örnek hesap</em>",
-     "boy": 84,
-     "p": "Planlı Alanlar İmar Yönetmeliği'ndeki örnek; kesin değer imar durum belgenizde.",
-     "maddeler": [
-      [
-       "TAKS 0,30",
-       "En fazla 150 m² taban"
-      ],
-      [
-       "KAKS 0,60",
-       "Toplam en fazla 300 m²"
-      ],
-      [
-       "Ön bahçe",
-       "En az 5 m"
-      ],
-      [
-       "Yan ve arka",
-       "En az 3 m"
+      "ad": "A",
+      "aciklama": "Prefabrik ev için arsanıza kaç m² sığar? Modeli seçmeden önce imar durumundaki bu 3 rakama bakın 👇\n\nPlanlı Alanlar İmar Yönetmeliği'ndeki örneğe göre 500 m² arsada TAKS 0,30 ise taban en fazla 150 m², KAKS 0,60 ise tüm katların toplamı en fazla 300 m² olur. Planda aksine hüküm yoksa ön bahçe mesafesi en az 5 m, yan ve arka en az 3 m'dir; kesin değerler imar durum belgenizde yazar. İmar durumu bazı belediyelerde e-Devlet'ten, ayrıca belediyenin imar müdürlüğünden öğrenilir.\n\nÖnce imar durumu, sonra model. PrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Arsanız kaç m²?\n📌 Kaydedin, arsa bakarken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #imardurumu #arsa #prefabrikevruhsatı",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Arsa ve imar",
+          "h": "Arsanıza kaç m²<br><em>ev sığar?</em>",
+          "boy": 88,
+          "p": "Modeli seçmeden önce bu 3 rakama bakın. Kaydırın.",
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "500 m² arsada<br><em>örnek hesap</em>",
+          "boy": 84,
+          "p": "Planlı Alanlar İmar Yönetmeliği'ndeki örnek; kesin değer imar durum belgenizde.",
+          "maddeler": [
+            [
+              "TAKS 0,30",
+              "En fazla 150 m² taban"
+            ],
+            [
+              "KAKS 0,60",
+              "Toplam en fazla 300 m²"
+            ],
+            [
+              "Ön bahçe",
+              "En az 5 m"
+            ],
+            [
+              "Yan ve arka",
+              "En az 3 m"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "İmar durumu <em>nereden öğrenilir?</em>",
+          "boy": 84,
+          "p": "Ruhsat için belediyenin onaylı imar durum belgesi gerekir.",
+          "maddeler": [
+            "e-Devlet (bazı belediyeler)",
+            "Belediyenin e-imar sitesi",
+            "İmar müdürlüğüne dilekçe",
+            "Ada ve parsel no tapuda"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Arsanız kaç m²?<br><em>Yoruma yazın.</em>",
+          "p": "Arazinizi 4 soruda kontrol edin: Arazim uygun mu?",
+          "img": "bungalov-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "3 / 4",
-     "h": "İmar durumu <em>nereden öğrenilir?</em>",
-     "boy": 84,
-     "p": "Ruhsat için belediyenin onaylı imar durum belgesi gerekir.",
-     "maddeler": [
-      "e-Devlet (bazı belediyeler)",
-      "Belediyenin e-imar sitesi",
-      "İmar müdürlüğüne dilekçe",
-      "Ada ve parsel no tapuda"
-     ],
-     "img": "ic-mekan-1344.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "4 / 4",
-     "h": "Arsanız kaç m²?<br><em>Yoruma yazın.</em>",
-     "p": "Arazinizi 4 soruda kontrol edin: Arazim uygun mu?",
-     "img": "bungalov-c-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/55cc9c59-eb5f-455d-ad9c-a07c56e4bc31.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9cac9514-7beb-45b9-8d18-2ccb2020b498.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/b678af63-c38b-4149-9cf1-635e7222fffb.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ca1dbb5d-d3ea-4c0e-89a7-b46c40235fce.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ceed018a-3711-464e-9d7e-3677d69abea2.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18141104950730786",
+        "zaman": "2026-12-03 10:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/55cc9c59-eb5f-455d-ad9c-a07c56e4bc31.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9cac9514-7beb-45b9-8d18-2ccb2020b498.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/b678af63-c38b-4149-9cf1-635e7222fffb.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ca1dbb5d-d3ea-4c0e-89a7-b46c40235fce.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ceed018a-3711-464e-9d7e-3677d69abea2.jpg",
-   "reels": []
-  }
- }
 }
