@@ -151,5 +151,19 @@
     "voice_id": "IuRRIAcbQK5AQk1XevPj"
    }
   }
- ]
+ ],
+ "yayin": {
+  "hesap": "17841474767654199",
+  "durum": "yayın bekliyor",
+  "medya": {
+   "tasarim": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/357a6d76-2825-4af8-83f3-912bb1c17201.jpg"
+   ],
+   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/e2890dad-8e23-4012-a325-380cdeff9d15.jpg",
+   "reels": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/f3b38f47-3e8f-4a8f-89a5-dcead50cc08f.mp4",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/1e262691-d76f-47d0-83e1-0cdfc0b8c11e.mp4"
+   ]
+  }
+ }
 }
