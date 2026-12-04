@@ -91,12 +91,12 @@
           "h": "Prefabrik ev<br><em>3 günde kurulur mu?</em>"
         },
         {
-          "t": 3.5,
+          "t": 3.48,
           "tur": "video",
           "h": "Yalnızca <em>montaj için doğru.</em>"
         },
         {
-          "t": 7,
+          "t": 6.7,
           "tur": "liste",
           "h": "Önce <em>bunlar var</em>",
           "ikon": "✓",
@@ -108,23 +108,23 @@
           ]
         },
         {
-          "t": 11.5,
+          "t": 11.46,
           "tur": "son",
           "h": "Kaç ay<br><em>bekleyebilirsiniz?</em>"
         }
       ],
-      "sure": 15.5,
+      "sure": 15.86,
       "video": {
         "klipler": [
           {
             "kaynak": "https://videos.pexels.com/video-files/34348608/14555291_1440_2560_60fps.mp4",
             "bas": 0,
-            "bit": 3.5
+            "bit": 3.48
           },
           {
             "kaynak": "https://videos.pexels.com/video-files/8965566/8965566-uhd_2160_3840_25fps.mp4",
             "bas": 0,
-            "bit": 3.5
+            "bit": 3.22
           }
         ],
         "ses": "seslendirme"
