@@ -48,8 +48,8 @@
           "boy": 84,
           "p": "Kulaktan dolma kalınlık değil, bölgenize göre hesap.",
           "maddeler": [
-            "Duvar: malzeme ve mm",
-            "Çatı: malzeme ve mm",
+            "Duvar yalıtımı (mm)",
+            "Çatı yalıtımı (mm)",
             "Taban yalıtımı",
             "Cam yapısı",
             "İklime göre hesap",

@@ -12,7 +12,7 @@
           "etiket": "Fiyat aralığı",
           "h": "\"…den başlayan\" fiyat<br><em>neyi gizliyor?</em>",
           "boy": 84,
-          "p": "En ucuz model ile ortanca arasında çoğu tipte 3-4 kat fark var.",
+          "p": "En ucuz modelle ortanca arasında çoğu tipte 3-4 kat fark.",
           "img": "prefabrik-c-960.webp"
         },
         {
@@ -56,7 +56,7 @@
           "boy": 84,
           "p": "İlan fiyatları çoğu zaman eksik kapsamla verilir.",
           "maddeler": [
-            "Kaba mı, anahtar teslim mi?",
+            "Kaba / anahtar teslim",
             "KDV dahil mi?",
             "Nakliye ve vinç",
             "Temel (zemin betonu)",
