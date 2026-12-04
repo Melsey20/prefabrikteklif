@@ -1,0 +1,76 @@
+{
+  "tarih": "2026-12-04",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev kışın soğuk olur mu? Sebep yapı türü değil, yalıtım: ısının kaçtığı 3 nokta 👇\n\nKışın üşüten prefabrik evlerde genelde yalıtım iklime göre seçilmemiştir, panel birleşimleri ve pencere kenarlarında ısı köprüsü vardır ya da çatı ve taban ihmal edilmiştir. Gereken yalıtım TS 825 standardına göre bölgenizin iklimine göre hesaplanır; teklifte duvar, çatı ve tabanda hangi malzemenin kaç mm kullanıldığını yazılı isteyin.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Eviniz hangi ilde olacak?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevyalıtımı #prefabrikevfiyatları #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kış öncesi",
+          "h": "Prefabrik ev kışın<br><em>neden soğuk olur?</em>",
+          "boy": 84,
+          "p": "Sebep yapı türü değil; 3 nokta. Kaydırın.",
+          "img": "bungalov-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Isı <em>buradan kaçar</em>",
+          "boy": 84,
+          "p": "Gereken yalıtım TS 825'e göre, iklim bölgenize göre hesaplanır.",
+          "maddeler": [
+            [
+              "İklime uymayan yalıtım",
+              "Ege'de yeten panel Erzurum'da yetersiz kalır."
+            ],
+            [
+              "Isı köprüleri",
+              "Panel birleşimi ve pencere kenarında boşluk kalırsa."
+            ],
+            [
+              "Çatı ve taban",
+              "Isı en çok bu iki yüzeyden kaybedilir."
+            ],
+            [
+              "Doğrama",
+              "Isıcam ve sızdırmaz montaj fark yaratır."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Teklifte <em>yazılı isteyin</em>",
+          "boy": 84,
+          "p": "Kulaktan dolma kalınlık değil, bölgenize göre hesap.",
+          "maddeler": [
+            "Duvar: malzeme ve mm",
+            "Çatı: malzeme ve mm",
+            "Taban yalıtımı",
+            "Cam yapısı",
+            "İklime göre hesap",
+            "Fiyata dahil mi?"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Eviniz hangi ilde?<br><em>Yoruma yazın.</em>",
+          "p": "İl ve m² yazın, firmalar 48 saatte fiyat versin.",
+          "img": "ahsap-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
