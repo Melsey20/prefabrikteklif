@@ -108,7 +108,43 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.82,
+          "Prefabrik ev fiyatına nakliye"
+        ],
+        [
+          1.82,
+          2.48,
+          "dahil mi?"
+        ],
+        [
+          3.06,
+          4.08,
+          "Çoğunlukla hayır."
+        ],
+        [
+          4.5,
+          6.18,
+          "Nakliyeyi yazan 137"
+        ],
+        [
+          6.18,
+          8.42,
+          "modelin 109'unda dahil değil."
+        ],
+        [
+          8.72,
+          10.26,
+          "Vinç ve taşıma sigortası"
+        ],
+        [
+          10.26,
+          11.24,
+          "da ayrı çıkabilir."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/c96dfac471a2e5a8b2cd7225eccd777882daec48/scripts/instagram/ses/2026-12-05-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",

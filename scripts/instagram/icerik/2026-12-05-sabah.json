@@ -10,8 +10,8 @@
         {
           "sablon": "kapak",
           "etiket": "Karşılaştırma",
-          "h": "Çelik ev mi, prefabrik mi?<br><em>100 m²'de 770 bin fark.</em>",
-          "boy": 80,
+          "h": "Çelik ev mi,<br>prefabrik mi?<br><em>100 m²'de 770 bin fark.</em>",
+          "boy": 78,
           "p": "Kaba hesap; 23 Kasım 2026 itibarıyla listemizdeki m² fiyatlarıyla.",
           "img": "celik-b-960.webp"
         },
@@ -64,7 +64,7 @@
         {
           "sablon": "kontrol",
           "etiket": "4 / 5",
-          "h": "Çelik ev alırken <em>bunu sorun</em>",
+          "h": "Çelik evde <em>bunu sorun</em>",
           "boy": 84,
           "p": "Cevapları teklifte yazılı isteyin.",
           "maddeler": [
