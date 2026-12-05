@@ -1,0 +1,96 @@
+{
+  "tarih": "2026-12-05",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Çelik ev mi, prefabrik ev mi? 100 m²'de kaba hesapla fark yaklaşık 770 bin TL 👇\n\n23 Kasım 2026 itibarıyla listemizde ortanca m² fiyatı çelik evde 17.705 TL, prefabrik evde 10.000 TL. 100 m² için kaba hesap: çelik ev yaklaşık 1.770.500 TL, prefabrik ev yaklaşık 1.000.000 TL. Çelik konstrüksiyon ev geniş açıklık ve dubleks planlarda öne çıkar; panel prefabrik genellikle daha hızlı ve m² başına daha ekonomiktir.\n\nPrefabrikTeklif çelik ev ve prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Çelik mi, prefabrik mi?\n📌 Kaydedin, firmaya sorarken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #prefabrikev #çelikkonstrüksiyonev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Karşılaştırma",
+          "h": "Çelik ev mi, prefabrik mi?<br><em>100 m²'de 770 bin fark.</em>",
+          "boy": 80,
+          "p": "Kaba hesap; 23 Kasım 2026 itibarıyla listemizdeki m² fiyatlarıyla.",
+          "img": "celik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "100 m² <em>kaba hesap</em>",
+          "boy": 84,
+          "p": "m² × listemizdeki ortanca m² fiyatı. Yaklaşık değerler.",
+          "maddeler": [
+            [
+              "Prefabrik ev",
+              "Yaklaşık 1.000.000 TL"
+            ],
+            [
+              "Çelik ev",
+              "Yaklaşık 1.770.500 TL"
+            ],
+            [
+              "Prefabrik m²",
+              "10.000 TL"
+            ],
+            [
+              "Çelik m²",
+              "17.705 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Hangisi <em>ne zaman?</em>",
+          "boy": 84,
+          "maddeler": [
+            [
+              "Çelik ev",
+              "Geniş açıklık, büyük pencere, dubleks ve villa planları."
+            ],
+            [
+              "Panel prefabrik",
+              "Genellikle daha hızlı ve m² başına daha ekonomik."
+            ],
+            [
+              "Çelikte dikkat",
+              "Isı köprüsü ve ses geçişi; dış cephede kesintisiz yalıtım isteyin."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Çelik ev alırken <em>bunu sorun</em>",
+          "boy": 84,
+          "p": "Cevapları teklifte yazılı isteyin.",
+          "maddeler": [
+            "Profil kalınlığı",
+            "Galvaniz sınıfı",
+            "Statik proje",
+            "Dış cephe yalıtımı",
+            "Ses yalıtımı",
+            "Garanti kapsamı"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Çelik mi, prefabrik mi?<br><em>Yoruma yazın.</em>",
+          "p": "m² ve ili yazın, firmalar 48 saatte fiyat versin.",
+          "img": "prefabrik-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
