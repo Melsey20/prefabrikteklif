@@ -1,0 +1,100 @@
+{
+  "tarih": "2026-12-06",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "3+1 konteyner ev kaça çıkar? 80–100 m² için kaba hesap yaklaşık 714 bin – 893 bin TL 👇\n\n23 Kasım 2026 itibarıyla listemizde konteyner evde ortanca m² fiyatı 8.929 TL; aynı 90 m² prefabrik evde kaba hesap yaklaşık 900.000 TL. Konteyner ev fiyatları farklı kapsamlarla verilir: mutfak, banyo, tesisat, nakliye ve KDV'nin dahil olup olmadığını teklifte yazılı isteyin.\n\nPrefabrikTeklif konteyner ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Kaç m² konteyner düşünüyorsunuz?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #konteynerevfiyatları #3artı1konteynerev #prefabrikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "3+1 konteyner ev<br><em>kaça çıkar?</em>",
+          "boy": 90,
+          "p": "Tahmininizi tutun; kaba hesap bir sonraki kartta.",
+          "img": "konteyner-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "3+1 konteyner <em>kaba hesap</em>",
+          "boy": 80,
+          "p": "m² × listemizdeki ortanca m² fiyatı (8.929 TL, 23 Kasım 2026). Yaklaşık.",
+          "maddeler": [
+            [
+              "80 m²",
+              "Yaklaşık 714.320 TL"
+            ],
+            [
+              "90 m²",
+              "Yaklaşık 803.610 TL"
+            ],
+            [
+              "100 m²",
+              "Yaklaşık 892.900 TL"
+            ],
+            [
+              "Konteyner m²",
+              "8.929 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Aynı 90 m²'de fark<br><em>yalnızca ~96 bin TL</em>",
+          "boy": 76,
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 803.610 TL"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 900.000 TL"
+            ],
+            [
+              "Konteynerde plan",
+              "Modül ölçüsüyle sınırlı; 3+1 için birden çok modül birleşir."
+            ],
+            [
+              "Aile evi",
+              "2+1 ve üstünde prefabrik çoğu zaman daha uygun."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Teklifte <em>bunu sorun</em>",
+          "boy": 84,
+          "p": "Konteyner fiyatları farklı kapsamlarla verilir.",
+          "maddeler": [
+            "Mutfak, banyo dahil mi?",
+            "Tesisat dahil mi?",
+            "Yalıtım kalınlığı",
+            "Doğrama tipi",
+            "Nakliye ve vinç",
+            "KDV dahil mi?"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Kaç m² konteyner<br><em>düşünüyorsunuz?</em>",
+          "p": "Yoruma yazın; m² ve ili girin, firmalar 48 saatte fiyat versin.",
+          "img": "konteyner-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
