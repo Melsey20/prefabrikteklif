@@ -99,7 +99,7 @@
   "reels": [],
   "yayin": {
     "hesap": "17841474767654199",
-    "durum": "yayın bekliyor",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
     "medya": {
       "tasarim": [
         "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9482774b-4479-4803-8e70-38fe1f275a27.jpg",
@@ -110,6 +110,12 @@
       ],
       "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/b2ea16b3-48a7-40a5-a5db-ba1af6311ba6.jpg",
       "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18005383853816720",
+        "zaman": "2026-12-06 10:00"
+      }
     }
   }
 }
