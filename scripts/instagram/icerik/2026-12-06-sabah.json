@@ -19,7 +19,7 @@
           "sablon": "liste",
           "koyu": true,
           "etiket": "2 / 5",
-          "h": "3+1 konteyner <em>kaba hesap</em>",
+          "h": "3+1 konteyner<br><em>kaba hesap</em>",
           "boy": 80,
           "p": "m² × listemizdeki ortanca m² fiyatı (8.929 TL, 23 Kasım 2026). Yaklaşık.",
           "maddeler": [
@@ -44,7 +44,7 @@
         {
           "sablon": "liste",
           "etiket": "3 / 5",
-          "h": "Aynı 90 m²'de fark<br><em>yalnızca ~96 bin TL</em>",
+          "h": "90 m² için fark<br><em>yalnızca ~96 bin TL</em>",
           "boy": 76,
           "maddeler": [
             [
@@ -72,7 +72,7 @@
           "boy": 84,
           "p": "Konteyner fiyatları farklı kapsamlarla verilir.",
           "maddeler": [
-            "Mutfak, banyo dahil mi?",
+            "Mutfak ve banyo",
             "Tesisat dahil mi?",
             "Yalıtım kalınlığı",
             "Doğrama tipi",

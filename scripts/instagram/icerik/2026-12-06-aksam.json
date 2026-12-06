@@ -126,7 +126,43 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.78,
+          "Hobi bahçesine ev konur mu?"
+        ],
+        [
+          2.22,
+          3.24,
+          "İzinsiz konmaz."
+        ],
+        [
+          3.78,
+          4.98,
+          "Konteyner de olsa,"
+        ],
+        [
+          5.16,
+          6.58,
+          "zemine oturan her ev"
+        ],
+        [
+          6.58,
+          7.42,
+          "yapı sayılır."
+        ],
+        [
+          7.6,
+          10.16,
+          "Haziran'dan beri izinsiz yapıya elektrik,"
+        ],
+        [
+          10.38,
+          11.72,
+          "su aboneliği verilmiyor."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-06-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
