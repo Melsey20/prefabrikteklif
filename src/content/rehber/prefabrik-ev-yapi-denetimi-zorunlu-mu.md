@@ -40,7 +40,7 @@ Kanun, evin betonarme, çelik, ahşap ya da prefabrik olmasına göre ayrım yap
 | Tarım ve hayvancılık yapıları | Entegre tesis niteliğinde olmayan |
 | Kamu yapıları ve ruhsata tabi olmayan yapılar | İmar Kanunu'nun 26. ve 27. maddelerindeki yapılar |
 
-Bu yüzden konut olarak kurulan birçok prefabrik ev için ilk bakılacak ölçü toplam inşaat alanıdır. Örneğin bir [tek katlı prefabrik ev](/tek-katli-prefabrik-ev-fiyatlari/) ya da [3+1 prefabrik ev](/prefabrik-ev-fiyatlari/3-1/) 200 m²'nin altında kalıyorsa ve köy dışında bir yerde kuruluyorsa bu muafiyetten yararlanır; modelin metrekaresini teklifte mutlaka yazılı olarak isteyin. [Dubleks prefabrik evlerde](/dubleks-prefabrik-ev-fiyatlari/) ise iki kat alanının toplamına bakılır; toplam 200 m²'yi aşarsa ev Kanun kapsamına girer.
+Bu yüzden konut olarak kurulan birçok prefabrik ev için ilk bakılacak ölçü toplam inşaat alanıdır. Örneğin bir [tek katlı prefabrik ev](/tek-katli-prefabrik-ev-fiyatlari/) ya da [3+1 prefabrik ev](/prefabrik-ev-fiyatlari/3-1/) toplamda 200 m²'nin altında kalıyorsa bu muafiyetten yararlanır; modelin metrekaresini teklifte mutlaka yazılı olarak isteyin. [Dubleks prefabrik evlerde](/dubleks-prefabrik-ev-fiyatlari/) ise iki kat alanının toplamına bakılır; toplam 200 m²'yi aşarsa ev Kanun kapsamına girer.
 
 Dikkat edilmesi gereken bir istisna var: **Aynı parselde birden fazla müstakil yapı varsa** ve bütün yapıların toplam inşaat alanı 200 m²'yi geçiyorsa Kanun yine uygulanır. Bahçeye ikinci bir prefabrik ev ya da büyük bir müştemilat eklemeyi düşünüyorsanız bu hesabı baştan yapın.
 
