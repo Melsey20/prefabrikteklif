@@ -1,0 +1,82 @@
+{
+  "tarih": "2026-12-07",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "750 bin TL'ye kaç m² ev çıkar? Prefabrik ev fiyatları m²'ye göre: konteynerde 84 m², tiny house'ta 19 m² 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 750.000 TL yaklaşık 84 m² konteyner ev, 75 m² prefabrik ev, 42 m² çelik ev, 39 m² bungalov, 29 m² ahşap ev ya da 19 m² tiny house ediyor. Temel, nakliye, montaj, KDV ve iç bitişi ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Kaç m² düşünüyorsunuz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerevfiyatları #çelikevfiyatları #tinyhousefiyat",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "750 bin TL'ye<br><em>kaç m² ev çıkar?</em>",
+          "boy": 88,
+          "p": "Cevap tipe göre 4 kat değişiyor. Kaydırın.",
+          "img": "prefabrik-c-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "750 bin TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 84 m²"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 75 m²"
+            ],
+            [
+              "Çelik ev",
+              "Yaklaşık 42 m²"
+            ],
+            [
+              "Bungalov",
+              "Yaklaşık 39 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 29 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 19 m²"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bu tutara <em>dahil değil</em>",
+          "boy": 84,
+          "p": "Çoğu ilan fiyatında yoktur; teklifte ayrıca sorun.",
+          "maddeler": [
+            "Temel",
+            "Nakliye ve montaj",
+            "KDV",
+            "İç bitiş"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Kaç m² düşünüyorsunuz?<br><em>Yoruma yazın.</em>",
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "celik-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
