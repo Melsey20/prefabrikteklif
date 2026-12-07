@@ -1542,8 +1542,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       for (const satir of b.gecersiz.split(/[\n,;\s]+/).slice(0, 500)) {
         const e = String(satir || '').trim().toLowerCase();
         if (!epostaMi(e)) continue;
-        await db.collection('tanitimKayit').doc(tanitimId(e)).set({ eposta: e, gecersiz: true, gecersizZaman: now() }, { merge: true });
-        for (const f of FIRMS.filter((x) => String(x.eposta || '').toLowerCase() === e)) { await db.collection('davetKayit').doc(f.slug).set({ gecersiz: true, gecersizEposta: e, gecersizZaman: now() }, { merge: true }); firma++; }
+        firma += (await adresGecersizYap({ db, FIRMS }, e, `yönetimden elle (${u.eposta})`, now)).firma;
         n++;
       }
       return { ok: true, isaretlendi: n, firma };
@@ -1993,4 +1992,77 @@ export async function epostaKuyruguIsle({ db, mail, simdi = Date.now, sinir = 60
     await doc.ref.delete(); gonderilen++;
   }));
   return { gonderilen, kalan: q.size - gonderilen };
+}
+
+// ---- Hatalı / ulaşmayan adresler: bir kez kalıcı hata veren adrese hiçbir akıştan tekrar e-posta gitmez ----
+export const tanitimKimlik = (eposta) => crypto.createHash('sha256').update(`tanitim:${eposta}`).digest('hex').slice(0, 24);
+// Kalıcı (adres kaynaklı) hata mı? Yalnız "kullanıcı/alan adı yok" türü retler sayılır.
+// "Engellendi / spam / politika" (5.7.x) retleri sayılmaz: kendi sunucumuz kara listeye girerse iyi adresler toplu işaretlenmesin.
+export function kaliciAdresHatasi(e) {
+  const kod = Number(e?.responseCode) || 0;
+  const metin = String(e?.response || e?.message || '');
+  if (kod && (kod < 500 || kod >= 600)) return false;
+  if (/\b5\.7\.\d+\b/.test(metin) || /spam|blocked|blacklist|policy|reputation|rate limit|engellen/i.test(metin)) return false;
+  if (/\b5\.1\.(1|2|3|6|10)\b/.test(metin) || /\b5\.4\.4\b/.test(metin)) return true;
+  return kod >= 550 && kod <= 553 && /user unknown|unknown user|no such user|does ?n.?t exist|not exist|mailbox (is )?(unavailable|not found)|recipient (address )?(rejected|unknown|not found)|invalid (recipient|address|mailbox)|address not found|bulunamad|kullan[ıi]c[ıi] yok/i.test(metin);
+}
+export async function adresGecersizYap({ db, FIRMS }, eposta, neden, simdi = Date.now) {
+  const e = String(eposta || '').trim().toLowerCase();
+  if (!epostaMi(e)) return { ok: false, firma: 0 };
+  await db.collection('tanitimKayit').doc(tanitimKimlik(e)).set({ eposta: e, gecersiz: true, gecersizZaman: simdi(), ...(neden ? { gecersizNeden: String(neden).slice(0, 200) } : {}) }, { merge: true });
+  let firma = 0;
+  for (const f of (FIRMS || []).filter((x) => String(x.eposta || '').toLowerCase() === e)) {
+    await db.collection('davetKayit').doc(f.slug).set({ gecersiz: true, gecersizEposta: e, gecersizZaman: simdi() }, { merge: true }); firma++;
+  }
+  return { ok: true, firma };
+}
+// Gönderim öncesi engel listesi (örnek başına 10 dk önbellek)
+export function gecersizListesi({ db, simdi = Date.now, sure = 10 * 60000 }) {
+  let set = null; let zaman = 0; let yukleniyor = null;
+  return {
+    async var(eposta) {
+      if (!set || simdi() - zaman > sure) {
+        yukleniyor ||= db.collection('tanitimKayit').where('gecersiz', '==', true).get()
+          .then((q) => { set = new Set(q.docs.map((d) => String(d.data().eposta || '').toLowerCase())); zaman = simdi(); })
+          .finally(() => { yukleniyor = null; });
+        await yukleniyor;
+      }
+      return set.has(String(eposta || '').trim().toLowerCase());
+    },
+    ekle(eposta) { set?.add(String(eposta || '').trim().toLowerCase()); },
+  };
+}
+// Alan adı e-posta alabiliyor mu? (MX ya da A kaydı yoksa "yok"; DNS geçici hata verirse "bilinmiyor" sayılır, işaretlenmez)
+export async function alanAdiDurumu(eposta, dns) {
+  const alan = String(eposta || '').split('@')[1]?.trim().toLowerCase();
+  if (!alan) return 'yok';
+  const yokMu = (err) => ['ENOTFOUND', 'ENODATA', 'NXDOMAIN'].includes(err?.code);
+  try { const mx = await dns.resolveMx(alan); if (mx?.length && !mx.every((m) => m.exchange === '' || m.exchange === '.')) return 'var'; if (mx?.length) return 'yok'; } catch (err) { if (!yokMu(err)) return 'bilinmiyor'; }
+  try { const a = await dns.resolve4(alan); return a?.length ? 'var' : 'yok'; } catch (err) { return yokMu(err) ? 'yok' : 'bilinmiyor'; }
+}
+// mail() için koruma: gönderim öncesi engel + kalıcı hata sonrası işaretleme (index.js kullanır; testlerde sahte dns ile denenir)
+export function epostaKorumasi({ db, FIRMS, dns, yoneticiMi = () => false, simdi = Date.now }) {
+  const engel = gecersizListesi({ db, simdi });
+  const alanOnbellek = new Map();
+  const tekAdres = (to) => { const e = String(to || '').trim().toLowerCase(); return e && !e.includes(',') && !yoneticiMi(e) ? e : ''; };
+  return {
+    async engelli(to) {
+      const e = tekAdres(to); if (!e) return false;
+      try {
+        if (await engel.var(e)) return 'daha önce geri döndü (geçersiz)';
+        const alan = e.split('@')[1];
+        let d = alanOnbellek.get(alan);
+        if (!d || simdi() - d.t > 6 * 3600000) { d = { durum: await alanAdiDurumu(e, dns), t: simdi() }; alanOnbellek.set(alan, d); }
+        if (d.durum === 'yok') { await adresGecersizYap({ db, FIRMS }, e, 'alan adı e-posta almıyor (MX/A kaydı yok)', simdi); engel.ekle(e); return 'alan adı e-posta almıyor'; }
+      } catch (err) { console.warn('Adres kontrolü yapılamadı, gönderime devam:', err?.message || err); }
+      return false;
+    },
+    async hataSonrasi(to, err) {
+      const e = tekAdres(to);
+      if (!e || !kaliciAdresHatasi(err)) return false;
+      await adresGecersizYap({ db, FIRMS }, e, String(err?.response || err?.message || '').slice(0, 200), simdi);
+      engel.ekle(e);
+      return true;
+    },
+  };
 }

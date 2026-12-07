@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FakeDb, FieldValue, Timestamp, zaman, res } from './fakeDb.js';
-import { createApp, teklifOzetleri, teklifTakipleri, fiyatKontrolu, fiyatAdaylari, sayfaMetni, katalogId, epostaKuyrugunaYaz, epostaKuyruguIsle } from '../app.js';
+import { createApp, teklifOzetleri, teklifTakipleri, fiyatKontrolu, fiyatAdaylari, sayfaMetni, katalogId, epostaKuyrugunaYaz, epostaKuyruguIsle, kaliciAdresHatasi, epostaKorumasi, alanAdiDurumu, tanitimKimlik } from '../app.js';
 
 const FIRMS = [{ slug: 'kardesler', kisaAd: 'Kardeşler', il: 'Malatya', tipler: ['prefabrik'] }, { slug: 'pramo', kisaAd: 'Pramo', il: 'Kocaeli', tipler: ['prefabrik'] }];
 const MODELS = [
@@ -775,4 +775,61 @@ test('yeni talep bildirimi ek bildirim adresine de ayrı e-posta olarak gider', 
   const yonetim = mails.filter((m) => m.subject.startsWith('Yeni talep:') && m.to !== 'satis@kardesler.com');
   assert.deepEqual(yonetim.map((m) => m.to).sort(), ['info@mitraajans.com', 'mitragrup4@gmail.com'], 'yinelenen adrese tek e-posta');
   assert.ok(yonetim[0].html.includes('Ali Veli'), 'yönetici bildirimi müşteri bilgisini içerir');
+});
+
+test('kalıcı adres hatası: yalnız "kullanıcı/alan adı yok" sayılır; geçici ve engelleme retleri sayılmaz', () => {
+  assert.equal(kaliciAdresHatasi({ responseCode: 550, response: '550 5.1.1 <a@b.com>: Recipient address rejected: User unknown' }), true);
+  assert.equal(kaliciAdresHatasi({ responseCode: 550, response: '550 No such user here' }), true);
+  assert.equal(kaliciAdresHatasi({ responseCode: 553, response: '553 5.1.2 Domain not found' }), true);
+  assert.equal(kaliciAdresHatasi({ responseCode: 421, response: '421 4.3.0 Temporary System Problem' }), false);
+  assert.equal(kaliciAdresHatasi({ responseCode: 550, response: '550 5.7.1 Message blocked as spam' }), false);
+  assert.equal(kaliciAdresHatasi({ responseCode: 554, response: '554 Your IP is on a blacklist' }), false);
+  assert.equal(kaliciAdresHatasi({ responseCode: 535, response: '535 Authentication failed' }), false);
+  assert.equal(kaliciAdresHatasi({ code: 'ETIMEDOUT', message: 'timeout' }), false);
+});
+
+const sahteDns = (tablo) => ({
+  async resolveMx(alan) { const v = tablo[alan]; if (v === 'yok') { const e = new Error('x'); e.code = 'ENOTFOUND'; throw e; } if (v === 'hata') { const e = new Error('x'); e.code = 'ESERVFAIL'; throw e; } if (v === 'amx') { const e = new Error('x'); e.code = 'ENODATA'; throw e; } return [{ exchange: 'mx.' + alan, priority: 1 }]; },
+  async resolve4(alan) { const v = tablo[alan]; if (v === 'amx') return ['1.2.3.4']; const e = new Error('x'); e.code = v === 'hata' ? 'ESERVFAIL' : 'ENOTFOUND'; throw e; },
+});
+
+test('alan adı durumu: MX yoksa A kaydına bakar; DNS geçici hatası "bilinmiyor" (işaretlenmez)', async () => {
+  const dns = sahteDns({ 'iyi.com': 'mx', 'olmayan.com': 'yok', 'sunucu.com': 'amx', 'gecici.com': 'hata' });
+  assert.equal(await alanAdiDurumu('a@iyi.com', dns), 'var');
+  assert.equal(await alanAdiDurumu('a@sunucu.com', dns), 'var');
+  assert.equal(await alanAdiDurumu('a@olmayan.com', dns), 'yok');
+  assert.equal(await alanAdiDurumu('a@gecici.com', dns), 'bilinmiyor');
+});
+
+test('e-posta koruması: geçersiz adrese gönderilmez, kalıcı hata ve ölü alan adı işaretlenir, yönetici asla engellenmez', async () => {
+  const db = new FakeDb();
+  const FIRMS = [{ slug: 'olu', eposta: 'info@olmayan.com' }, { slug: 'kotu', eposta: 'satis@iyi.com' }];
+  const dns = sahteDns({ 'iyi.com': 'mx', 'olmayan.com': 'yok', 'gecici.com': 'hata', 'gmail.com': 'mx' });
+  const k = epostaKorumasi({ db, FIRMS, dns, yoneticiMi: (e) => e === 'mitragrup4@gmail.com', simdi: zaman.simdi });
+  assert.equal(await k.engelli('musteri@iyi.com'), false);
+  assert.equal(await k.engelli('a@gecici.com'), false, 'DNS geçici hatasında gönderime devam');
+  // Ölü alan adı: işaretlenir, firma davet kaydı da kapanır
+  assert.ok(await k.engelli('info@olmayan.com'));
+  assert.equal(db.v.get(`tanitimKayit/${tanitimKimlik('info@olmayan.com')}`).gecersiz, true);
+  assert.equal(db.v.get('davetKayit/olu').gecersiz, true);
+  // Kalıcı ret: işaretlenir ve bir daha gönderilmez
+  assert.equal(await k.hataSonrasi('Satis@iyi.com', { responseCode: 550, response: '550 5.1.1 User unknown' }), true);
+  assert.equal(db.v.get('davetKayit/kotu').gecersizEposta, 'satis@iyi.com');
+  assert.ok(await k.engelli('satis@iyi.com'));
+  // Geçici hata işaretlemez
+  assert.equal(await k.hataSonrasi('musteri@iyi.com', { responseCode: 421, response: '421 4.3.0 Try again' }), false);
+  assert.equal(await k.engelli('musteri@iyi.com'), false);
+  // Yönetici adresi kalıcı hata alsa bile işaretlenmez, engellenmez
+  assert.equal(await k.hataSonrasi('mitragrup4@gmail.com', { responseCode: 550, response: '550 5.1.1 User unknown' }), false);
+  assert.equal(await k.engelli('mitragrup4@gmail.com'), false);
+  // Yeni bir koruma örneği (başka sunucu örneği) de kayıttan okuyup engeller
+  const k2 = epostaKorumasi({ db, FIRMS, dns, simdi: zaman.simdi });
+  assert.ok(await k2.engelli('satis@iyi.com'));
+});
+
+test('yönetimden elle geçersiz işaretleme aynı kaydı yazar', async () => {
+  const { db, call } = kur();
+  const r = await call('POST', '/api/yonetim/tanitim', { tok: 'tok-admin', body: { gecersiz: 'Bilgi@Ornek.com\nbozuk' } });
+  assert.equal(r.statusCode, 200, JSON.stringify(r.body));
+  assert.equal(db.v.get(`tanitimKayit/${tanitimKimlik('bilgi@ornek.com')}`)?.gecersiz, true);
 });

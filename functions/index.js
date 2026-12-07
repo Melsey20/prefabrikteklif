@@ -8,7 +8,8 @@ import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import nodemailer from 'nodemailer';
 import { readFileSync } from 'node:fs';
-import { createApp, teklifOzetleri, teklifTakipleri, fiyatKontrolu, epostaKuyrugunaYaz, epostaKuyruguIsle } from './app.js';
+import { promises as dnsP } from 'node:dns';
+import { createApp, teklifOzetleri, teklifTakipleri, fiyatKontrolu, epostaKuyrugunaYaz, epostaKuyruguIsle, epostaKorumasi } from './app.js';
 
 initializeApp();
 const db = getFirestore();
@@ -44,11 +45,17 @@ const FIRMS = JSON.parse(readFileSync(new URL('./firms.json', import.meta.url), 
 const MODELS = JSON.parse(readFileSync(new URL('./models.json', import.meta.url), 'utf8'));
 
 let _tx;
+// Hatalı / ulaşmayan adresler: işaretli adrese gönderilmez; alan adı e-posta almıyorsa ya da sunucu "kullanıcı yok" derse adres işaretlenir
+const yoneticiAdresi = (e) => { const a = ayar(); return new Set([a.admin, ...(a.bildirim || []), ...a.yoneticiler].map((x) => String(x || '').toLowerCase())).has(e); };
+let _koruma;
+const koruma = () => (_koruma ||= epostaKorumasi({ db, FIRMS, dns: dnsP, yoneticiMi: yoneticiAdresi }));
 // HTML'den düz metin sürümü (spam filtreleri yalnızca HTML içeren e-postaları sevmez)
 const duzMetin = (html) => html.replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, '$2 ($1)').replace(/<\/(p|h2|tr|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<td[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
 async function mail(to, subject, html, o = {}) {
   const pass = SMTP_PASS.value() || '';
   if (!to || !SMTP_USER.value() || pass.length < 2) { console.warn('E-posta ayarı eksik, gönderilmedi:', subject); return; }
+  const engel = await koruma().engelli(to);
+  if (engel) { console.log('E-posta gönderilmedi:', to, engel); return; }
   // Havuz: aynı anda en fazla 3 SMTP bağlantısı (Gmail çok sayıda eş zamanlı bağlantıda 421 4.3.0 ile geri çeviriyor)
   if (!_tx) _tx = nodemailer.createTransport({ host: SMTP_HOST.value(), port: Number(SMTP_PORT.value()), secure: Number(SMTP_PORT.value()) === 465, auth: { user: SMTP_USER.value(), pass }, pool: true, maxConnections: 3, maxMessages: 50 });
   // E-posta bildirim amaçlıdır: gönderilemezse ziyaretçinin işlemi asla hata vermez; kayıt yönetim panelinde görünür.
@@ -70,6 +77,7 @@ async function mail(to, subject, html, o = {}) {
   } catch (e) {
     console.error('E-posta gönderilemedi:', subject, e?.code || '', e?.message || e);
     if (e?.code === 'EAUTH') _tx = undefined;
+    if (await koruma().hataSonrasi(to, e).catch(() => false)) console.log('Adres kalıcı hata verdi, geçersiz işaretlendi:', to);
     await db.collection('epostaHatalari').add({ to: String(to).slice(0, 200), konu: String(subject).slice(0, 200), hata: String(e?.response || e?.message || e).slice(0, 300), kod: e?.code || '', zaman: FieldValue.serverTimestamp() }).catch(() => {});
   }
 }
