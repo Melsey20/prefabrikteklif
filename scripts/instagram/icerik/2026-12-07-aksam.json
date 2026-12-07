@@ -6,7 +6,7 @@
     {
       "ad": "A",
       "aciklama": "Prefabrik ev satan firmalar: müşteri fiyat istiyor, teklif sizden. Panelimizde fiyat bekleyen müşteriler var 👇\n\nTalep il, ev tipi, m², oda sayısı, bütçe, arsa durumu ve başlama zamanıyla firma panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz üyelik; vergi levhası yeter, kart bilgisi istenmez, komisyon yok.\n\nPrefabrikTeklif ev arayanların sorularını yanıtlar, fiyatları karşılaştırır ve talepleri doğru firmalara getirir.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikevfirmaları #prefabrikevüreticisi #bungalovev #prefabrikev",
-      "alt_text": "Üstte: Prefabrik satan firmalara. Başlık: Müşteri fiyat istiyor. Teklif sizden. Altında: Panelimizde fiyat bekleyen müşteriler var. İlk 50 firmaya 1 ay ücretsiz. Mavi gökyüzü altında ahşap kaplamalı bir bungalovun temsilî fotoğrafı; altta PrefabrikTeklif logosu ve prefabrikteklif.com.tr/firmalar-icin adresi.",
+      "alt_text": "Üstte: Prefabrik satan firmalara. Başlık: Müşteri fiyat istiyor. Teklif sizden. Altında: Panelimizde fiyat bekleyen müşteriler var. İlk 50 firmaya 1 ay ücretsiz. Gün batımında göl kenarında, ışıkları yanan A çatılı ahşap bir bungalovun temsilî fotoğrafı; altta PrefabrikTeklif logosu ve prefabrikteklif.com.tr/firmalar-icin adresi.",
       "kartlar": [
         {
           "sablon": "kapak",
@@ -68,7 +68,43 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.46,
+          "Prefabrik ev fiyatına"
+        ],
+        [
+          1.46,
+          2.9,
+          "KDV dahil mi?"
+        ],
+        [
+          3.5,
+          4.44,
+          "Çoğunlukla hayır."
+        ],
+        [
+          4.78,
+          6.54,
+          "KDV'yi yazan 150"
+        ],
+        [
+          6.54,
+          8.88,
+          "modelin 135'inde hariç."
+        ],
+        [
+          9.08,
+          10.54,
+          "\"+ KDV\" fiyatı,"
+        ],
+        [
+          10.54,
+          13.0,
+          "KDV dahil fiyatla karıştırmayın."
+        ]
+      ],
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-07-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
@@ -91,7 +127,7 @@
           "t": 3.0,
           "tur": "foto",
           "h": "Müşteri aramayın,<br><em>talepler size gelsin.</em>",
-          "img": "ahsap-c-960.webp"
+          "img": "bungalov-c-960.webp"
         },
         {
           "t": 7.45,
