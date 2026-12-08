@@ -18,7 +18,7 @@
         {
           "sablon": "liste",
           "etiket": "2 / 4",
-          "h": "Anahtar teslimde <em>firmaya ait</em>",
+          "h": "Anahtar teslimde<br><em>firmaya ait</em>",
           "boy": 80,
           "p": "Ev oturulmaya hazır teslim edilir.",
           "maddeler": [
@@ -57,7 +57,7 @@
         {
           "sablon": "cta",
           "etiket": "4 / 4",
-          "h": "Anahtar teslim mi, kaba mı?<br><em>Yoruma yazın.</em>",
+          "h": "Anahtar teslim mi,<br>kaba mı?<br><em>Yoruma yazın.</em>",
           "p": "Teklifleri kalem kalem isteyin; 48 saatte gelsin.",
           "img": "celik-b-960.webp",
           "cipler": [
@@ -111,7 +111,18 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.26,
+          "Tiny house'a DASK"
+        ],
+        [
+          1.26,
+          2.3,
+          "yapılır mı?"
+        ]
+      ],
       "sure": 16.6,
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-08-aksam-1.mp3",
       "ses": {
