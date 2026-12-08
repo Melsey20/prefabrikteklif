@@ -22,10 +22,22 @@
           "boy": 80,
           "p": "Ev oturulmaya hazır teslim edilir.",
           "maddeler": [
-            ["Montaj", "Ev arsanızda kurulur."],
-            ["Tesisat", "Elektrik ve su tesisatı döşenir."],
-            ["Islak hacimler", "Banyo ve mutfak tamamlanır."],
-            ["İç bitiş", "Parke, fayans, boya, vitrifiye."]
+            [
+              "Montaj",
+              "Ev arsanızda kurulur."
+            ],
+            [
+              "Tesisat",
+              "Elektrik ve su tesisatı döşenir."
+            ],
+            [
+              "Islak hacimler",
+              "Banyo ve mutfak tamamlanır."
+            ],
+            [
+              "İç bitiş",
+              "Parke, fayans, boya, vitrifiye."
+            ]
           ]
         },
         {
@@ -34,7 +46,12 @@
           "h": "Çoğu zaman <em>yine ayrı</em>",
           "boy": 84,
           "p": "“Anahtar teslim” her firmada aynı kapsam değil; teklifte yazılı sorun.",
-          "maddeler": ["Zemin betonu", "Nakliye ve vinç", "Ruhsat", "Altyapı bağlantısı"],
+          "maddeler": [
+            "Zemin betonu",
+            "Nakliye ve vinç",
+            "Ruhsat",
+            "Altyapı bağlantısı"
+          ],
           "img": "montaj-960.webp"
         },
         {
@@ -43,7 +60,11 @@
           "h": "Anahtar teslim mi, kaba mı?<br><em>Yoruma yazın.</em>",
           "p": "Teklifleri kalem kalem isteyin; 48 saatte gelsin.",
           "img": "celik-b-960.webp",
-          "cipler": ["Ücretsiz", "{firmaSayisi} firma", "{modelSayisi} model"]
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
         }
       ]
     }
@@ -53,19 +74,51 @@
       "seslendirme": "Tiny house'a DASK yapılır mı? Tekerlekliyse hayır, tapulu bina sayılmaz. Tapulu arsada konut olarak kurulan prefabrik evde ise zorunlu. Ruhsatsız evi Kurum sigortalamayabilir. Eviniz tekerlekli mi? Yoruma yazın, bağlantı profilde.",
       "aciklama": "Tiny house'a DASK yapılır mı? Tekerlekli tiny house'a hayır; tapulu arsadaki konut prefabrik evde zorunlu 👇\n\nTekerlekli tiny house tapuya kayıtlı bina değil, römork niteliğinde taşınabilir bir ürün; zorunlu deprem sigortası kapsamına girmez, uygun sigortayı acentenize sorun. Tapulu arsada konut olarak kurulan prefabrik, çelik ya da konteyner evde DASK zorunlu; ruhsatsız ya da projeye aykırı yapıyı Kurum sigortalamayabilir (6305 sayılı Kanun, md. 10). Temsilî görüntü.\n\nPrefabrikTeklif tiny house ve prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Eviniz tekerlekli mi olacak?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #dask #prefabrikev",
       "sahneler": [
-        {"t": 0, "tur": "video", "h": "Tiny house'a<br><em>DASK yapılır mı?</em>"},
-        {"t": 3.0, "tur": "foto", "h": "Tekerlekliyse <em>hayır.</em>", "img": "tiny-house-b-960.webp", "cipler": ["Tapulu bina sayılmaz"]},
-        {"t": 7.0, "tur": "foto", "h": "Tapulu arsada konutsa<br><em>DASK zorunlu.</em>", "img": "prefabrik-960.webp", "p": "Ruhsatsız evi Kurum sigortalamayabilir."},
-        {"t": 12.5, "tur": "son", "h": "Eviniz<br><em>tekerlekli mi?</em>"}
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Tiny house'a<br><em>DASK yapılır mı?</em>"
+        },
+        {
+          "t": 3.0,
+          "tur": "foto",
+          "h": "Tekerlekliyse <em>hayır.</em>",
+          "img": "tiny-house-b-960.webp",
+          "cipler": [
+            "Tapulu bina sayılmaz"
+          ]
+        },
+        {
+          "t": 7.0,
+          "tur": "foto",
+          "h": "Tapulu arsada konutsa<br><em>DASK zorunlu.</em>",
+          "img": "prefabrik-960.webp",
+          "p": "Ruhsatsız evi Kurum sigortalamayabilir."
+        },
+        {
+          "t": 12.5,
+          "tur": "son",
+          "h": "Eviniz<br><em>tekerlekli mi?</em>"
+        }
       ],
       "video": {
         "klipler": [
-          {"kaynak": "https://videos.pexels.com/video-files/35397698/15001396_2160_3840_30fps.mp4", "bas": 0, "bit": 3.0}
+          {
+            "kaynak": "https://videos.pexels.com/video-files/35397698/15001396_2160_3840_30fps.mp4",
+            "bas": 0,
+            "bit": 3.0
+          }
         ],
         "ses": "seslendirme"
       },
       "altyazi": "otomatik",
-      "sure": 16.0
+      "sure": 16.0,
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-08-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
