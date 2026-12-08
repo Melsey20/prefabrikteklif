@@ -1,0 +1,57 @@
+{
+  "tarih": "2026-12-08",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "100 m² ahşap ev kaça mal olur? Kaba hesap yaklaşık 2.610.000 TL; 60 m²'de 1.566.000 TL 👇\n\n23 Kasım 2026 itibarıyla listemizde ahşap ev m² ortancası 26.100 TL. Kaba hesap: 60 m² ≈ 1.566.000 TL, 80 m² ≈ 2.088.000 TL, 100 m² ≈ 2.610.000 TL, 120 m² ≈ 3.132.000 TL. Ahşap ev fiyatları listemizde 364.700 TL'den başlıyor; temel, nakliye ve KDV'yi ayrıca sorun.\n\nPrefabrikTeklif ahşap ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Kaç m² ahşap ev düşünüyorsunuz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#ahşapev #ahşapevfiyatları #100m2ahşapev #prefabrikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "100 m² ahşap ev<br><em>kaça çıkar?</em>",
+          "boy": 88,
+          "p": "Tahmininizi tutun; cevap bir sonraki kartta.",
+          "img": "ahsap-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Ahşap ev <em>≈ kaç TL?</em>",
+          "boy": 84,
+          "p": "m² ortancası 26.100 TL ile kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            ["60 m²", "Yaklaşık 1.566.000 TL"],
+            ["80 m²", "Yaklaşık 2.088.000 TL"],
+            ["100 m²", "Yaklaşık 2.610.000 TL"],
+            ["120 m²", "Yaklaşık 3.132.000 TL"]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 4",
+          "h": "Listemizde <em>ahşap ev</em>",
+          "boy": 84,
+          "p": "23 Kasım 2026 itibarıyla. Temel, nakliye ve KDV'yi ayrıca sorun.",
+          "maddeler": [
+            ["En ucuz model", "364.700 TL"],
+            ["Ortanca fiyat", "1.601.250 TL"],
+            ["m² ortancası", "26.100 TL"],
+            ["Seçenek", "31 model · 6 firma"]
+          ]
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Kaç m² düşünüyorsunuz?<br><em>Yoruma yazın.</em>",
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "bungalov-960.webp",
+          "cipler": ["Ücretsiz", "{firmaSayisi} firma", "{modelSayisi} model"]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
