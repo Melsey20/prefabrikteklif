@@ -89,14 +89,14 @@
           ]
         },
         {
-          "t": 7.0,
+          "t": 6.34,
           "tur": "foto",
           "h": "Tapulu arsada konutsa<br><em>DASK zorunlu.</em>",
           "img": "prefabrik-960.webp",
           "p": "Ruhsatsız evi Kurum sigortalamayabilir."
         },
         {
-          "t": 12.5,
+          "t": 12.6,
           "tur": "son",
           "h": "Eviniz<br><em>tekerlekli mi?</em>"
         }
@@ -112,7 +112,7 @@
         "ses": "seslendirme"
       },
       "altyazi": "otomatik",
-      "sure": 16.0,
+      "sure": 16.6,
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-08-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
