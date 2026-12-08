@@ -23,10 +23,22 @@
           "boy": 84,
           "p": "m² ortancası 26.100 TL ile kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
           "maddeler": [
-            ["60 m²", "Yaklaşık 1.566.000 TL"],
-            ["80 m²", "Yaklaşık 2.088.000 TL"],
-            ["100 m²", "Yaklaşık 2.610.000 TL"],
-            ["120 m²", "Yaklaşık 3.132.000 TL"]
+            [
+              "60 m²",
+              "Yaklaşık 1.566.000 TL"
+            ],
+            [
+              "80 m²",
+              "Yaklaşık 2.088.000 TL"
+            ],
+            [
+              "100 m²",
+              "Yaklaşık 2.610.000 TL"
+            ],
+            [
+              "120 m²",
+              "Yaklaşık 3.132.000 TL"
+            ]
           ]
         },
         {
@@ -36,10 +48,22 @@
           "boy": 84,
           "p": "23 Kasım 2026 itibarıyla. Temel, nakliye ve KDV'yi ayrıca sorun.",
           "maddeler": [
-            ["En ucuz model", "364.700 TL"],
-            ["Ortanca fiyat", "1.601.250 TL"],
-            ["m² ortancası", "26.100 TL"],
-            ["Seçenek", "31 model · 6 firma"]
+            [
+              "En ucuz model",
+              "364.700 TL"
+            ],
+            [
+              "Ortanca fiyat",
+              "1.601.250 TL"
+            ],
+            [
+              "m² ortancası",
+              "26.100 TL"
+            ],
+            [
+              "Seçenek",
+              "31 model · 6 firma"
+            ]
           ]
         },
         {
@@ -48,10 +72,28 @@
           "h": "Kaç m² düşünüyorsunuz?<br><em>Yoruma yazın.</em>",
           "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
           "img": "bungalov-960.webp",
-          "cipler": ["Ücretsiz", "{firmaSayisi} firma", "{modelSayisi} model"]
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
         }
       ]
     }
   ],
-  "reels": []
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayın bekliyor",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ef1bee16-19a8-4f64-b49a-4c76fcb5b61a.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/b4ecdbea-5bd3-4464-9d4f-eef43d5b8ebf.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6f186084-a366-4ed8-bced-d34c95f18ab5.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/eda4067b-d9f8-4f22-8408-5fdbbc3a84f9.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/3fba8999-26a3-4efc-92f0-324ec44a88d0.jpg",
+      "reels": []
+    }
+  }
 }
