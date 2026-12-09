@@ -1,0 +1,73 @@
+{
+  "tarih": "2026-12-09",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev depreme dayanıklı mı? Doğru tasarlanıp doğru kurulursa evet; “prefabrik” olması tek başına garanti değil 👇\n\nHafif yapıda deprem kuvvetleri daha düşüktür; ama güvenliği belirleyen statik proje (arsanıza ve zemin sınıfına göre), zemin etüdü ve temel, panel ve temel bağlantıları ile malzeme belgeleridir. Ruhsatlı her prefabrik evin statik projesi Türkiye Bina Deprem Yönetmeliği'ne uygun hazırlanmalı.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir; bu soruları teklif notunuza yazabilirsiniz.\n\n👇 Yoruma yazın: Evi hangi ilde kuracaksınız?\n📌 Kaydedin, firmayla görüşürken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #depremedayanıklıev #çelikev #prefabrikevfiyatları",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Deprem",
+          "h": "Prefabrik ev<br><em>depreme dayanıklı mı?</em>",
+          "boy": 84,
+          "p": "“Prefabrik” olması tek başına garanti değil. Kaydırın.",
+          "img": "celik-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "2 / 4",
+          "h": "Güvenliği <em>belirleyen 4 şey</em>",
+          "boy": 80,
+          "p": "Hafiflik avantajdır; asıl belirleyen tasarım ve montaj.",
+          "maddeler": [
+            [
+              "Statik proje",
+              "Arsanıza ve zemin sınıfına göre hesaplanmalı."
+            ],
+            [
+              "Zemin ve temel",
+              "Zemin etüdü yaptırın; temel projeye göre yapılsın."
+            ],
+            [
+              "Bağlantılar",
+              "Ankraj, bulon ve kaynak detayları projede olmalı."
+            ],
+            [
+              "Malzeme belgesi",
+              "Profil ve panel belgelerini isteyin."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Firmaya <em>bunu sorun</em>",
+          "boy": 84,
+          "p": "Cevapları yazılı isteyin; teklifleri bu açıdan da karşılaştırın.",
+          "maddeler": [
+            "Statik proje arsama özel mi?",
+            "Profil kalınlığı ne?",
+            "Temeli kim yapacak?",
+            "Deprem bölgesinde teslimat?"
+          ],
+          "img": "hero-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Evi hangi ilde<br>kuracaksınız?<br><em>Yoruma yazın.</em>",
+          "p": "İl ve m² yazın; teklifler 48 saatte gelsin.",
+          "img": "ahsap-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}

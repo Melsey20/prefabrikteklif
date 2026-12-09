@@ -1,0 +1,121 @@
+{
+  "tarih": "2026-12-09",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev fiyatına elektrik ve su bağlantısı dahil mi? İç tesisat çoğu zaman dahil, şebekeden eve kısım genelde değil 👇\n\nÇoğu firma evin içindeki elektrik ve sıhhi tesisatı pakete koyar; şebekeden eve kablo ve boru hattı, kazı, sayaç, abonelik ve bağlantı bedelleri ise çoğu zaman alıcıya aittir. Arsa şebekeye ne kadar uzaksa hat maliyeti o kadar artar; abonelik için de yapı kullanma izni (iskân) gerekir.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve tesisat kapsamı yazılı teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Arsanızda elektrik var mı?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerev #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Gizli maliyet",
+          "h": "Elektrik ve su<br><em>fiyata dahil mi?</em>",
+          "boy": 88,
+          "p": "İçerisi çoğu zaman dahil; dışarısı genelde değil.",
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "2 / 4",
+          "h": "Kim <em>öder?</em>",
+          "boy": 84,
+          "p": "Arsa şebekeye uzaksa hat maliyeti artar.",
+          "maddeler": [
+            [
+              "İç tesisat",
+              "Genelde pakette: evin içindeki elektrik ve su."
+            ],
+            [
+              "Şebeke hattı",
+              "Genelde ayrı: direkten eve kablo, boru ve kazı."
+            ],
+            [
+              "Sayaç ve abonelik",
+              "Genelde ayrı: bağlantı ve güvence bedelleri."
+            ],
+            [
+              "Atık su",
+              "Şebeke yoksa çözümü belediyeye sorun."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Teklifte <em>yazılı sorun</em>",
+          "boy": 84,
+          "p": "Unutmayın: abonelik için iskân gerekir.",
+          "maddeler": [
+            "Pano ve topraklama",
+            "Sayaç–ev hattı ve kazı",
+            "Su ve kanalizasyon hattı",
+            "Abonelik bedelleri"
+          ],
+          "img": "ic-mekan-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Arsanızda<br>elektrik var mı?<br><em>Yoruma yazın.</em>",
+          "p": "Tesisat kapsamı yazılı teklifler 48 saatte gelsin.",
+          "img": "konteyner-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Prefabrik eve yapı denetimi zorunlu mu? İki yüz metrekarenin altındaysa çoğu zaman hayır. Köyde bu sınır beş yüz metrekare. Ama ruhsat yine şart; sorumluluğu mimar ve mühendis üstlenir. Eviniz kaç metrekare? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Prefabrik eve yapı denetimi zorunlu mu? 200 m² altı müstakil evde çoğu zaman hayır; ama ruhsat yine şart 👇\n\n4708 sayılı Kanun'a göre bodrum hariç en çok 2 katlı, toplam 200 m²'yi geçmeyen müstakil evler; köy yerleşik alanında ve nüfusu 5000'in altındaki belediyelerde 500 m²'ye kadar konutlar yapı denetimi kapsamı dışında. Ruhsat ve iskân yine gerekir; denetim sorumluluğunu fennî mesul mimar ve mühendisler üstlenir. Aynı parselde toplam alan 200 m²'yi aşarsa Kanun uygulanır; belgeleri imar müdürlüğünden teyit edin. Temsilî görüntü.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Eviniz kaç m² olacak?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #yapıdenetimi #prefabrikevruhsatı #çelikev",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Prefabrik eve<br><em>yapı denetimi zorunlu mu?</em>"
+        },
+        {
+          "t": 3.2,
+          "tur": "sayi",
+          "h": "Çoğu zaman <em>hayır.</em>",
+          "n": 200,
+          "birim": "m² altı müstakil evde",
+          "cipler": [
+            "Köyde sınır 500 m²"
+          ]
+        },
+        {
+          "t": 8.0,
+          "tur": "foto",
+          "h": "Ama ruhsat<br><em>yine şart.</em>",
+          "img": "celik-c-960.webp",
+          "cipler": [
+            "Sorumlu: mimar ve mühendis"
+          ]
+        },
+        {
+          "t": 12.5,
+          "tur": "son",
+          "h": "Eviniz<br><em>kaç m²?</em>"
+        }
+      ],
+      "video": {
+        "klipler": [
+          {
+            "kaynak": "https://videos.pexels.com/video-files/8482295/8482295-hd_1080_1920_25fps.mp4",
+            "bas": 0,
+            "bit": 3.2
+          }
+        ],
+        "ses": "seslendirme"
+      },
+      "altyazi": "otomatik",
+      "sure": 16.0
+    }
+  ]
+}
