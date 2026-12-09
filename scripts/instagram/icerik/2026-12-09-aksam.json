@@ -111,7 +111,18 @@
         ],
         "ses": "seslendirme"
       },
-      "altyazi": "otomatik",
+      "altyazi": [
+        [
+          0.0,
+          1.72,
+          "Prefabrik eve yapı denetimi"
+        ],
+        [
+          1.72,
+          3.0,
+          "zorunlu mu?"
+        ]
+      ],
       "sure": 16.32,
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/1ca9472dbae7118d13a0a448e5a5b64566f5b5aa/scripts/instagram/ses/2026-12-09-aksam-1.mp3",
       "ses": {
