@@ -80,14 +80,14 @@
           "h": "Prefabrik eve<br><em>yapı denetimi zorunlu mu?</em>"
         },
         {
-          "t": 3.2,
+          "t": 3.1,
           "tur": "sayi",
           "h": "Çoğu zaman <em>hayır.</em>",
           "n": 200,
           "birim": "m² altı müstakil evde"
         },
         {
-          "t": 8.0,
+          "t": 6.64,
           "tur": "foto",
           "h": "Ama ruhsat<br><em>yine şart.</em>",
           "img": "celik-c-960.webp",
@@ -96,7 +96,7 @@
           ]
         },
         {
-          "t": 12.5,
+          "t": 11.48,
           "tur": "son",
           "h": "Eviniz<br><em>kaç m²?</em>"
         }
@@ -106,14 +106,14 @@
           {
             "kaynak": "https://videos.pexels.com/video-files/8482295/8482295-hd_1080_1920_25fps.mp4",
             "bas": 0,
-            "bit": 3.2
+            "bit": 3.1
           }
         ],
         "ses": "seslendirme"
       },
       "altyazi": "otomatik",
-      "sure": 16.0,
-      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-09-aksam-1.mp3",
+      "sure": 16.32,
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/1ca9472dbae7118d13a0a448e5a5b64566f5b5aa/scripts/instagram/ses/2026-12-09-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
         "model": "eleven_multilingual_v2",
