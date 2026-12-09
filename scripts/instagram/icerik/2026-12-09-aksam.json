@@ -71,7 +71,7 @@
   ],
   "reels": [
     {
-      "seslendirme": "Prefabrik eve yapı denetimi zorunlu mu? İki yüz metrekarenin altındaysa çoğu zaman hayır. Köyde bu sınır beş yüz metrekare. Ama ruhsat yine şart; sorumluluğu mimar ve mühendis üstlenir. Eviniz kaç metrekare? Yoruma yazın, bağlantı profilde.",
+      "seslendirme": "Prefabrik eve yapı denetimi zorunlu mu? İki yüz metrekarenin altındaysa çoğu zaman hayır. Ama ruhsat yine şart; sorumluluğu mimar ve mühendis üstlenir. Eviniz kaç metrekare? Yoruma yazın, bağlantı profilde.",
       "aciklama": "Prefabrik eve yapı denetimi zorunlu mu? 200 m² altı müstakil evde çoğu zaman hayır; ama ruhsat yine şart 👇\n\n4708 sayılı Kanun'a göre bodrum hariç en çok 2 katlı, toplam 200 m²'yi geçmeyen müstakil evler; köy yerleşik alanında ve nüfusu 5000'in altındaki belediyelerde 500 m²'ye kadar konutlar yapı denetimi kapsamı dışında. Ruhsat ve iskân yine gerekir; denetim sorumluluğunu fennî mesul mimar ve mühendisler üstlenir. Aynı parselde toplam alan 200 m²'yi aşarsa Kanun uygulanır; belgeleri imar müdürlüğünden teyit edin. Temsilî görüntü.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Eviniz kaç m² olacak?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #yapıdenetimi #prefabrikevruhsatı #çelikev",
       "sahneler": [
         {
@@ -84,10 +84,7 @@
           "tur": "sayi",
           "h": "Çoğu zaman <em>hayır.</em>",
           "n": 200,
-          "birim": "m² altı müstakil evde",
-          "cipler": [
-            "Köyde sınır 500 m²"
-          ]
+          "birim": "m² altı müstakil evde"
         },
         {
           "t": 8.0,
@@ -115,13 +112,7 @@
         "ses": "seslendirme"
       },
       "altyazi": "otomatik",
-      "sure": 16.0,
-      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-09-aksam-1.mp3",
-      "ses": {
-        "kaynak": "elevenlabs",
-        "model": "eleven_multilingual_v2",
-        "voice_id": "IuRRIAcbQK5AQk1XevPj"
-      }
+      "sure": 16.0
     }
   ]
 }
