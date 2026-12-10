@@ -13,7 +13,7 @@ const KULLANICI = { 'tok-admin': { uid: 'a1', email: 'info@mitraajans.com', emai
 function kur(o = {}) {
   const db = new FakeDb(); const mails = [];
   const app = createApp({
-    db, FieldValue, Timestamp, FIRMS, MODELS, saat: 48, simdi: zaman.simdi, fetch: o.fetch, kuyruk: o.kuyruk,
+    db, FieldValue, Timestamp, FIRMS, MODELS, saat: 48, simdi: zaman.simdi, fetch: o.fetch, kuyruk: o.kuyruk, iletisimKural: o.iletisimKural ?? 0,
     auth: { verifyIdToken: async (t) => { if (!KULLANICI[t]) throw new Error('bad'); return KULLANICI[t]; }, olusan: [], getUserByEmail: async () => { const e = new Error('yok'); e.code = 'auth/user-not-found'; throw e; }, async createUser(x) { this.olusan.push(x); return x; }, generatePasswordResetLink: async (e) => `https://p.firebaseapp.com/__/auth/action?mode=resetPassword&oobCode=KOD123&apiKey=k&continueUrl=x` },
     mail: async (to, subject, html) => { mails.push({ to, subject, html }); },
     ayar: () => ({ site: 'https://www.prefabrikteklif.com.tr', admin: 'info@mitraajans.com', bildirim: o.bildirim || [], yoneticiler: ['info@mitraajans.com'], placesKey: '' }),
@@ -64,17 +64,31 @@ test('teklif: talep isimsiz gider, fiyat veren firmaya müşteri bilgisi açıl�
   assert.equal(g.statusCode, 200); assert.equal(g.body.musteri, undefined); assert.equal(g.body.il, 'Malatya'); assert.equal(g.body.ad, undefined);
   const k = await call('POST', '/api/teklif-ver', { body: { t, f, fiyat: '590000', dahil: ['nakliye', 'kotu'] } });
   assert.equal(k.statusCode, 200, JSON.stringify(k.body));
-  assert.equal(k.body.musteri.telefon, '0532 111 22 33');
-  assert.ok(mails.some((m) => m.to === 'satis@kardesler.com' && m.html.includes('0532 111 22 33')), 'firmaya müşteri bilgisi gitmeli');
-  assert.ok(mails.some((m) => m.to === 'ali@ornek.com' && m.subject.includes('Kardeşler')), 'müşteriye yeni teklif bildirimi');
+  // Müşteri bilgisi fiyat verince değil, müşteri "İlgileniyorum" deyince açılır
+  assert.equal(k.body.musteri, undefined);
+  assert.ok(!mails.some((m) => m.to === 'satis@kardesler.com' && m.html.includes('0532 111 22 33')), 'fiyat verince firmaya telefon gitmemeli');
+  const yeniTk = mails.find((m) => m.to === 'ali@ornek.com' && m.subject.includes('Kardeşler'));
+  assert.ok(yeniTk, 'müşteriye yeni teklif bildirimi');
+  for (const c of ['ilgi', 'fiyat', 'detay']) assert.ok(yeniTk.html.includes(`&amp;cevap=${c}`) || yeniTk.html.includes(`&cevap=${c}`), `e-postada ${c} düğmesi`);
+  assert.ok(yeniTk.html.includes('İlgileniyorum') && yeniTk.html.includes('Fiyat yüksek') && yeniTk.html.includes('Detay istiyorum'));
   const g2 = await call('GET', '/api/talep', { query: { t, f } });
-  assert.equal(g2.body.verildi, true); assert.equal(g2.body.musteri.ad, 'Ali Veli');
+  assert.equal(g2.body.verildi, true); assert.equal(g2.body.musteri, undefined);
   const kotu = await call('GET', '/api/talep', { query: { t: t.split('.')[0] + '.yanlis', f } });
   assert.equal(kotu.statusCode, 404);
-  // Firma paneli aynı talebi görür
+  // Firma paneli aynı talebi görür (iletişim kilitli)
   const p = await call('GET', '/api/firma/ozet', { tok: 'tok-firma' });
   assert.equal(p.statusCode, 200, JSON.stringify(p.body));
-  assert.equal(p.body.talepler.length, 1); assert.equal(p.body.talepler[0].teklif.fiyat, 590000); assert.equal(p.body.talepler[0].musteri.telefon, '0532 111 22 33');
+  assert.equal(p.body.talepler.length, 1); assert.equal(p.body.talepler[0].teklif.fiyat, 590000); assert.equal(p.body.talepler[0].musteri, undefined);
+  // Müşteri "İlgileniyorum" der: firmaya iletişim bilgisi e-postayla gider, panelde açılır; yöneticiye bildirim
+  const talepId = t.split('.')[0];
+  const sahipKod = db.v.get(`talepler/${talepId}`).sahipKod;
+  const ilgi = await call('POST', '/api/teklif-karar', { body: { talep: talepId, firma: 'kardesler', karar: 'ilgi', k: `${talepId}.${sahipKod}`, not: 'Akşam arayın' } });
+  assert.equal(ilgi.statusCode, 200, JSON.stringify(ilgi.body));
+  assert.ok(mails.some((m) => m.to === 'satis@kardesler.com' && m.subject.startsWith('Müşteri teklifinizle ilgileniyor') && m.html.includes('0532 111 22 33') && m.html.includes('Akşam arayın')), 'ilgi sonrası firmaya iletişim');
+  assert.ok(mails.some((m) => m.to === 'info@mitraajans.com' && m.subject.startsWith('Müşteri ilgileniyor')), 'yöneticiye bildirim');
+  const p2 = await call('GET', '/api/firma/ozet', { tok: 'tok-firma' });
+  assert.equal(p2.body.talepler[0].musteri.telefon, '0532 111 22 33'); assert.equal(p2.body.talepler[0].teklif.karar, 'ilgi');
+  assert.equal((await call('GET', '/api/talep', { query: { t, f } })).body.musteri.ad, 'Ali Veli');
   // Kullanıcı hesabında teklif görünür (doğrulanmış e-posta ile eşleşme)
   const h = await call('GET', '/api/hesap', { tok: 'tok-user' });
   assert.equal(h.body.talepler.length, 1); assert.equal(h.body.talepler[0].teklifler[0].fiyat, 590000);
@@ -547,7 +561,7 @@ test('üye olmayan firmalar davet alır, ödeme yapmayan fiyat veremez, panelden
   assert.equal((await call2('POST', '/api/yonetim/firma', { tok: 'tok-admin', body: { slug: 'kardesler', sadeceAbonelik: true, abonelik: { durum: 'aktif' } } })).statusCode, 200);
   assert.ok(mails2.some((m) => m.to === 'satis@kardesler.com' && m.subject.startsWith('Üyeliğiniz aktif')));
   const t = await call2('POST', '/api/firma/teklif', { tok: 'tok-firma', body: { talep: tid, fiyat: 600000, not: 'Arsa eğimliyse zemin betonu +40.000 TL' } });
-  assert.equal(t.statusCode, 200, JSON.stringify(t.body)); assert.equal(t.body.musteri.telefon, '0532 111 22 33');
+  assert.equal(t.statusCode, 200, JSON.stringify(t.body)); assert.equal(t.body.musteri, undefined, 'iletişim müşteri ilgilenince açılır');
   // Doğrulanmış firma katalogda işaretlenir
   assert.ok((await call2('GET', '/api/katalog')).body.kayitlar.some((x) => x.id === 'uye:kardesler'));
   // Davet bağlantısıyla başvuru, sonra bildirim iptali; ikinci talepte davet gitmez
@@ -832,4 +846,24 @@ test('yönetimden elle geçersiz işaretleme aynı kaydı yazar', async () => {
   const r = await call('POST', '/api/yonetim/tanitim', { tok: 'tok-admin', body: { gecersiz: 'Bilgi@Ornek.com\nbozuk' } });
   assert.equal(r.statusCode, 200, JSON.stringify(r.body));
   assert.equal(db.v.get(`tanitimKayit/${tanitimKimlik('bilgi@ornek.com')}`)?.gecersiz, true);
+});
+
+test('fiyat alt sınırı: eksik yazılmış tutar (1955) reddedilir', async () => {
+  const { db, call } = kur();
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', tipler: ['prefabrik'], iller: ['*'], abonelik: { durum: 'aktif' } });
+  await call('POST', '/api/teklif', { body: TALEP });
+  const [, t, f] = await davetLink(db, 'kardesler');
+  const k = await call('POST', '/api/teklif-ver', { body: { t, f, fiyat: '1955' } });
+  assert.equal(k.statusCode, 400); assert.match(k.body.hata, /tam tutar/);
+  assert.equal((await call('POST', '/api/teklif-ver', { body: { t, f, fiyat: '1.955.000' } })).statusCode, 200);
+});
+
+test('kural öncesi verilmiş tekliflerde müşteri bilgisi firmada görünür kalır', async () => {
+  const { db, call } = kur({ iletisimKural: Number.MAX_SAFE_INTEGER });
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', tipler: ['prefabrik'], iller: ['*'], panelEpostalari: ['satis@kardesler.com'], abonelik: { durum: 'aktif' } });
+  await call('POST', '/api/teklif', { body: TALEP });
+  const [, t, f] = await davetLink(db, 'kardesler');
+  const k = await call('POST', '/api/teklif-ver', { body: { t, f, fiyat: '590000' } });
+  assert.equal(k.body.musteri.telefon, '0532 111 22 33');
+  assert.equal((await call('GET', '/api/firma/ozet', { tok: 'tok-firma' })).body.talepler[0].musteri.ad, 'Ali Veli');
 });

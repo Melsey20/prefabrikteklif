@@ -46,7 +46,7 @@ import { SITE } from '../site.config';
     import { modeller, kart, TIP_IMG } from '../scripts/modeller';
     const { KOMISYON, SAAT } = (window as any).__HS;
     const $ = (id: string) => document.getElementById(id)!;
-    let veri: any = null; let uid = ''; let misafirK = ''; let hedefTk = new URLSearchParams(location.search).get('tk') || ''; // hedefTk: e-postada tıklanan firmanın teklifine kaydır // misafirK: e-postadaki bağlantıyla hesap açmadan görüntüleme
+    let veri: any = null; let uid = ''; let misafirK = ''; let hedefTk = new URLSearchParams(location.search).get('tk') || ''; let cevap = new URLSearchParams(location.search).get('cevap') || ''; // hedefTk: e-postada tıklanan firmanın teklifine kaydır // misafirK: e-postadaki bağlantıyla hesap açmadan görüntüleme
     const say = (k: string, v: number) => { const e = document.querySelector(`[data-say=${k}]`); if (e) e.textContent = String(v); };
     const sure = (ms: number) => { const s = Math.round((ms - Date.now()) / 3600000); return s > 0 ? (s >= 24 ? `${Math.floor(s / 24)} gün ${s % 24} saat` : `${s} saat`) : ''; };
     const baslik = (t: any) => [t.tipAd, t.oda, t.m2 ? `${t.m2} m²` : '', [t.il, t.ilce].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
@@ -99,24 +99,37 @@ import { SITE } from '../site.config';
         h('label', { class: 'f' }, 'Firmaya notunuz', not), btn);
       kapat = modal('Teklifi kabul et', form);
     }
-    function redPenceresi(t: any, x: any) {
-      let neden = '';
-      const btn = h('button', { class: 'btn btn-p', type: 'submit', disabled: true }, 'Gönder') as HTMLButtonElement;
+    function ilgiPenceresi(t: any, x: any) {
+      const not = h('textarea', { rows: 2, maxlength: 600, placeholder: 'İsteğe bağlı: aranmak istediğiniz saat, sormak istedikleriniz…' }) as HTMLTextAreaElement;
+      const btn = h('button', { class: 'btn btn-p', type: 'submit' }, 'Evet, firma beni arasın') as HTMLButtonElement;
+      let kapat = () => {};
+      const form = h('form', { class: 'stack', style: { gap: '10px' }, onsubmit: async (e: Event) => { e.preventDefault(); btn.disabled = true; try { await kararGonder(t, x, 'ilgi', { not: not.value }); kapat(); toast(`${x.firma} firmasına iletildi; sizi arayacak.`); } catch (err: any) { toast(err.message); btn.disabled = false; } } },
+        h('p', { style: { margin: 0 } }, h('b', {}, x.firma), ` · ${tl(x.fiyat)} ${x.kdvDahil ? '(KDV dahil)' : '(KDV hariç)'}`),
+        h('p', { class: 'small', style: { margin: 0 } }, 'Adınız ve telefonunuz yalnızca bu firmayla paylaşılır; firma sizi arayıp sorularınızı yanıtlar. Diğer teklifleri karşılaştırmaya devam edebilirsiniz; bu bir sözleşme değildir.'),
+        h('label', { class: 'f' }, 'Firmaya notunuz', not), btn);
+      kapat = modal('Bu teklifle ilgileniyorum', form);
+    }
+    function redPenceresi(t: any, x: any, onSecim = '') {
+      let neden = onSecim;
+      const btn = h('button', { class: 'btn btn-p', type: 'submit', disabled: !onSecim }, 'Gönder') as HTMLButtonElement;
       const not = h('textarea', { rows: 2, maxlength: 600, placeholder: 'İsteğe bağlı: firmaya iletmek istediğiniz not' }) as HTMLTextAreaElement;
-      const cipler = h('div', { class: 'mj-hazir' }, ...RED.map(([k, v]) => h('button', { type: 'button', class: 'mj-cip', 'aria-pressed': 'false', onclick: (e: Event) => { neden = k; cipler.querySelectorAll('.mj-cip').forEach((c) => c.setAttribute('aria-pressed', String(c === e.currentTarget))); btn.disabled = false; } }, v)));
+      const cipler = h('div', { class: 'mj-hazir' }, ...RED.map(([k, v]) => h('button', { type: 'button', class: 'mj-cip', 'aria-pressed': String(k === onSecim), onclick: (e: Event) => { neden = k; cipler.querySelectorAll('.mj-cip').forEach((c) => c.setAttribute('aria-pressed', String(c === e.currentTarget))); btn.disabled = false; } }, v)));
       let kapat = () => {};
       const form = h('form', { class: 'stack', style: { gap: '10px' }, onsubmit: async (e: Event) => { e.preventDefault(); btn.disabled = true; try { await kararGonder(t, x, 'red', { neden, not: not.value }); kapat(); toast('Kaydedildi; firma bilgilendirildi.'); } catch (err: any) { toast(err.message); btn.disabled = false; } } },
         h('p', { class: 'small', style: { margin: 0 } }, `${x.firma} firmasına bu teklifle ilerlemeyeceğinizi bildiririz, sizi boşuna aramaz. Nedeni seçerseniz firma sonraki tekliflerini buna göre hazırlar.`),
         cipler, h('label', { class: 'f' }, 'Not', not), btn);
-      kapat = modal('Bu teklifle ilgilenmiyorum', form);
+      kapat = modal(onSecim === 'fiyat' ? 'Fiyat yüksek' : 'Bu teklifle ilgilenmiyorum', form);
     }
     function kararAlani(x: any, t: any) {
       const geri = (yazi: string) => h('button', { class: 'btn btn-g btn-s', type: 'button', onclick: async (e: Event) => { (e.currentTarget as HTMLButtonElement).disabled = true; try { await kararGonder(t, x, 'geri'); toast('Geri alındı'); } catch (err: any) { toast(err.message); } } }, yazi);
       if (x.karar === 'kabul') return h('div', { class: 'tk-karar ok' }, h('span', {}, h('b', {}, '✓ Bu teklifi seçtiniz. '), 'Firma sizi arayacak; sözleşmeden önce kapsamı, ödeme planını ve garantiyi yazılı isteyin.'), geri('Seçimi geri al'));
+      if (x.karar === 'ilgi') return h('div', { class: 'tk-karar ok' }, h('span', {}, h('b', {}, '✓ İlgilendiğinizi bildirdiniz. '), 'Firma sizi arayacak.'),
+        t.secilenFirma && t.secilenFirma !== x.firmaSlug ? null : h('button', { class: 'btn btn-p btn-s', type: 'button', onclick: () => kabulPenceresi(t, x) }, 'Bu teklifi seç'), geri('Geri al'));
       if (x.karar === 'red') return h('div', { class: 'tk-karar red' }, h('span', { class: 'small' }, 'Bu teklifle ilgilenmediğinizi bildirdiniz.'), geri('Geri al'));
       const baskasi = t.secilenFirma && t.secilenFirma !== x.firmaSlug;
       return h('div', { class: 'tk-karar' },
-        baskasi ? h('span', { class: 'xs muted' }, 'Başka bir teklifi seçtiniz. Bunu seçmek için önce o seçimi geri alın.') : h('button', { class: 'btn btn-p btn-kabul', type: 'button', onclick: () => kabulPenceresi(t, x) }, '✓ Bu teklifi kabul et'),
+        h('button', { class: 'btn btn-p btn-kabul', type: 'button', onclick: () => ilgiPenceresi(t, x) }, '✓ İlgileniyorum, beni arasın'),
+        baskasi ? h('span', { class: 'xs muted' }, 'Başka bir teklifi seçtiniz.') : h('button', { class: 'btn btn-g btn-s', type: 'button', onclick: () => kabulPenceresi(t, x) }, 'Bu teklifi seç'),
         h('button', { class: 'tk-red-l', type: 'button', onclick: () => redPenceresi(t, x) }, 'Bu teklifle ilgilenmiyorum'));
     }
     function teklifKart(x: any, en: boolean, t: any) {
@@ -273,6 +286,15 @@ import { SITE } from '../site.config';
       if (!hedefTk) return;
       const el = document.querySelector<HTMLElement>(`#p-talepler .hs-tk[data-firma="${CSS.escape(hedefTk)}"]`); hedefTk = '';
       if (el) { ac('talepler'); requestAnimationFrame(() => { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('vurgu'); setTimeout(() => el.classList.remove('vurgu'), 2400); }); }
+      // E-postadaki tek tık cevap: ilgili seçim hazır açılır, müşteri tek dokunuşla onaylar
+      const c = cevap; cevap = ''; if (!c || !el) return;
+      history.replaceState(null, '', location.pathname + location.search.replace(/[?&]cevap=[^&]*/, '').replace(/^&/, '?') + location.hash);
+      const tl0 = veri?.talepler?.find((tt: any) => tt.teklifler?.some((y: any) => y.firmaSlug === el.dataset.firma));
+      const x0 = tl0?.teklifler.find((y: any) => y.firmaSlug === el.dataset.firma);
+      if (!tl0 || !x0) return;
+      if (c === 'ilgi' && x0.karar !== 'ilgi' && x0.karar !== 'kabul') ilgiPenceresi(tl0, x0);
+      else if (c === 'fiyat' && x0.karar !== 'red') redPenceresi(tl0, x0, 'fiyat');
+      else if (c === 'detay') { const d = el.querySelector<HTMLDetailsElement>('details.mj-kutu'); if (d) { d.open = true; const ta = d.querySelector('textarea') as HTMLTextAreaElement | null; if (ta && !ta.value) ta.value = 'Teklifiniz hakkında daha fazla detay istiyorum: fiyata nelerin dahil olduğu, kat planı, nakliye ve ödeme planı.'; setTimeout(() => ta?.focus(), 400); } }
     }
     (async () => {
       try {

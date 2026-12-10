@@ -206,14 +206,14 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
       const not = h('textarea', { name: 'not', maxlength: 2000, rows: 4, placeholder: 'Müşteriye notunuz: önerdiğiniz model, malzeme, ödeme planı; “arsa eğimliyse zemin betonu +40.000 TL”, “nakliye 300 km’ye kadar dahil” gibi koşullar…' }) as HTMLTextAreaElement;
       const hata = h('p', { class: 'err', hidden: true, role: 'alert' });
       f.append(alan('Toplam fiyat (TL)', fiyat), h('label', { class: 'chk' }, kdv, ' Fiyata KDV dahil'), h('fieldset', {}, h('legend', {}, 'Fiyata dahil olanlar'), h('div', { class: 'two iki-kal' }, ...dahil)), h('div', { class: 'two iki-kal' }, alan('Teslim süresi (gün)', gun), alan('Garanti (yıl)', garanti)), alan('Teklif notu (koşullar, açıklamalar)', not), hata,
-        h('p', { class: 'xs muted', style: { margin: 0 } }, 'Fiyat verdiğinizde müşterinin ad, telefon ve e-postası size açılır. Bu bilgileri yalnızca bu talep için kullanın.'),
+        h('p', { class: 'xs muted', style: { margin: 0 } }, 'Müşteri teklifinizle ilgilendiğini bildirdiğinde ad, telefon ve e-postası size e-postayla gelir ve burada açılır. Bu arada müşteriye buradan mesaj yazabilirsiniz.'),
         h('button', { class: 'btn btn-p', type: 'submit' }, 'Fiyatı gönder'));
       f.addEventListener('submit', async (e) => {
         e.preventDefault(); hata.hidden = true;
-        if (paraSayi(fiyat.value) < 1000) { hata.textContent = 'Toplam fiyat yazın.'; hata.hidden = false; return; }
+        if (paraSayi(fiyat.value) < 10000) { hata.textContent = 'Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000).'; hata.hidden = false; return; }
         try {
           const r = await api('/api/firma/teklif' + fq, { talep: t.id, fiyat: paraSayi(fiyat.value), kdvDahil: kdv.checked, dahil: [...f.querySelectorAll<HTMLInputElement>('input[name=dahil]:checked')].map((x) => x.value), teslimGun: gun.value, garantiYil: garanti.value, not: not.value });
-          f.replaceChildren(h('div', { class: 'okmsg' }, h('b', {}, 'Fiyatınız kaydedildi. Müşteri bilgileri:'), h('p', { style: { margin: '8px 0 0' } }, `${r.musteri.ad} · `, h('a', { href: 'tel:' + r.musteri.telefon }, r.musteri.telefon), ' · ', h('a', { href: 'mailto:' + r.musteri.eposta }, r.musteri.eposta))));
+          f.replaceChildren(h('div', { class: 'okmsg' }, h('b', {}, 'Fiyatınız kaydedildi ve müşteriye iletildi.'), r.musteri ? h('p', { style: { margin: '8px 0 0' } }, `${r.musteri.ad} · `, h('a', { href: 'tel:' + r.musteri.telefon }, r.musteri.telefon), ' · ', h('a', { href: 'mailto:' + r.musteri.eposta }, r.musteri.eposta)) : h('p', { class: 'small', style: { margin: '8px 0 0' } }, 'Müşteri “İlgileniyorum” dediğinde iletişim bilgileri e-postanıza gelir ve burada açılır.')));
           yukle();
         } catch (err: any) { hata.textContent = err.message; hata.hidden = false; }
       });
@@ -277,7 +277,7 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
       box.replaceChildren(...[...V.talepler].sort((x: any, y: any) => sira(x) - sira(y) || y.olusturma - x.olusturma).map((t: any) => {
         const acik = !t.kapali;
         const kr = t.teklif?.karar;
-        const durum = kr === 'kabul' ? h('span', { class: 'st-b g', style: { background: '#0f5132', color: '#fff' } }, '🎉 Müşteri teklifinizi kabul etti') : kr === 'red' ? h('span', { class: 'st-b' }, 'Müşteri bu teklifle ilerlemeyecek') : kr === 'baska' ? h('span', { class: 'st-b' }, 'Müşteri başka teklifle ilerliyor') : t.teklif ? h('span', { class: 'st-b g' }, `Fiyat verdiniz: ${tl(t.teklif.fiyat)}`) : t.davet === 'red' ? h('span', { class: 'st-b' }, 'İlgilenmiyorum dediniz') : acik ? h('span', { class: 'st-b a' }, kalan(t.sonTarihMs)) : h('span', { class: 'st-b' }, 'Süre doldu');
+        const durum = kr === 'kabul' ? h('span', { class: 'st-b g', style: { background: '#0f5132', color: '#fff' } }, '🎉 Müşteri teklifinizi kabul etti') : kr === 'ilgi' ? h('span', { class: 'st-b g', style: { background: '#17663f', color: '#fff' } }, '📞 Müşteri ilgileniyor, arayın') : kr === 'red' ? h('span', { class: 'st-b' }, 'Müşteri bu teklifle ilerlemeyecek') : kr === 'baska' ? h('span', { class: 'st-b' }, 'Müşteri başka teklifle ilerliyor') : t.teklif ? h('span', { class: 'st-b g' }, `Fiyat verdiniz: ${tl(t.teklif.fiyat)}`) : t.davet === 'red' ? h('span', { class: 'st-b' }, 'İlgilenmiyorum dediniz') : acik ? h('span', { class: 'st-b a' }, kalan(t.sonTarihMs)) : h('span', { class: 'st-b' }, 'Süre doldu');
         return h('article', { class: 'item' },
           h('div', { class: 'row' }, h('b', {}, [t.tipAd, t.amacAd, t.oda, t.m2 ? `${t.m2} m²` : '', [t.il, t.ilce].filter(Boolean).join(' / ')].filter(Boolean).join(' · ')), durum),
           h('span', { class: 'small' }, [t.araziAd, t.butce, t.teslim, t.zaman, t.kapsam?.join(', ')].filter(Boolean).join(' · ')),
@@ -286,11 +286,11 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
           t.teklif ? h('div', { class: 'yt-tk-s en' }, h('div', { class: 'yt-tk-u' }, h('b', {}, 'Verdiğiniz fiyat'), h('strong', {}, tl(t.teklif.fiyat) + (t.teklif.kdvDahil ? ' · KDV dahil' : ' · KDV hariç'))),
             h('span', { class: 'xs muted' }, [t.teklif.teslimGun ? `${t.teklif.teslimGun} gün teslim` : '', t.teklif.garantiYil ? `${t.teklif.garantiYil} yıl garanti` : '', t.teklif.dahil?.length ? 'Dahil: ' + t.teklif.dahil.join(', ') : '', t.teklif.zaman ? tarih(t.teklif.zaman) : ''].filter(Boolean).join(' · ')),
             t.teklif.not ? h('span', { class: 'xs' }, 'Notunuz: “' + t.teklif.not + '”') : null,
-            kr === 'kabul' ? h('span', { class: 'small', style: { color: '#0f5132', fontWeight: 700 } }, 'Müşteriyi en kısa sürede arayın; keşif, sözleşme ve ödeme planını netleştirin.') : null,
+            kr === 'kabul' || kr === 'ilgi' ? h('span', { class: 'small', style: { color: '#0f5132', fontWeight: 700 } }, kr === 'ilgi' ? 'Müşteri teklifinizle ilgileniyor; en kısa sürede arayıp sorularını yanıtlayın.' : 'Müşteriyi en kısa sürede arayın; keşif, sözleşme ve ödeme planını netleştirin.') : null,
             kr === 'red' && t.teklif.kararNeden ? h('span', { class: 'small' }, 'Müşterinin nedeni: ', h('b', {}, t.teklif.kararNeden)) : null,
-            (kr === 'kabul' || kr === 'red') && t.teklif.kararNot ? h('span', { class: 'xs' }, 'Müşterinin notu: “' + t.teklif.kararNot + '”') : null) : null,
+            (kr === 'kabul' || kr === 'ilgi' || kr === 'red') && t.teklif.kararNot ? h('span', { class: 'xs' }, 'Müşterinin notu: “' + t.teklif.kararNot + '”') : null) : null,
           t.musteri ? h('div', { class: 'okmsg small', style: { padding: '10px 12px' } }, h('b', {}, t.musteri.ad), ' · ', h('a', { href: 'tel:' + t.musteri.telefon }, t.musteri.telefon), ' · ', h('a', { href: 'mailto:' + t.musteri.eposta }, t.musteri.eposta))
-            : h('span', { class: 'xs muted' }, '🔒 Müşteri bilgileri fiyat verince açılır'),
+            : h('span', { class: 'xs muted' }, t.teklif ? '🔒 Müşteri “İlgileniyorum” derse iletişim bilgileri açılır; bu arada mesaj yazabilirsiniz' : '🔒 Müşteri bilgileri, fiyat verdikten sonra müşteri ilgilenirse açılır'),
           t.teklif || (acik && t.davet !== 'red') || (t.mesajlar || []).length ? mesajlar(t) : null,
           !t.teklif && acik && t.davet !== 'red' ? h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
             V.uye ? h('button', { class: 'btn btn-p btn-s', type: 'button', 'data-talep': t.id, onclick: () => modal('Fiyat ver', teklifFormu(t)) }, 'Fiyat ver')
