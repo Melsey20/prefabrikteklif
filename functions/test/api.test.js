@@ -867,3 +867,13 @@ test('kural öncesi verilmiş tekliflerde müşteri bilgisi firmada görünür k
   assert.equal(k.body.musteri.telefon, '0532 111 22 33');
   assert.equal((await call('GET', '/api/firma/ozet', { tok: 'tok-firma' })).body.talepler[0].musteri.ad, 'Ali Veli');
 });
+
+test('başvuruyla katılan firmanın adı kod yerine kayıttaki adla görünür', async () => {
+  const { firmaGorunenAd, firmaAdlariniYenile } = await import('../app.js');
+  const db = new FakeDb();
+  await db.collection('firmalar').doc('sevkar').set({ ad: 'SEVKAR', aktif: true });
+  await firmaAdlariniYenile(db, Date.now() + 3600000);
+  assert.equal(firmaGorunenAd([], 'sevkar'), 'Sevkar');
+  assert.equal(firmaGorunenAd([], 'yeni-firma-adi'), 'Yeni Firma Adi');
+  assert.equal(firmaGorunenAd([{ slug: 'x', kisaAd: 'X Prefabrik' }], 'x'), 'X Prefabrik');
+});

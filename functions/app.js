@@ -104,8 +104,19 @@ const hata = (kod, mesaj) => { throw new HttpHata(kod, mesaj); };
  * @param {any[]} o.MODELS
  * @param {typeof fetch} [o.fetch]
  */
+
+// Sabit listede olmayan (başvuruyla katılan) firmaların görünen adı: firmalar kaydındaki ad, yoksa koddan düzgün yazım
+const _dinamikAd = new Map(); let _dinamikAdZaman = 0;
+const guzelAd = (x) => { const v = String(x || '').replace(/-/g, ' ').trim(); if (!v) return ''; return v === v.toLocaleUpperCase('tr') || v === v.toLocaleLowerCase('tr') ? v.toLocaleLowerCase('tr').replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('tr')) : v; };
+export async function firmaAdlariniYenile(db, simdi = Date.now()) {
+  if (simdi - _dinamikAdZaman < 10 * 60000) return;
+  _dinamikAdZaman = simdi;
+  try { const q = await db.collection('firmalar').get(); for (const d of q.docs) if (d.data().ad) _dinamikAd.set(d.id, d.data().ad); } catch { /* ad bulunamazsa koddan yazılır */ }
+}
+export const firmaGorunenAd = (FIRMS, slug) => FIRMS.find((f) => f.slug === slug)?.kisaAd || guzelAd(_dinamikAd.get(slug)) || guzelAd(slug);
+
 export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, MODELS, fetch: fetchFn = globalThis.fetch, saat = 48, maksFirma = 40, simdi = Date.now, kuyruk = null, iletisimKural }) {
-  const firmAd = (slug) => FIRMS.find((f) => f.slug === slug)?.kisaAd || slug;
+  const firmAd = (slug) => firmaGorunenAd(FIRMS, slug);
   const modelBul = (id) => MODELS.find((m) => m.id === id);
   const now = simdi;
   // Talep sırasında giden e-postalar: kuyruk varsa (canlı) Firestore kuyruğuna yazılır ve arka planda gönderilir;
@@ -1824,6 +1835,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
         res.set?.('Content-Type', `image/${d.tur}`); res.set?.('Cache-Control', 'public, max-age=31536000, immutable'); res.status(200);
         return res.send ? res.send(Buffer.from(d.veri)) : res.json({ boyut: d.boyut });
       }
+      await firmaAdlariniYenile(db, now());
       const fn = this.routes[`${req.method} ${String(req.path || '').replace(/\/$/, '')}`];
       const send = (code, body) => { res.status(code); if (!res.getHeader?.('Cache-Control')) res.set?.('Cache-Control', 'no-store'); return res.json(body); };
       if (!fn) return send(404, { hata: 'Bulunamadı' });
@@ -1842,7 +1854,8 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
 
 // ---- Süresi dolan talepleri tek e-postada müşteriye gönder ----
 export async function teklifOzetleri({ db, mail, ayar, FieldValue, Timestamp, FIRMS }) {
-  const firmAd = (slug) => FIRMS.find((f) => f.slug === slug)?.kisaAd || slug;
+  await firmaAdlariniYenile(db);
+  const firmAd = (slug) => firmaGorunenAd(FIRMS, slug);
   const q = await db.collection('talepler').where('durum', '==', 'acik').where('sonTarih', '<=', Timestamp.now()).limit(50).get();
   let n = 0;
   for (const doc of q.docs) {
@@ -1878,7 +1891,8 @@ export async function teklifOzetleri({ db, mail, ayar, FieldValue, Timestamp, FI
 // ---- Özetten 7 gün sonra müşteriye tek seferlik hatırlatma: "teklifleri inceleyebildiniz mi?" ----
 // Pencere 7–14 gün: günlük çalışır, her talep bir kez alır. Teklif gelmeyen, hepsini reddeden ya da süreç yönetimi isteyen müşteriye gitmez.
 export async function teklifTakipleri({ db, mail, ayar, FieldValue, Timestamp, FIRMS }) {
-  const firmAd = (slug) => FIRMS.find((f) => f.slug === slug)?.kisaAd || slug;
+  await firmaAdlariniYenile(db);
+  const firmAd = (slug) => firmaGorunenAd(FIRMS, slug);
   const simdi = Timestamp.now().toMillis(); const GUN = 86400000;
   const q = await db.collection('talepler').where('durum', '==', 'gonderildi').where('ozetZamani', '<=', Timestamp.fromMillis(simdi - 7 * GUN)).where('ozetZamani', '>=', Timestamp.fromMillis(simdi - 14 * GUN)).limit(100).get();
   const site = ayar().site; let n = 0;
