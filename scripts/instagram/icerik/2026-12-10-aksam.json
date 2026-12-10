@@ -1,0 +1,151 @@
+{
+  "tarih": "2026-12-10",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev satan firmalar: fiyat bekleyen müşteri var, kim teklif verecek? 👇\n\nTalep; il, ev tipi, m², oda sayısı, bütçe, arsa durumu ve başlama zamanıyla firma panelinize gelir. Yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. İlk 50 firmaya 1 ay ücretsiz üyelik; vergi levhası yeter, kart bilgisi istenmez, komisyon yok.\n\nPrefabrikTeklif ev arayanların sorularını yanıtlar, fiyatları karşılaştırır ve talepleri doğru firmalara getirir.\n\n👇 Yoruma yazın: En çok hangi ev tipini üretiyorsunuz?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikevfirmaları #prefabrikevüreticisi #konteynerev #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Prefabrik satan firmalara",
+          "h": "Fiyat bekleyen müşteri var.<br><em>Kim teklif verecek?</em>",
+          "boy": 76,
+          "p": "İli, m²'si ve bütçesi belli. Sıra sizin fiyatınızda.",
+          "img": "konteyner-960.webp",
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "2 / 3",
+          "h": "Teklif vermeden önce<br><em>hepsini görürsünüz</em>",
+          "boy": 76,
+          "p": "Eksik bilgi varsa müşteriye panelden sorun.",
+          "maddeler": [
+            [
+              "Nerede?",
+              "Yalnız hizmet verdiğiniz iller; arsa durumu yazar."
+            ],
+            [
+              "Ne istiyor?",
+              "Ev tipi, m² ve oda sayısı."
+            ],
+            [
+              "Bütçesi ne?",
+              "Ayırdığı bütçe talepte yazar."
+            ],
+            [
+              "Ne zaman?",
+              "Başlamak istediği zaman da belli."
+            ]
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "3 / 3",
+          "h": "İlk 50 firmaya<br><em>1 ay ücretsiz.</em>",
+          "p": "Vergi levhanız yeter, kart bilgisi istenmez.",
+          "img": "celik-b-960.webp",
+          "cipler": [
+            "Komisyon yok",
+            "Yalnız sizin illeriniz"
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Tekerlekli tiny house tarlaya konur mu? Plakalıysa, kural olarak ruhsat aranmaz. Ama tarlada sürekli kalırsanız, elektrik ve su aboneliği alamayabilirsiniz. Zemine sabitlerseniz, yapı sayılabilir. Siz nereye koyardınız? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Tekerlekli tiny house tarlaya konur mu? Plakalıysa kural olarak ruhsat aranmaz; ama iki tuzağı var 👇\n\n1) Haziran 2026 düzenlemesiyle tarım arazisindeki izinsiz yapılara elektrik, su ve doğal gaz aboneliği verilmiyor; tarlada uzun süreli yerleşirseniz abonelik alamayabilirsiniz. 2) Tekerleği sökülüp zemine sabitlenirse yapı sayılabilir, ruhsat gerekir. O2 tip onay belgesi ve plaka şart; belediyeden ve il tarım ve orman müdürlüğünden teyit edin. Temsilî görüntü.\n\nPrefabrikTeklif tiny house sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Siz nereye koyardınız?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #tinyhousetürkiye #tarlayaev",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Tekerlekli tiny house<br><em>tarlaya konur mu?</em>"
+        },
+        {
+          "t": 3.2,
+          "tur": "video",
+          "h": "Plakalıysa kural olarak<br><em>ruhsat aranmaz.</em>"
+        },
+        {
+          "t": 6.4,
+          "tur": "liste",
+          "h": "Ama iki <em>tuzak var</em>",
+          "ikon": "✕",
+          "maddeler": [
+            "Elektrik, su bağlanmayabilir",
+            "Sabitlenirse yapı sayılabilir"
+          ]
+        },
+        {
+          "t": 12,
+          "tur": "son",
+          "h": "Siz nereye<br><em>koyardınız?</em>"
+        }
+      ],
+      "video": {
+        "klipler": [],
+        "ses": "seslendirme"
+      },
+      "sure": 17
+    },
+    {
+      "seslendirme": "Prefabrik ev satıyor musunuz? Müşterinin bütçesini baştan bilin. Panelimizde fiyat bekleyen müşteriler var; talepler yalnız hizmet verdiğiniz illerden, metrekare ve bütçesiyle gelir. İlk elli firmaya bir ay ücretsiz, kart bilgisi yok. Başvuru bağlantısı profilde.",
+      "aciklama": "Prefabrik ev satan firmalar: müşterinin bütçesini teklif vermeden önce bilin 👇\n\nPanelimizde fiyat bekleyen müşteriler var. Talepler il, ev tipi, m², bütçe ve arsa durumuyla gelir; yalnızca hizmet verdiğiniz illerden. İlk 50 firmaya 1 ay ücretsiz üyelik; vergi levhası yeter, kart bilgisi istenmez, komisyon yok.\n\nPrefabrikTeklif ev arayanların sorularını yanıtlar, fiyatları karşılaştırır ve talepleri doğru firmalara getirir.\n\n👇 Yoruma yazın: Hangi illere teslimat yapıyorsunuz?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikevfirmaları #prefabrikevüreticisi #prefabrikev #bungalovev",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "foto",
+          "h": "Prefabrik ev<br><em>satıyor musunuz?</em>",
+          "img": "prefabrik-960.webp"
+        },
+        {
+          "t": 3,
+          "tur": "foto",
+          "h": "Müşterinin bütçesini<br><em>baştan bilin.</em>",
+          "img": "bungalov-960.webp"
+        },
+        {
+          "t": 6.2,
+          "tur": "liste",
+          "h": "Talep <em>hazır gelir</em>",
+          "ikon": "✓",
+          "maddeler": [
+            "Fiyat bekleyen müşteriler",
+            "Yalnız sizin illeriniz",
+            "m² ve bütçe belli"
+          ]
+        },
+        {
+          "t": 12,
+          "tur": "sayi",
+          "h": "İlk 50 firmaya",
+          "n": 1,
+          "birim": "ay ücretsiz",
+          "cipler": [
+            "Kart bilgisi yok",
+            "Vergi levhası yeter"
+          ]
+        },
+        {
+          "t": 15.5,
+          "tur": "son",
+          "h": "Başvuru bağlantısı<br><em>profilde.</em>"
+        }
+      ],
+      "sure": 18.5
+    }
+  ],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "taslak"
+  }
+}

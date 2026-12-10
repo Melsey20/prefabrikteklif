@@ -1,0 +1,81 @@
+{
+  "tarih": "2026-12-10",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "60 m² prefabrik ev fiyatları: 536 bin TL mi, 1,6 milyon TL mi? Tipe göre yaklaşık 3 kat fark var 👇\n\nKaba hesap (60 m² × ortanca m² fiyatı, 23 Kasım 2026 itibarıyla listemizde): konteyner ev yaklaşık 536 bin, prefabrik ev 600 bin, çelik ev 1 milyon 62 bin, bungalov 1 milyon 160 bin, ahşap ev 1 milyon 566 bin TL. Zemin betonu, nakliye ve KDV çoğu zaman ayrıdır. Temsilî görsel.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bu beş evden hangisini seçerdiniz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #konteynerev #çelikev #ahşapev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Aynı m², farklı fiyat",
+          "h": "60 m² ev: 536 bin mi,<br><em>1,6 milyon mu?</em>",
+          "boy": 84,
+          "p": "Aynı metrekare, tipe göre yaklaşık 3 kat fark. Kaydırın.",
+          "img": "ahsap-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "etiket": "2 / 4",
+          "h": "60 m² için <em>kaba hesap</em>",
+          "boy": 80,
+          "p": "60 × ortanca m² fiyatı. 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "≈ 536.000 TL"
+            ],
+            [
+              "Prefabrik ev",
+              "≈ 600.000 TL"
+            ],
+            [
+              "Çelik ev",
+              "≈ 1.062.000 TL"
+            ],
+            [
+              "Bungalov",
+              "≈ 1.160.000 TL"
+            ],
+            [
+              "Ahşap ev",
+              "≈ 1.566.000 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bu tutara <em>ekleyin</em>",
+          "boy": 84,
+          "p": "Çoğu ilanda ayrıdır; teklifte dahil mi diye yazılı sorun.",
+          "maddeler": [
+            "Zemin betonu",
+            "Nakliye ve vinç",
+            "KDV",
+            "İç bitiş"
+          ],
+          "img": "montaj-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Hangi evi<br>seçerdiniz?<br><em>Yoruma yazın.</em>",
+          "p": "İl ve m² yazın; teklifler 48 saatte gelsin.",
+          "img": "bungalov-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "taslak"
+  }
+}
