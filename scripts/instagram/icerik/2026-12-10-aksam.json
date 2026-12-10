@@ -95,7 +95,13 @@
         "klipler": [],
         "ses": "seslendirme"
       },
-      "sure": 17
+      "sure": 17,
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-10-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     },
     {
       "seslendirme": "Prefabrik ev satıyor musunuz? Müşterinin bütçesini baştan bilin. Panelimizde fiyat bekleyen müşteriler var; talepler yalnız hizmet verdiğiniz illerden, metrekare ve bütçesiyle gelir. İlk elli firmaya bir ay ücretsiz, kart bilgisi yok. Başvuru bağlantısı profilde.",
