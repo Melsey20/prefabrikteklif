@@ -123,6 +123,8 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   // ziyaretçi SMTP'yi beklemez. Kuyruk yoksa (testler) doğrudan gönderilir.
   const ileti = (to, subject, html, o) => (to ? { to, subject, html, o: o || {} } : null);
   // Yeni talep bildirimleri: yönetici adresi + ek bildirim adresleri (her biri ayrı e-posta)
+  // Yönetimin aksiyon alması gereken e-postalar: panel yöneticisi + ek bildirim adresleri (ör. mitragrup4@gmail.com)
+  const yonetimMail = (...r) => { const a = ayar(); return Promise.all([...new Set([a.admin, ...(a.bildirim || [])].filter(Boolean))].map((to) => mail(to, ...r))); };
   const yonetimIleti = (...r) => { const a = ayar(); return [...new Set([a.admin, ...(a.bildirim || [])].filter(Boolean))].map((to) => ileti(to, ...r)); };
   async function gonder(liste) {
     const l = liste.filter(Boolean);
@@ -491,7 +493,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const a = ayar();
     const kampanyaAcik = (await kurucuKalan()) > 0;
     await Promise.allSettled([
-      mail(a.admin, `Firma başvurusu: ${d.marka || d.unvan}${kampanyaAcik ? ' (1 ay ücretsiz kampanya)' : ''}`, sablon('Yeni firma başvurusu', kart(Object.entries({ Unvan: d.unvan, Marka: d.marka, 'Vergi dairesi': d.vergiDairesi, 'Vergi no': d.vergiNo, 'Merkez il': d.merkezIl, Evrak: evrak.map((e) => `${EVRAK_TUR[e.tur]} (${e.ad})`).join(', '), 'Listedeki kaydı': d.mevcut, 'Talep davetinden': d.davet ? 'Evet' : '', 'Reklam isteği': d.reklam.length ? `${d.reklam.map((k) => REKLAM_PAKET[k].ad).join(', ')} (aylık ${tl(d.reklam.reduce((t, k) => t + REKLAM_PAKET[k].fiyat, 0))}, üyeliğe ek)` : '', Adres: d.adres, Web: d.web, Yetkili: d.yetkili, Telefon: d.telefon, 'E-posta': d.eposta, Tipler: d.tipler.map((t) => TIP_AD[t]).join(', '), İller: d.iller, Belgeler: d.belgeler, Referanslar: d.referanslar, Not: d.not, Üyelik: `Aylık ${ABONELIK_TL} TL ve üyelik sözleşmesi onaylandı` })) + buton(`${a.site}/yonetim/#onaylar`, 'Onaylamak için yönetim paneli') + `<p>Başvuru no: ${ref.id}</p>`)),
+      yonetimMail(`Firma başvurusu: ${d.marka || d.unvan}${kampanyaAcik ? ' (1 ay ücretsiz kampanya)' : ''}`, sablon('Yeni firma başvurusu', kart(Object.entries({ Unvan: d.unvan, Marka: d.marka, 'Vergi dairesi': d.vergiDairesi, 'Vergi no': d.vergiNo, 'Merkez il': d.merkezIl, Evrak: evrak.map((e) => `${EVRAK_TUR[e.tur]} (${e.ad})`).join(', '), 'Listedeki kaydı': d.mevcut, 'Talep davetinden': d.davet ? 'Evet' : '', 'Reklam isteği': d.reklam.length ? `${d.reklam.map((k) => REKLAM_PAKET[k].ad).join(', ')} (aylık ${tl(d.reklam.reduce((t, k) => t + REKLAM_PAKET[k].fiyat, 0))}, üyeliğe ek)` : '', Adres: d.adres, Web: d.web, Yetkili: d.yetkili, Telefon: d.telefon, 'E-posta': d.eposta, Tipler: d.tipler.map((t) => TIP_AD[t]).join(', '), İller: d.iller, Belgeler: d.belgeler, Referanslar: d.referanslar, Not: d.not, Üyelik: `Aylık ${ABONELIK_TL} TL ve üyelik sözleşmesi onaylandı` })) + buton(`${a.site}/yonetim/#onaylar`, 'Onaylamak için yönetim paneli') + `<p>Başvuru no: ${ref.id}</p>`)),
       mail(d.eposta, 'Başvurunuz alındı', sablon('Başvurunuz alındı', `<p>Sayın ${esc(d.yetkili)},</p><p>PrefabrikTeklif firma başvurunuz ve yüklediğiniz belgeler (${evrak.map((e) => esc(EVRAK_TUR[e.tur])).join(', ')}) alındı. Vergi levhanızı kontrol edip en geç 1 iş günü içinde dönüş yapacağız.</p><p>${kampanyaAcik ? `Açılış kampanyası kapsamında başvurunuz onaylanınca üyeliğiniz <b>1 ay ücretsiz</b> açılır; ödeme yapmadan size gelen taleplere hemen fiyat verebilirsiniz. Sonrasında devam ederseniz aylık ${ABONELIK_TL} TL ödersiniz.` : `Başvurunuz onaylandığında aylık <b>${ABONELIK_TL} TL</b> üyelik bedeli için ödeme bağlantısını e-postayla ileteceğiz. Ödeme sonrası firmanız “Üye firma” rozetiyle görünür ve size gelen taleplere fiyat verebilirsiniz.`}${d.davet ? ' Sizi davet eden talep de panelinizde olacak.' : ''}${d.reklam.length ? ` Seçtiğiniz reklam alanları (${esc(d.reklam.map((k) => REKLAM_PAKET[k].ad).join(', '))}) için uygunluğu kontrol edip ayrıca dönüş yapacağız.` : ''} Onay e-postasında şifrenizi belirleyip <b>${esc(d.eposta)}</b> adresiyle <a href="${esc(a.site)}/firma-paneli/">firma paneline</a> girmenizi sağlayan bir bağlantı olacak; oradan ürün ve fiyatlarınızı yönetebileceksiniz.</p><p style="font-size:12px;color:#4a5751">Onayladığınız sözleşme: <a href="${esc(a.site)}/firma-uyelik-sozlesmesi/">Firma üyelik sözleşmesi</a></p>`)),
     ]);
     return { ok: true };
@@ -542,7 +544,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (!d.ad || !epostaMi(d.eposta) || d.mesaj.length < 5) hata(400, 'Adınızı, e-postanızı ve mesajınızı yazın.');
     if (!(await rateLimit(req, 'iletisim', 5))) hata(429, 'Çok fazla mesaj gönderildi, biraz sonra tekrar deneyin.');
     await db.collection('iletisimMesajlari').add({ ...d, durum: 'yeni', zaman: FieldValue.serverTimestamp() });
-    await mail(ayar().admin, `Siteden mesaj (${ILETISIM_KONU[d.konu]}): ${d.ad}`, sablon('Siteden yeni mesaj', kart([['Ad', d.ad], ['E-posta', d.eposta], ['Konu', ILETISIM_KONU[d.konu]], ['Mesaj', d.mesaj], ['Sayfa', d.sayfa]])));
+    await yonetimMail(`Siteden mesaj (${ILETISIM_KONU[d.konu]}): ${d.ad}`, sablon('Siteden yeni mesaj', kart([['Ad', d.ad], ['E-posta', d.eposta], ['Konu', ILETISIM_KONU[d.konu]], ['Mesaj', d.mesaj], ['Sayfa', d.sayfa]])));
     return { ok: true };
   }
 
@@ -591,7 +593,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       if (metin.length < 30) hata(400, 'Yorum en az 30 karakter olmalı.');
       const ad = String(s.data().ad || '').split(' ');
       await db.collection('yorumlar').add({ firma, talep: id, puanlar, puan, metin, satinAldi: true, asama: b.asama === 'teslim' ? 'teslim' : 'sozlesme', adGoster: `${ad[0] || ''} ${(ad[1] || '').slice(0, 1)}.`.trim(), durum: 'bekliyor', belgeNotu: str(b.belge, 300), zaman: FieldValue.serverTimestamp() });
-      await mail(ayar().admin, `Onay bekleyen yorum: ${firmAd(firma)}`, sablon('Yeni yorum', kart([['Firma', firmAd(firma)], ['Puan', puan], ['Yorum', metin], ['Belge', str(b.belge, 300)]]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Yönetim panelinde onayla')));
+      await yonetimMail(`Onay bekleyen yorum: ${firmAd(firma)}`, sablon('Yeni yorum', kart([['Firma', firmAd(firma)], ['Puan', puan], ['Yorum', metin], ['Belge', str(b.belge, 300)]]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Yönetim panelinde onayla')));
       return { ok: true };
     }
     // Üye kullanıcı yorumu: satın alıp almadığı yorumda gösterilir
@@ -611,7 +613,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const adGoster = `${adP[0] || ''}${adP[1] ? ` ${adP[1].slice(0, 1)}.` : ''}`.trim();
     const ref = db.collection('yorumlar').doc(`${u.uid}__${firma}`);
     await ref.set({ firma, uid: u.uid, eposta: u.eposta, puan, puanlar, metin, satinAldi, asama: satinAldi ? (b.asama === 'teslim' ? 'teslim' : 'sozlesme') : 'gorusme', adGoster, belgeNotu: str(b.belge, 300), belgeDogrulandi: false, durum: 'bekliyor', zaman: FieldValue.serverTimestamp() });
-    await mail(ayar().admin, `Onay bekleyen yorum: ${firmAd(firma)}`, sablon('Yeni yorum', kart([['Firma', firmAd(firma)], ['Yazan', `${adGoster} (${u.eposta})`], ['Satın aldı mı?', satinAldi ? 'Evet' : 'Hayır'], ['Puan', puan], ['Yorum', metin], ['Belge', str(b.belge, 300)]]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Yönetim panelinde onayla')));
+    await yonetimMail(`Onay bekleyen yorum: ${firmAd(firma)}`, sablon('Yeni yorum', kart([['Firma', firmAd(firma)], ['Yazan', `${adGoster} (${u.eposta})`], ['Satın aldı mı?', satinAldi ? 'Evet' : 'Hayır'], ['Puan', puan], ['Yorum', metin], ['Belge', str(b.belge, 300)]]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Yönetim panelinde onayla')));
     return { ok: true };
   }
 
@@ -848,7 +850,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const ref = db.collection('siparisler').doc(id); const s = await ref.get();
     if (!s.exists || !(s.data().uid === u.uid || (u.dogrulandi && s.data().eposta === u.eposta))) hata(404, 'Sipariş bulunamadı.');
     await ref.update({ mesajlar: FieldValue.arrayUnion({ kim: 'musteri', metin, zaman: now() }), guncelleme: FieldValue.serverTimestamp() });
-    await mail(ayar().admin, `Sipariş mesajı: ${s.data().ad}`, sablon('Müşteriden mesaj', kart([['Müşteri', s.data().ad], ['Telefon', s.data().telefon], ['Mesaj', metin]]) + buton(`${ayar().site}/yonetim/#siparisler`, 'Yönetim panelinde aç')));
+    await yonetimMail(`Sipariş mesajı: ${s.data().ad}`, sablon('Müşteriden mesaj', kart([['Müşteri', s.data().ad], ['Telefon', s.data().telefon], ['Mesaj', metin]]) + buton(`${ayar().site}/yonetim/#siparisler`, 'Yönetim panelinde aç')));
     return { ok: true };
   }
 
@@ -1045,12 +1047,13 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       teslim: str(v.teslim, 60), kapsam: str(v.kapsam, 800), aciklama: str(v.aciklama, 2000),
       gorseller: arr(v.gorseller, 12, 500).map(httpsUrl).filter(Boolean), not: str(v.not, 500),
     };
+    if (v.fiyat != null && v.fiyat !== '' && !(Number(v.fiyat) >= FIYAT_ALT && Number(v.fiyat) < 1e9)) hata(400, `Fiyatı tam tutar olarak yazın (ör. 1.950.000). ${FIYAT_ALT.toLocaleString('tr-TR')} TL altı kabul edilmez.`);
     if (tur === 'yeni' && (!veri.ad || !veri.tip)) hata(400, 'Model adı ve tipi zorunlu.');
     if (tur === 'yeni' && !veri.gorseller.length) hata(400, 'En az bir fotoğraf ekleyin.');
     if (tur === 'guncelle' && !['ad', 'tip', 'm2', 'oda', 'kat', 'fiyat', 'kdv', 'nakliye', 'montaj', 'zemin', 'teslim', 'kapsam', 'aciklama'].some((k) => veri[k]) && !veri.gorseller.length) hata(400, 'Değiştirmek istediğiniz bir alan girin.');
     if (!(await rateLimit(req, `urun:${u.firma}`, 40))) hata(429, 'Çok fazla değişiklik gönderildi, biraz sonra tekrar deneyin.');
     const ref = await db.collection('urunDegisiklikleri').add({ firma: u.firma, modelId: tur === 'yeni' ? '' : modelId, tur, veri, durum: 'bekliyor', uid: u.uid, eposta: u.eposta, zaman: FieldValue.serverTimestamp() });
-    await mail(ayar().admin, `Onay bekleyen ürün değişikliği: ${firmAd(u.firma)}`, sablon('Ürün değişikliği', kart([['Firma', firmAd(u.firma)], ['İşlem', tur], ['Model', tur === 'yeni' ? veri.ad : (modelBul(modelId)?.ad || modelId)], ['Yeni fiyat', veri.fiyat ? tl(veri.fiyat) : ''], ['Fotoğraf', veri.gorseller.length ? `${veri.gorseller.length} adet` : '']]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Onaylamak için yönetim paneli')));
+    await yonetimMail(`Onay bekleyen ürün değişikliği: ${firmAd(u.firma)}`, sablon('Ürün değişikliği', kart([['Firma', firmAd(u.firma)], ['İşlem', tur], ['Model', tur === 'yeni' ? veri.ad : (modelBul(modelId)?.ad || modelId)], ['Yeni fiyat', veri.fiyat ? tl(veri.fiyat) : ''], ['Fotoğraf', veri.gorseller.length ? `${veri.gorseller.length} adet` : '']]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Onaylamak için yönetim paneli')));
     return { ok: true, id: ref.id };
   }
   // Firma paneli fotoğraf yükleme: tarayıcıda küçültülmüş WebP/JPEG, sitemizden sunulur
@@ -1094,7 +1097,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (!konu || mesaj.length < 5) hata(400, 'Konu ve mesaj yazın.');
     if (!(await rateLimit(req, `gb:${u.firma}`, 15))) hata(429, 'Çok fazla mesaj gönderildi, biraz sonra tekrar deneyin.');
     const ref = await db.collection('geriBildirimler').add({ firma: u.firma, uid: u.uid, eposta: u.eposta, tur, konu, mesaj, sayfa: str(b.sayfa, 200), durum: 'acik', cevaplar: [], zaman: FieldValue.serverTimestamp() });
-    await mail(ayar().admin, `Firma geri bildirimi (${GB_TUR[tur]}): ${firmAd(u.firma)}`, sablon('Firmadan geri bildirim', kart([['Firma', firmAd(u.firma)], ['Gönderen', u.eposta], ['Tür', GB_TUR[tur]], ['Konu', konu], ['Mesaj', mesaj]]) + buton(`${ayar().site}/yonetim/#geri-bildirim`, 'Yanıtla')));
+    await yonetimMail(`Firma geri bildirimi (${GB_TUR[tur]}): ${firmAd(u.firma)}`, sablon('Firmadan geri bildirim', kart([['Firma', firmAd(u.firma)], ['Gönderen', u.eposta], ['Tür', GB_TUR[tur]], ['Konu', konu], ['Mesaj', mesaj]]) + buton(`${ayar().site}/yonetim/#geri-bildirim`, 'Yanıtla')));
     return { ok: true, id: ref.id };
   }
   async function firmaGeriBildirimYanit(req) {
@@ -1104,7 +1107,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (!s.exists || s.data().firma !== u.firma) hata(404, 'Kayıt bulunamadı.');
     if (metin.length < 2) hata(400, 'Mesaj yazın.');
     await ref.update({ cevaplar: FieldValue.arrayUnion({ kim: 'firma', metin, zaman: now() }), durum: 'acik' });
-    await mail(ayar().admin, `Geri bildirime yanıt: ${firmAd(u.firma)}`, sablon('Firmadan yanıt', kart([['Konu', s.data().konu], ['Mesaj', metin]])));
+    await yonetimMail(`Geri bildirime yanıt: ${firmAd(u.firma)}`, sablon('Firmadan yanıt', kart([['Konu', s.data().konu], ['Mesaj', metin]])));
     return { ok: true };
   }
   async function firmaReklam(req) {
@@ -1118,7 +1121,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const fiyat = REKLAM_PAKET[paket].fiyat;
     const ref = await db.collection('reklamTalepleri').add({ firma: u.firma, uid: u.uid, eposta: u.eposta, paket, fiyat, modelId, not: str(b.not, 1000), durum: 'bekliyor', zaman: FieldValue.serverTimestamp() });
     await Promise.allSettled([
-      mail(ayar().admin, `Reklam talebi: ${firmAd(u.firma)} · ${REKLAM_PAKET[paket].ad}`, sablon('Yeni reklam talebi', kart([['Firma', firmAd(u.firma)], ['Paket', REKLAM_PAKET[paket].ad], ['Aylık bedel', tl(fiyat)], ['Model', modelId ? (modelBul(modelId)?.ad || modelId) : ''], ['Gönderen', u.eposta], ['Not', str(b.not, 1000)]]) + buton(`${ayar().site}/yonetim/#banner`, 'Yönetim panelinde görüntüle'))),
+      yonetimMail(`Reklam talebi: ${firmAd(u.firma)} · ${REKLAM_PAKET[paket].ad}`, sablon('Yeni reklam talebi', kart([['Firma', firmAd(u.firma)], ['Paket', REKLAM_PAKET[paket].ad], ['Aylık bedel', tl(fiyat)], ['Model', modelId ? (modelBul(modelId)?.ad || modelId) : ''], ['Gönderen', u.eposta], ['Not', str(b.not, 1000)]]) + buton(`${ayar().site}/yonetim/#banner`, 'Yönetim panelinde görüntüle'))),
       mail(u.eposta, 'Reklam talebiniz alındı', sablon('Reklam talebiniz alındı', `<p>${esc(REKLAM_PAKET[paket].ad)} için aylık <b>${tl(fiyat)}</b> tutarındaki talebinizi aldık. Bu bedel aylık ${ABONELIK_TL} TL üyeliğinize ektir. Alan uygunluğunu kontrol edip ödeme bağlantısını size e-postayla ileteceğiz; ödeme sonrası reklamınız yayına alınır.</p><p style="font-size:12px;color:#4a5751">Her banner alanında aynı anda en fazla ${KONUM_SINIRI.ana} reklam yayınlanır. Ödenen bedeller iade edilmez: <a href="${esc(ayar().site)}/firma-uyelik-sozlesmesi/">üyelik sözleşmesi</a>.</p>`)),
     ]);
     return { ok: true, id: ref.id };
@@ -1183,11 +1186,11 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       if (now() > odemeT + 3 * gun) {
         await d.ref.set({ abonelik: { ...ab, durum: 'gecikti', hatirlatma: now(), askiZamani: now() } }, { merge: true }); n++;
         if (to) await mail(to, 'Üyeliğiniz durduruldu', sablon('Üyeliğiniz durduruldu', `<p>${ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? '1 aylık ücretsiz üyeliğiniz sona erdi' : 'Bu ayki üyelik ödemeniz bize ulaşmadı'}; bu yüzden üyeliğinizi durdurduk. Yeni talepler size gelmiyor ve taleplere fiyat veremiyorsunuz.</p><p>Devam etmek isterseniz aylık ${ABONELIK_TL} TL ödemeyi yapmanız yeterli; ödeme onaylanınca üyeliğiniz kaldığı yerden açılır.</p>${ab.odemeLinki ? buton(ab.odemeLinki, 'Ödemeyi yap') : '<p>Ödeme bağlantısı için bu e-postayı yanıtlamanız yeterli.</p>'}`, { ust: 'Üyelik durdu' }));
-        await mail(ayar().admin, `Üyelik durdu: ${f.ad || d.id}`, sablon('Üyelik durduruldu', kart([['Firma', f.ad || d.id], ['Ödeme günü', ab.sonrakiOdeme], ['Açılış kampanyası (1 ay ücretsiz)', ab.kurucu ? 'Evet' : 'Hayır']]) + buton(`${ayar().site}/yonetim/#firmalar`, 'Yönetim panelinde aç')));
+        await yonetimMail(`Üyelik durdu: ${f.ad || d.id}`, sablon('Üyelik durduruldu', kart([['Firma', f.ad || d.id], ['Ödeme günü', ab.sonrakiOdeme], ['Açılış kampanyası (1 ay ücretsiz)', ab.kurucu ? 'Evet' : 'Hayır']]) + buton(`${ayar().site}/yonetim/#firmalar`, 'Yönetim panelinde aç')));
       } else if (now() > odemeT - 3 * gun && ab.hatirlatmaOdeme !== ab.sonrakiOdeme) {
         await d.ref.set({ abonelik: { ...ab, hatirlatmaOdeme: ab.sonrakiOdeme } }, { merge: true }); n++;
         if (to) await mail(to, ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? 'Ücretsiz ayınız bitiyor' : 'Üyelik ödeme gününüz yaklaşıyor', sablon(ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? 'Ücretsiz üyelik ayınız bitiyor' : 'Ödeme gününüz yaklaşıyor', `<p>Üyeliğinizin ${ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? 'ücretsiz dönemi' : 'bu ayki dönemi'} <b>${esc(ab.sonrakiOdeme)}</b> tarihinde bitiyor. Talepleri almaya ve fiyat vermeye devam etmek için aylık <b>${ABONELIK_TL} TL</b> üyelik ödemesini yapın.</p>${ab.odemeLinki ? buton(ab.odemeLinki, 'Ödemeyi yap') : '<p>Ödeme bağlantınızı birkaç gün içinde e-postayla ileteceğiz.</p>'}<p style="font-size:12px;color:#4a5751">Devam etmek istemiyorsanız bir şey yapmanız gerekmez; ödeme yapılmazsa üyelik ${esc(ab.sonrakiOdeme)} tarihinden 3 gün sonra kendiliğinden durur, ücret çıkmaz.</p>`, { ust: 'Hatırlatma' }));
-        if (!ab.odemeLinki) await mail(ayar().admin, `Ödeme bağlantısı gönderin: ${f.ad || d.id}`, sablon('Ödeme bağlantısı gerekiyor', `<p>${esc(f.ad || d.id)} firmasının ${ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? 'ücretsiz üyelik ayı' : 'üyelik dönemi'} ${esc(ab.sonrakiOdeme)} tarihinde bitiyor ve kayıtlı ödeme bağlantısı yok. Yönetim panelinden ödeme bağlantısını gönderin.</p>${buton(`${ayar().site}/yonetim/#firmalar`, 'Yönetim panelinde aç')}`));
+        if (!ab.odemeLinki) await yonetimMail(`Ödeme bağlantısı gönderin: ${f.ad || d.id}`, sablon('Ödeme bağlantısı gerekiyor', `<p>${esc(f.ad || d.id)} firmasının ${ab.kurucu && ab.ucretsizBitis === ab.sonrakiOdeme ? 'ücretsiz üyelik ayı' : 'üyelik dönemi'} ${esc(ab.sonrakiOdeme)} tarihinde bitiyor ve kayıtlı ödeme bağlantısı yok. Yönetim panelinden ödeme bağlantısını gönderin.</p>${buton(`${ayar().site}/yonetim/#firmalar`, 'Yönetim panelinde aç')}`));
       }
     }
     return n;
@@ -1225,7 +1228,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const a = ayar(); const to = fd.eposta || fd.panelEpostalari?.[0];
     await Promise.allSettled([
       to ? mail(to, 'Üyeliğiniz başladı: artık teklif verebilirsiniz', sablon('Üyeliğiniz başladı', `<p>Kartınız kaydedildi ve ilk aylık ödemeniz alındı. Üyelik ücreti (${tl(ABONELIK_TL)}) her ay aynı gün kartınızdan otomatik çekilir; dilediğiniz zaman panelinizden iptal edebilirsiniz.</p>${kart([['Sonraki ödeme', ab.sonrakiOdeme], ['Tutar', `${tl(ABONELIK_TL)} / ay`]])}${buton(`${a.site}/firma-paneli/#talepler`, 'Taleplere git')}`, { ust: 'Üyelik aktif' })) : null,
-      mail(a.admin, `Abonelik başladı: ${firmAd(slug)}`, sablon('Yeni kartlı abonelik', kart([['Firma', firmAd(slug)], ['iyzico abonelik kodu', x.referenceCode]]))),
+      yonetimMail(`Abonelik başladı: ${firmAd(slug)}`, sablon('Yeni kartlı abonelik', kart([['Firma', firmAd(slug)], ['iyzico abonelik kodu', x.referenceCode]]))),
     ]);
     return geri('basarili');
   }
@@ -1251,7 +1254,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       await ref.set({ abonelik: ab }, { merge: true });
       await Promise.allSettled([
         to ? mail(to, 'Üyelik ödemeniz alınamadı: talepler durduruldu', odemeHataHtml()) : null,
-        mail(a.admin, `Abonelik ödemesi alınamadı: ${firmAd(slug)}`, sablon('Ödeme alınamadı', kart([['Firma', firmAd(slug)], ['iyzico durumu', durum]]))),
+        yonetimMail(`Abonelik ödemesi alınamadı: ${firmAd(slug)}`, sablon('Ödeme alınamadı', kart([['Firma', firmAd(slug)], ['iyzico durumu', durum]]))),
       ]);
     }
     return { ok: true };
@@ -1279,7 +1282,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (!fd.iyzicoAbonelik) hata(400, 'Kartlı aboneliğiniz yok.');
     await iyz().iptal(fd.iyzicoAbonelik);
     await ref.set({ abonelik: { ...(fd.abonelik || {}), durum: 'iptal', iptalZamani: now() } }, { merge: true });
-    await mail(ayar().admin, `Abonelik iptal edildi: ${firmAd(u.firma)}`, sablon('Firma aboneliğini iptal etti', kart([['Firma', firmAd(u.firma)], ['İptal eden', u.eposta]])));
+    await yonetimMail(`Abonelik iptal edildi: ${firmAd(u.firma)}`, sablon('Firma aboneliğini iptal etti', kart([['Firma', firmAd(u.firma)], ['İptal eden', u.eposta]])));
     return { ok: true };
   }
   async function yonetimIyzicoPlan(req) {

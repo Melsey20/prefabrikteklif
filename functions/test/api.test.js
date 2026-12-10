@@ -782,12 +782,12 @@ test('talep: kuyruğa yazılamazsa e-postalar doğrudan gönderilir', async () =
 });
 
 test('yeni talep bildirimi ek bildirim adresine de ayrı e-posta olarak gider', async () => {
-  const { db, mails, call } = kur({ bildirim: ['mitragrup4@gmail.com', 'info@mitraajans.com'] });
+  const { db, mails, call } = kur({ bildirim: ['ek-bildirim@ornek.com', 'info@mitraajans.com'] });
   await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', tipler: ['prefabrik'], iller: ['*'], abonelik: { durum: 'aktif' } });
   const r = await call('POST', '/api/teklif', { body: TALEP });
   assert.equal(r.statusCode, 200);
   const yonetim = mails.filter((m) => m.subject.startsWith('Yeni talep:') && m.to !== 'satis@kardesler.com');
-  assert.deepEqual(yonetim.map((m) => m.to).sort(), ['info@mitraajans.com', 'mitragrup4@gmail.com'], 'yinelenen adrese tek e-posta');
+  assert.deepEqual(yonetim.map((m) => m.to).sort(), ['ek-bildirim@ornek.com', 'info@mitraajans.com'], 'yinelenen adrese tek e-posta');
   assert.ok(yonetim[0].html.includes('Ali Veli'), 'yönetici bildirimi müşteri bilgisini içerir');
 });
 
@@ -819,7 +819,7 @@ test('e-posta koruması: geçersiz adrese gönderilmez, kalıcı hata ve ölü a
   const db = new FakeDb();
   const FIRMS = [{ slug: 'olu', eposta: 'info@olmayan.com' }, { slug: 'kotu', eposta: 'satis@iyi.com' }];
   const dns = sahteDns({ 'iyi.com': 'mx', 'olmayan.com': 'yok', 'gecici.com': 'hata', 'gmail.com': 'mx' });
-  const k = epostaKorumasi({ db, FIRMS, dns, yoneticiMi: (e) => e === 'mitragrup4@gmail.com', simdi: zaman.simdi });
+  const k = epostaKorumasi({ db, FIRMS, dns, yoneticiMi: (e) => e === 'ek-bildirim@ornek.com', simdi: zaman.simdi });
   assert.equal(await k.engelli('musteri@iyi.com'), false);
   assert.equal(await k.engelli('a@gecici.com'), false, 'DNS geçici hatasında gönderime devam');
   // Ölü alan adı: işaretlenir, firma davet kaydı da kapanır
@@ -834,8 +834,8 @@ test('e-posta koruması: geçersiz adrese gönderilmez, kalıcı hata ve ölü a
   assert.equal(await k.hataSonrasi('musteri@iyi.com', { responseCode: 421, response: '421 4.3.0 Try again' }), false);
   assert.equal(await k.engelli('musteri@iyi.com'), false);
   // Yönetici adresi kalıcı hata alsa bile işaretlenmez, engellenmez
-  assert.equal(await k.hataSonrasi('mitragrup4@gmail.com', { responseCode: 550, response: '550 5.1.1 User unknown' }), false);
-  assert.equal(await k.engelli('mitragrup4@gmail.com'), false);
+  assert.equal(await k.hataSonrasi('ek-bildirim@ornek.com', { responseCode: 550, response: '550 5.1.1 User unknown' }), false);
+  assert.equal(await k.engelli('ek-bildirim@ornek.com'), false);
   // Yeni bir koruma örneği (başka sunucu örneği) de kayıttan okuyup engeller
   const k2 = epostaKorumasi({ db, FIRMS, dns, simdi: zaman.simdi });
   assert.ok(await k2.engelli('satis@iyi.com'));
@@ -889,4 +889,18 @@ test('fiyat tarama: çok modelli sayfada modelin adına en yakın fiyatı öneri
   const { sonuc } = await fiyatTara({ MODELS: [{ id: 'a/k05', firma: 'a', ad: 'K05 Konteyner', fiyat: 110900, fiyatTuru: 'model', kaynak: 'https://x.test/' }], fetch: async () => ({ ok: true, text: async () => html }) });
   assert.equal(sonuc.degismis[0].oneri, 112000);
   assert.equal(sonuc.degismis[0].guven, 'yuksek');
+});
+
+test('firma geri bildirimi ve ürün değişikliği ek bildirim adresine de gider', async () => {
+  const { db, mails, call } = kur({ bildirim: ['ek-bildirim@ornek.com'] });
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, panelEpostalari: ['satis@kardesler.com'], tipler: ['prefabrik'] });
+  assert.equal((await call('POST', '/api/firma/geri-bildirim', { tok: 'tok-firma', body: { tur: 'istek', konu: 'Yeni model', mesaj: 'Katalog ekleyebilir miyiz?' } })).statusCode, 200);
+  assert.deepEqual(mails.filter((m) => m.subject.includes('Firma geri bildirimi')).map((m) => m.to).sort(), ['ek-bildirim@ornek.com', 'info@mitraajans.com']);
+  const u = await call('POST', '/api/firma/urun', { tok: 'tok-firma', body: { tur: 'yeni', veri: { ad: 'Yeni 90 m²', tip: 'prefabrik', m2: 90, fiyat: 900000, gorseller: ['https://www.prefabrikteklif.com.tr/api/gorsel/x'] } } });
+  assert.equal(u.statusCode, 200);
+  assert.deepEqual(mails.filter((m) => m.subject.includes('Onay bekleyen ürün değişikliği')).map((m) => m.to).sort(), ['ek-bildirim@ornek.com', 'info@mitraajans.com']);
+  // Fiyat küçük yazılırsa (1.955.000 yerine 1.955) açık hata
+  const k = await call('POST', '/api/firma/urun', { tok: 'tok-firma', body: { tur: 'yeni', veri: { ad: 'X', tip: 'prefabrik', fiyat: 1955, gorseller: ['https://www.prefabrikteklif.com.tr/api/gorsel/x'] } } });
+  assert.equal(k.statusCode, 400);
+  assert.match(JSON.stringify(k.body), /tam tutar/);
 });
