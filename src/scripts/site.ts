@@ -221,3 +221,33 @@ function telBicim(el: HTMLInputElement) {
 }
 document.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el?.type === 'tel' && !el.dataset.ham) telBicim(el); });
 document.addEventListener('focusin', (e) => { const el = e.target as HTMLInputElement; if (el?.type === 'tel' && !el.dataset.ham) { el.inputMode = 'tel'; if (!el.placeholder) el.placeholder = '05xx xxx xx xx'; } });
+
+// ---- Eski sayfa koruması ----
+// Firma paneli, hesabım gibi sayfalar telefonda günlerce açık kalabiliyor. Site güncellenince eski kod yeni sunucuyla
+// uyumsuz kalabilir (ör. "i.musteri.ad" hatası). Sekmeye geri dönüldüğünde sayfanın kodu değiştiyse sayfa yenilenir;
+// kullanıcı formda yazı yazıyorsa yazdığı kaybolmasın diye yenilemek yerine üstte "Yenile" uyarısı çıkar.
+const KORUNAN = /^\/(firma-paneli|hesabim|teklif-ver|yonetim)\//;
+const kodlar = (html: string) => [...html.matchAll(/<script type="module" src="(\/_astro\/[^"]+)"/g)].map((m) => m[1]).sort().join('|');
+if (KORUNAN.test(location.pathname)) {
+  const ilk = [...document.querySelectorAll<HTMLScriptElement>('script[type="module"][src^="/_astro/"]')].map((s) => s.getAttribute('src')!).sort().join('|');
+  let son = Date.now();
+  const kirli = () => [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].some((el) =>
+    el.type === 'checkbox' || el.type === 'radio' ? (el as HTMLInputElement).checked !== (el as HTMLInputElement).defaultChecked : !['hidden', 'search', 'file', 'password'].includes(el.type) && el.value !== el.defaultValue && el.value !== '');
+  const kontrol = async () => {
+    if (!ilk || document.visibilityState !== 'visible' || Date.now() - son < 3 * 60e3) return;
+    son = Date.now();
+    try {
+      const yeni = kodlar(await (await fetch(location.pathname + '?surum=' + Date.now(), { cache: 'no-store' })).text());
+      if (!yeni || yeni === ilk) return;
+      if (!kirli()) { location.reload(); return; }
+      if (document.getElementById('surum-uyari')) return;
+      const d = document.createElement('div'); d.id = 'surum-uyari';
+      d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#0f4a2d;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:14px';
+      d.innerHTML = '<span style="flex:1">Site güncellendi. Yazdıklarınızı kaydettikten sonra sayfayı yenileyin.</span><button type="button" style="background:#fff;color:#0f4a2d;border:0;border-radius:999px;padding:8px 14px;font-weight:700">Yenile</button>';
+      d.querySelector('button')!.onclick = () => location.reload();
+      document.body.appendChild(d);
+    } catch { /* bağlantı yoksa sessizce geç */ }
+  };
+  document.addEventListener('visibilitychange', kontrol);
+  window.addEventListener('pageshow', (e) => { if ((e as PageTransitionEvent).persisted) { son = 0; kontrol(); } });
+}
