@@ -10,7 +10,7 @@
         {
           "sablon": "kapak",
           "etiket": "Prefabrik satan firmalara",
-          "h": "Fiyat bekleyen müşteri var.<br><em>Kim teklif verecek?</em>",
+          "h": "Fiyat bekleyen<br>müşteri var.<br><em>Kim teklif verecek?</em>",
           "boy": 76,
           "p": "İli, m²'si ve bütçesi belli. Sıra sizin fiyatınızda.",
           "img": "konteyner-960.webp",
@@ -30,7 +30,7 @@
             ],
             [
               "Ne istiyor?",
-              "Ev tipi, m² ve oda sayısı."
+              "İstediği ev tipi, m² ve oda sayısı."
             ],
             [
               "Bütçesi ne?",
