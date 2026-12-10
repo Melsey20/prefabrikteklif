@@ -25,7 +25,7 @@ const urunAd = (anaTipKey === 'agir-celik' ? 'Çelik Yapı Fiyatları' : TIPLER[
 const ilk = urunAd.split(' ')[0];
 const kk = f.kisaAd.toLocaleLowerCase('tr');
 const urunEki = kk.includes(urunAd.toLocaleLowerCase('tr')) ? '' : kk.includes(ilk.toLocaleLowerCase('tr')) ? urunAd.split(' ').slice(1).join(' ') : urunAd;
-const sayfaBaslik = `${f.kisaAd}${urunEki ? ' ' + urunEki : ''} Fiyatları ${meta.ay}${list.length ? `: ${list.length} Model` : ''}`;
+const sayfaBaslik = `${f.kisaAd}${urunEki ? ' ' + urunEki : ''} Fiyatları ${meta.donem}${list.length ? `: ${list.length} Model` : ''}`;
 const desc = `${f.kisaAd}${f.il ? ` (${f.il})` : ''} ${urunler.toLocaleLowerCase('tr')} modelleri ve fiyatları${s.min ? `: ${kisaTl(s.min)}’den başlayan ${list.length} model` : ''}. Fiyata neyin dahil olduğunu görün, diğer firmalarla kıyaslayın, teklif alın.`;
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Organization', name: f.kisaAd, legalName: f.ad !== f.kisaAd ? f.ad : undefined,

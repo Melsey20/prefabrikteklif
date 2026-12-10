@@ -15,7 +15,7 @@ const sss = [
   { s: '100 m² prefabrik ev kaç para?', c: hedefler.find((x) => x.h === 100) ? `Yaklaşık 88–112 m² arasındaki ${hedefler.find((x) => x.h === 100)!.s.fiyatli} modelin ortanca fiyatı ${kisaTl(hedefler.find((x) => x.h === 100)!.s.medyan)}.` : 'Güncel liste için 100 m² prefabrik ev sayfasına bakın.' },
 ];
 ---
-<Makale gorsel="prefabrik" kategori="Fiyatlar" title={`Prefabrik Ev Fiyatları ${meta.ay}: m² Maliyeti ve Fiyat Listesi`} h1={`Prefabrik ev fiyatları ${meta.ay}: m² maliyeti ve güncel fiyat aralıkları`} tarih={meta.sonKontrol} sss={sss}
+<Makale gorsel="prefabrik" kategori="Fiyatlar" title={`Prefabrik Ev Fiyatları ${meta.donem}: m² Maliyeti ve Fiyat Listesi`} h1={`Prefabrik ev fiyatları ${meta.ay}: m² maliyeti ve güncel fiyat aralıkları`} tarih={meta.sonKontrol} sss={sss}
   description={`${meta.ay} güncel prefabrik ev fiyatları: ${meta.firmaSayisi} firmanın ${meta.modelSayisi} modelinden derlenen ortanca fiyatlar, m² maliyeti, metrekareye göre fiyat tablosu ve fiyata neyin dahil olduğu.`}>
   <p>Bu yazıdaki rakamlar, {meta.firmaSayisi} üreticinin kendi sitelerinde yayınladığı {meta.modelSayisi} modelin fiyatlarından <strong>{meta.sonKontrolYazi}</strong> tarihinde derlendi ve her ay yenilenir. Rakamlar ilan fiyatlarıdır; kesin fiyat için <a href="/teklif-al/">teklif alın</a>.</p>
   <h2>Özet: {meta.ay} prefabrik ev fiyatları</h2>

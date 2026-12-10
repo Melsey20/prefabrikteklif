@@ -158,7 +158,7 @@ export const KONULAR: Konu[] = [
       { s: 'Çelik ev depreme dayanıklı mı?', c: 'Çelik sünek bir malzemedir ve hafif yapı ağırlığı deprem yükünü azaltır. Yine de dayanıklılık statik projeye, bağlantı detaylarına ve zemine bağlıdır; firmadan Türkiye Bina Deprem Yönetmeliği’ne uygun statik projeyi isteyin.' },
       DAHIL, RUHSAT,
     ],
-    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'Prefabrik villa fiyatları', url: '/prefabrik-villa-fiyatlari/' }, { ad: 'Prefabrik mi, çelik ev mi?', url: '/rehber/prefabrik-mi-celik-ev-mi/' }, { ad: 'Prefabrik ev depreme dayanıklı mı?', url: '/rehber/prefabrik-ev-depreme-dayanikli-mi/' }],
+    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'Hafif çelik ev nedir?', url: '/rehber/hafif-celik-ev-nedir/' }, { ad: 'Çelik ev maliyeti', url: '/rehber/celik-ev-maliyeti/' }, { ad: 'Prefabrik villa fiyatları', url: '/prefabrik-villa-fiyatlari/' }, { ad: 'Prefabrik mi, çelik ev mi?', url: '/rehber/prefabrik-mi-celik-ev-mi/' }, { ad: 'Prefabrik ev depreme dayanıklı mı?', url: '/rehber/prefabrik-ev-depreme-dayanikli-mi/' }],
   },
   {
     slug: 'kutuk-ev-fiyatlari',
@@ -177,7 +177,7 @@ export const KONULAR: Konu[] = [
   },
   {
     slug: 'tekerlekli-tiny-house-fiyatlari',
-    baslik: 'Tekerlekli Tiny House Fiyatları',
+    baslik: 'Tekerlekli Ev (Tiny House) Fiyatları',
     kisa: 'tekerlekli tiny house',
     tip: 'tiny house',
     filtre: (m) => m.tip === 'tiny house' && /tekerlek|römork|plaka|o2|şasi/.test(metin(m)),
@@ -231,8 +231,40 @@ export const KONULAR: Konu[] = [
       { s: 'Anahtar teslime neler dahildir?', c: 'Firmaya göre değişir. Teklifte iç bitiş (zemin, boya), mutfak dolabı ve tezgâh, banyo vitrifiyesi, elektrik-su tesisatı, iç kapılar, nakliye, montaj ve zemin betonunun dahil olup olmadığını tek tek yazılı isteyin.' },
       RUHSAT,
     ],
-    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'Çelik konstrüksiyon ev', url: '/celik-konstruksiyon-ev-fiyatlari/' }, { ad: 'Anahtar teslim prefabrik ev', url: '/anahtar-teslim-prefabrik-ev-fiyatlari/' }, { ad: 'Çelik evin avantajları ve dezavantajları', url: '/rehber/celik-ev-avantajlari-dezavantajlari/' }],
+    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'Çelik konstrüksiyon ev', url: '/celik-konstruksiyon-ev-fiyatlari/' }, { ad: 'Anahtar teslim prefabrik ev', url: '/anahtar-teslim-prefabrik-ev-fiyatlari/' }, { ad: 'Çelik ev maliyeti', url: '/rehber/celik-ev-maliyeti/' }, { ad: 'Çelik evin avantajları ve dezavantajları', url: '/rehber/celik-ev-avantajlari-dezavantajlari/' }],
+  },  {
+    slug: 'tek-katli-celik-ev-fiyatlari',
+    baslik: 'Tek Katlı Çelik Ev Fiyatları',
+    kisa: 'tek katlı çelik ev',
+    tip: 'celik',
+    filtre: (m) => m.tip === 'celik' && m.kat === 1,
+    giris: (s, l) => `Tek katlı çelik evde taşıyıcı iskelet hafif çelik profillerden kurulur; merdiven olmadığı için yaşlılar ve küçük çocuklu aileler için rahattır, geniş arsada en çok tercih edilen plan tipidir. Listede ${s.firma} firmanın ${s.model} tek katlı çelik ev modeli var; fiyatlar ${aralik(s)}, ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Her kartta KDV, nakliye ve montajın dahil olup olmadığı yazıyor.`,
+    sss: (s, l) => {
+      const yuz = istatistik(l.filter((m) => m.m2 && m.m2 >= 88 && m.m2 <= 112));
+      return [
+        { s: 'Tek katlı çelik ev fiyatları ne kadar?', c: `Listemizdeki tek katlı çelik evlerde fiyatlar ${aralik(s)}; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}.` },
+        ...(yuz.fiyatli >= 2 ? [{ s: '100 m² tek katlı çelik ev ne kadar?', c: `88–112 m² arasındaki ${yuz.fiyatli} fiyatlı tek katlı çelik ev modelinde fiyatlar ${aralik(yuz)}; ortanca ${kisaTl(yuz.medyan)}. Zemin betonu, nakliye ve ruhsat çoğunlukla ayrıdır.` }] : []),
+        { s: 'Tek katlı mı iki katlı çelik ev mi daha ucuz?', c: 'Aynı kullanım alanında tek katlı ev daha geniş temel ve çatı ister; iki katlı ev ise merdiven ve ara kat döşemesi ister. Küçük arsada iki katlı, geniş arsada tek katlı plan genellikle daha mantıklıdır; kesin fark için iki plana ayrı teklif alın.' },
+        DAHIL, RUHSAT,
+      ];
+    },
+    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'İki katlı çelik ev fiyatları', url: '/iki-katli-celik-ev-fiyatlari/' }, { ad: 'Anahtar teslim çelik ev', url: '/anahtar-teslim-celik-ev-fiyatlari/' }, { ad: 'Çelik evin avantajları ve dezavantajları', url: '/rehber/celik-ev-avantajlari-dezavantajlari/' }],
   },
+  {
+    slug: 'iki-katli-celik-ev-fiyatlari',
+    baslik: 'İki Katlı (Dubleks) Çelik Ev Fiyatları',
+    kisa: 'iki katlı çelik ev',
+    tip: 'celik',
+    filtre: (m) => m.tip === 'celik' && m.kat === 2,
+    giris: (s, l) => `İki katlı (dubleks) çelik ev, dar arsada geniş yaşam alanı sağlar; yaşam alanı alt katta, yatak odaları üst katta toplanır. Hafif çelik iskelet ara kat döşemesini ve büyük pencere açıklıklarını kolayca taşır. Listede ${s.firma} firmanın ${s.model} iki katlı çelik ev modeli var; fiyatlar ${aralik(s)}, ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}.`,
+    sss: (s) => [
+      { s: 'İki katlı çelik ev fiyatları ne kadar?', c: `Listemizdeki iki katlı çelik evlerde fiyatlar ${aralik(s)}; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}.` },
+      { s: 'Dubleks çelik ev depreme dayanıklı mı?', c: 'Hafif çelik yapı ağırlığı düşük olduğu için deprem yükü azdır; ancak dayanıklılık statik projeye, bağlantı detaylarına ve zemin etüdüne bağlıdır. Firmadan Türkiye Bina Deprem Yönetmeliği’ne uygun statik projeyi isteyin.' },
+      DAHIL, RUHSAT,
+    ],
+    ilgili: [{ ad: 'Çelik ev fiyatları', url: '/celik-ev-fiyatlari/' }, { ad: 'Tek katlı çelik ev fiyatları', url: '/tek-katli-celik-ev-fiyatlari/' }, { ad: 'Dubleks prefabrik ev', url: '/dubleks-prefabrik-ev-fiyatlari/' }, { ad: 'Prefabrik ev depreme dayanıklı mı?', url: '/rehber/prefabrik-ev-depreme-dayanikli-mi/' }],
+  },
+
   {
     slug: 'en-ucuz-prefabrik-ev-fiyatlari', sira: 'fiyat',
     baslik: 'En Ucuz Prefabrik Ev Fiyatları (600 Bin TL Altı)',

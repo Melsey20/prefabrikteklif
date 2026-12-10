@@ -1,0 +1,111 @@
+---
+// Fiyat sayfalarına veriden hesaplanan, sayfaya özgü fiyat analizi: metrekare ve oda kırılımı, fiyat kapsamı, fiyatı belirleyen etkenler.
+// Tüm rakamlar listedeki gerçek modellerden hesaplanır; tahmin yoktur.
+import { istatistik, sayi, tl, kisaTl, odaSlug, m2Sayfalari, M2_ARALIK, TIPLER, type Model } from '../lib/data';
+import { TIP_ICERIK } from '../lib/icerik';
+
+interface Props { list: Model[]; tip: string; kisa: string; linkler?: boolean; ilgili?: { ad: string; url: string }[] }
+const { list, tip, kisa, linkler = false, ilgili = [] } = Astro.props;
+const T = TIPLER[tip];
+const fiyatli = list.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
+const m2Sayfa = linkler ? m2Sayfalari(tip) : [];
+
+const m2Satir = M2_ARALIK.map((a) => {
+  const l = fiyatli.filter((m) => m.m2 && m.m2 >= a.a && m.m2 < a.b);
+  return { a, s: istatistik(l), sayfalar: m2Sayfa.filter((h) => h >= a.a && h < a.b) };
+}).filter((r) => r.s.fiyatli >= 2);
+
+const odaSay: Record<string, Model[]> = {};
+for (const m of fiyatli) if (m.oda) (odaSay[m.oda] ||= []).push(m);
+const odaSatir = Object.entries(odaSay).filter(([, l]) => l.length >= 2).sort(([a], [b]) => a.localeCompare(b, 'tr')).map(([o, l]) => ({ o, s: istatistik(l) }));
+const odaSayfa = new Set(linkler ? Object.entries(list.reduce((c, m) => (m.oda ? ((c[m.oda] = (c[m.oda] || 0) + 1), c) : c), {} as Record<string, number>)).filter(([, n]) => n >= 3).map(([o]) => o) : []);
+
+const n = fiyatli.length;
+const say = (f: (m: Model) => boolean) => fiyatli.filter(f).length;
+const kapsam = n >= 4 ? [
+  { ad: 'KDV dahil', v: say((m) => m.kdv === 'dahil') },
+  { ad: 'KDV hariç', v: say((m) => m.kdv === 'haric') },
+  { ad: 'Nakliye dahil', v: say((m) => m.nakliye === 'dahil') },
+  { ad: 'Montaj dahil', v: say((m) => m.montaj === 'dahil') },
+  { ad: 'Zemin betonu dahil', v: say((m) => m.zemin === 'dahil') },
+  { ad: 'Anahtar teslim', v: say((m) => /anahtar/i.test(m.teslim || '')) },
+].filter((x) => x.v > 0) : [];
+const yuzde = (v: number) => `%${Math.round((v / n) * 100)}`;
+const faktorler = TIP_ICERIK[tip]?.faktorler ?? [];
+const kucukBuyuk = m2Satir.length >= 2 ? [m2Satir[0], m2Satir.at(-1)!] : null;
+---
+{m2Satir.length > 0 && (
+  <section>
+    <h2>Metrekareye göre {kisa} fiyatları</h2>
+    <p class="small muted" style="max-width:860px">Listedeki {n} fiyatlı modelden hesaplanmıştır. “Ortanca” fiyat, sıralamanın tam ortasındaki modeldir; birkaç aşırı ucuz ya da pahalı model ortalamayı bozmaz.
+      {kucukBuyuk && kucukBuyuk[0].s.m2Medyan && kucukBuyuk[1].s.m2Medyan && <> {kucukBuyuk[0].a.ad} modellerde ortanca m² fiyatı {sayi(kucukBuyuk[0].s.m2Medyan)} TL, {kucukBuyuk[1].a.ad} modellerde {sayi(kucukBuyuk[1].s.m2Medyan)} TL.</>}</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Büyüklük</th><th class="n">Model</th><th class="n">En düşük</th><th class="n">Ortanca</th><th class="n">Ortanca m²</th></tr></thead>
+        <tbody>
+          {m2Satir.map((r) => (
+            <tr>
+              <td class="nw">{r.a.ad}</td>
+              <td class="n">{r.s.fiyatli}</td><td class="n">{tl(r.s.min)}</td><td class="n">{tl(r.s.medyan)}</td><td class="n">{r.s.m2Medyan ? `${sayi(r.s.m2Medyan)} TL` : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {m2Sayfa.length > 0 && <ul class="pills" style="margin-top:10px">{m2Sayfa.map((h) => <li><a href={`/${T.slug}/${h}-m2/`}>{h} m² {kisa}</a></li>)}</ul>}
+  </section>
+)}
+
+{odaSatir.length >= 2 && (
+  <section>
+    <h2>Oda sayısına göre {kisa} fiyatları</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Oda</th><th class="n">Model</th><th class="n">En düşük</th><th class="n">Ortanca</th><th class="n">Ortanca m²</th></tr></thead>
+        <tbody>
+          {odaSatir.map((r) => (
+            <tr>
+              <td class="nw">{odaSayfa.has(r.o) ? <a href={`/${T.slug}/${odaSlug(r.o)}/`}>{r.o} {kisa}</a> : `${r.o}`}</td>
+              <td class="n">{r.s.fiyatli}</td><td class="n">{tl(r.s.min)}</td><td class="n">{tl(r.s.medyan)}</td><td class="n">{r.s.m2Medyan ? `${sayi(r.s.m2Medyan)} TL` : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{(kapsam.length > 0 || faktorler.length > 0) && (
+  <section class="cols2">
+    {kapsam.length > 0 && (
+      <div>
+        <h2>Fiyatlara neler dahil?</h2>
+        <p class="small" style="max-width:640px">Aynı metrekarede iki fiyat arasındaki farkın büyük kısmı kapsamdan gelir. Listedeki {n} fiyatlı {kisa} modelinde firmaların kendi sitelerinde yazdığına göre:</p>
+        <ul class="small">
+          {kapsam.map((x) => <li><strong>{yuzde(x.v)}</strong> {x.ad} ({x.v} model)</li>)}
+        </ul>
+        <p class="small muted">Belirtilmeyen kalemler çoğunlukla fiyata dahil değildir; teklifte yazılı olarak sorun.</p>
+      </div>
+    )}
+    {faktorler.length > 0 && (
+      <div>
+        <h2>{T.ad} fiyatını ne belirler?</h2>
+        <ul class="small">{faktorler.map((f) => <li><strong>{f.b}:</strong> {f.c}</li>)}</ul>
+      </div>
+    )}
+  </section>
+)}
+
+{ilgili.length > 0 && (
+  <nav aria-label="İlgili fiyat sayfaları" style="margin:14px 0">
+    <h2 style="font-size:1.1rem">İlgili {T.ad.toLocaleLowerCase('tr')} sayfaları</h2>
+    <ul class="pills">{ilgili.map((r) => <li><a href={r.url}>{r.ad}</a></li>)}</ul>
+  </nav>
+)}
+
+<style>
+  .cols2 { display: grid; gap: 8px 32px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .cols2 { grid-template-columns: 1fr 1fr; } }
+  .nw { white-space: nowrap; }
+  .cols2 ul { padding-left: 18px; line-height: 1.6; }
+</style>

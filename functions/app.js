@@ -1933,17 +1933,46 @@ export const fiyatBicimleri = (n) => {
 export function sayfaMetni(html) {
   return String(html).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&#8378;|&#x20ba;/gi, '₺').replace(/\s+/g, ' ');
 }
-export function fiyatAdaylari(metin) {
-  const out = new Set();
+export function fiyatKonumlari(metin) {
+  const out = [];
   const re = /(?:₺\s*)?(\d{1,3}(?:[.,\s]\d{3})+|\d{5,8})(?:[.,]\d{2})?\s*(?:₺|TL|tl|\+\s*KDV)?/g;
   let m;
   while ((m = re.exec(metin))) {
     const ctx = metin.slice(Math.max(0, m.index - 12), m.index + m[0].length + 12);
     if (!/₺|TL|tl|fiyat|KDV/i.test(ctx)) continue;
     const n = Number(m[1].replace(/[.,\s]/g, ''));
-    if (n >= 20000 && n < 50000000) out.add(n);
+    if (n >= 20000 && n < 50000000) out.push({ n, i: m.index });
   }
-  return [...out];
+  return out;
+}
+export function fiyatAdaylari(metin) {
+  return [...new Set(fiyatKonumlari(metin).map((x) => x.n))];
+}
+// Modelin sayfadaki adını tanıtan parçalar: rakam içeren kelimeler (K01, CS-154, 62) ve metrekare (“85 m²”)
+export function modelAnahtarlari(m) {
+  const kac = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const out = [];
+  for (const t of String(m.ad || '').split(/[\s/(),]+/)) {
+    if (!/\d/.test(t) || /^\d\+\d$/.test(t) || t.length < 2) continue;
+    out.push(new RegExp(`(^|[^\\p{L}\\d])${kac(t)}(?![\\p{L}\\d])`, 'giu'));
+  }
+  if (m.m2) out.push(new RegExp(`(^|[^\\d])${m.m2}\\s*(m²|m2|m\\b|metrekare)`, 'gi'));
+  return out;
+}
+// Çok modelli sayfada fiyatı, modelin adına en yakın fiyattan seçer (ad genellikle fiyatın önünde yazar).
+// Ad sayfada bulunamazsa ya da en yakın fiyat çok uzaksa null döner: öneri “düşük güven” işaretlenir.
+export function modeleEnYakinFiyat(metin, m, enFazla = 400) {
+  const fiyatlar = fiyatKonumlari(metin);
+  if (!fiyatlar.length) return null;
+  const konum = [];
+  for (const re of modelAnahtarlari(m)) { let x; while ((x = re.exec(metin))) konum.push(x.index); }
+  if (!konum.length) return new Set(fiyatlar.map((f) => f.n)).size === 1 ? fiyatlar[0].n : null;
+  let en = null;
+  for (const f of fiyatlar) for (const k of konum) {
+    const d = f.i >= k ? f.i - k : (k - f.i) * 3;
+    if (!en || d < en.d) en = { n: f.n, d };
+  }
+  return en && en.d <= enFazla ? en.n : null;
 }
 // Firma sayfalarını tarar; kayıt yazmaz, e-posta atmaz. urlFiltre ile yalnızca bir dilim taranabilir.
 export async function fiyatTara({ MODELS, kat = {}, fetch: fetchFn = globalThis.fetch, eszamanli = 6, zamanAsimi = 15000, urlFiltre = null }) {
@@ -1979,9 +2008,10 @@ export async function fiyatTara({ MODELS, kat = {}, fetch: fetchFn = globalThis.
     // Sayfada hiç fiyat okunamadıysa (fiyat JS ile ya da gömülü Instagram gönderisinde yükleniyorsa)
     // bu bir fiyat değişikliği değildir: "okunamadı" say, yanlış öneri üretme
     if (!tum.length) { satir.durum = 'okunamadi'; sonuc.erisilemedi.push({ id: m.id, url: m.kaynak, neden: 'fiyat okunamadı' }); continue; }
-    const aday = tum.sort((x, y) => Math.abs(x - guncel) - Math.abs(y - guncel)).slice(0, 5);
-    satir.durum = 'degismis'; satir.adaylar = aday;
-    sonuc.degismis.push({ id: m.id, firma: m.firma, ad: m.ad, url: m.kaynak, eski: guncel, adaylar: aday });
+    const yakin = modeleEnYakinFiyat(metin, m);
+    const aday = [...(yakin ? [yakin] : []), ...tum.filter((x) => x !== yakin).sort((x, y) => Math.abs(x - guncel) - Math.abs(y - guncel))].slice(0, 5);
+    satir.durum = 'degismis'; satir.adaylar = aday; satir.guven = yakin ? 'yuksek' : 'dusuk';
+    sonuc.degismis.push({ id: m.id, firma: m.firma, ad: m.ad, url: m.kaynak, eski: guncel, adaylar: aday, oneri: yakin, guven: satir.guven });
   }
   return { fiyatli, sonuc };
 }
@@ -1992,7 +2022,7 @@ export async function fiyatKontrolu({ db, mail, ayar, FieldValue, MODELS, fetch:
   const ref = db.collection('fiyatKontrol').doc();
   await ref.set({ zaman: FieldValue.serverTimestamp(), toplam: fiyatli.length, ayni: sonuc.ayni, degismisSayi: sonuc.degismis.length, erisilemediSayi: sonuc.erisilemedi.length, degismis: sonuc.degismis.slice(0, 300), erisilemedi: sonuc.erisilemedi.slice(0, 300) });
   for (const x of sonuc.degismis) {
-    await db.collection('urunDegisiklikleri').add({ firma: x.firma, modelId: x.id, tur: 'fiyat-kontrol', veri: { ad: x.ad, fiyat: x.adaylar[0] || null, adaylar: x.adaylar, eski: x.eski, kaynak: x.url }, durum: 'bekliyor', uid: 'sistem', eposta: '', kontrol: ref.id, zaman: FieldValue.serverTimestamp() });
+    await db.collection('urunDegisiklikleri').add({ firma: x.firma, modelId: x.id, tur: 'fiyat-kontrol', veri: { ad: x.ad, fiyat: x.oneri ?? null, adaylar: x.adaylar, eski: x.eski, kaynak: x.url, guven: x.guven }, durum: 'bekliyor', uid: 'sistem', eposta: '', kontrol: ref.id, zaman: FieldValue.serverTimestamp() });
   }
   await mail(ayar().admin, `Aylık fiyat kontrolü: ${sonuc.degismis.length} değişiklik şüphesi`, sablon('Aylık fiyat kontrolü tamamlandı', kart([['Kontrol edilen model', fiyatli.length], ['Fiyatı aynı', sonuc.ayni], ['Değişmiş olabilir', sonuc.degismis.length], ['Sayfaya ulaşılamadı', sonuc.erisilemedi.length]]) + buton(`${ayar().site}/yonetim/#onaylar`, 'Değişiklikleri incele')));
   return { toplam: fiyatli.length, ayni: sonuc.ayni, degismis: sonuc.degismis.length, erisilemedi: sonuc.erisilemedi.length };

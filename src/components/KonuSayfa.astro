@@ -5,6 +5,7 @@ import Crumbs from './Crumbs.astro';
 import Stats from './Stats.astro';
 import ModelList from './ModelList.astro';
 import Faq from './Faq.astro';
+import FiyatAnaliz from './FiyatAnaliz.astro';
 import { SITE } from '../site.config';
 import { TIPLER, meta, istatistik, tl, sayi, kisaTl, modelUrl, tipImg, tipUrl, TIP_IMG, type Model } from '../lib/data';
 import { konuBul, konuModelleri, tipOzet, KONULAR } from '../lib/konular';
@@ -17,7 +18,7 @@ const s = istatistik(tum);
 const liste = ozet === 'm2'
   ? [...tum].sort((a, b) => (a.m2Fiyat ?? 9e9) - (b.m2Fiyat ?? 9e9)).slice(0, limit ?? tum.length)
   : tum.slice(0, limit ?? tum.length);
-const h1 = `${k.baslik} ${meta.ay}`;
+const h1 = `${k.baslik} ${meta.donem}`;
 const desc = `${k.baslik}: ${s.firma} firmanın ${s.model} modeli${s.min ? `, ${kisaTl(s.min)}’den başlayan fiyatlarla` : ''}. Neyin dahil olduğunu görün, kıyaslayın, ${SITE.teklifSaat} saatte ücretsiz teklif alın.`;
 const tablo = ozet ? tipOzet(tum) : [];
 const priced = tum.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
@@ -31,6 +32,7 @@ const ld = [{
 const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] || acc[m.firma].fiyat! > m.fiyat!) acc[m.firma] = m; return acc; }, {} as Record<string, Model>)).sort((a, b) => a.fiyat! - b.fiyat!);
 const M2_ORNEK = [50, 80, 100, 120, 150];
 const diger = KONULAR.filter((x) => x.slug !== slug);
+const ayniTip = k.sehir ? [] : [{ ad: TIPLER[k.tip].baslik, url: tipUrl(k.tip) }, ...KONULAR.filter((x) => x.slug !== slug && x.tip === k.tip && !x.sehir).map((x) => ({ ad: x.baslik, url: `/${x.slug}/` }))];
 ---
 <Base title={`${h1}: ${s.firma} Firma, ${s.model} Model`} description={desc} jsonLd={ld} tip={k.tip} ogImage={`/img/${TIP_IMG[k.tip]}-og.jpg`} preload={tipImg(k.tip, 960)}>
   <div class="wrap">
@@ -91,6 +93,8 @@ const diger = KONULAR.filter((x) => x.slug !== slug);
 
     <ModelList list={liste} />
     {limit && tum.length > limit && <p class="small muted">En uygun {liste.length} model gösteriliyor. Tüm modeller için tip sayfalarına geçin: {Object.keys(TIPLER).map((t, i) => <>{i ? ', ' : ''}<a href={tipUrl(t)}>{TIPLER[t].kisa}</a></>)}.</p>}
+
+    {!ozet && <FiyatAnaliz list={tum} tip={k.tip} kisa={k.kisa} ilgili={ayniTip} />}
 
     {!ozet && firmaEnUcuz.length > 2 && (
       <section>

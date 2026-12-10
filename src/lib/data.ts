@@ -20,7 +20,7 @@ export interface TipInfo { ad: string; slug: string; baslik: string; kisa: strin
 export const firms = firmsRaw as Firm[];
 export const models = modelsRaw as Model[];
 export const meta = metaRaw as {
-  firmaSayisi: number; modelSayisi: number; fiyatliModel: number; sonKontrol: string; sonKontrolYazi: string; ay: string;
+  firmaSayisi: number; modelSayisi: number; fiyatliModel: number; sonKontrol: string; sonKontrolYazi: string; ay: string; donem: string;
   tipler: Record<string, TipInfo>;
   istatistik: Record<string, { model: number; fiyatli: number; firma: number; min: number | null; max: number | null; medyan: number | null; m2Medyan: number | null }>;
 };

@@ -284,10 +284,14 @@ _say = Counter(m['kontrol'] for m in models if m['kontrol'])
 kontroller = sorted(k for k, n in _say.items() if n >= max(1, len(models) * 0.10)) or sorted(_say)
 son = kontroller[-1] if kontroller else datetime.date.today().isoformat()
 d = datetime.date.fromisoformat(son)
+# Başlık/H1 dönemi: fiyatlar bu ay toplu kontrol edildiyse "Aralık 2026", değilse yalnızca yıl ("2026").
+# Böylece ay değiştiğinde başlıkta eski ay ("Kasım") kalmaz; "kontrol edildi" yazısı gerçek tarihi göstermeye devam eder.
+_bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date()
+donem = f'{AYLAR[d.month - 1]} {d.year}' if (d.year, d.month) == (_bugun.year, _bugun.month) else str(_bugun.year)
 meta = {
     'firmaSayisi': len(firms), 'modelSayisi': len(models),
     'fiyatliModel': len([m for m in models if m['fiyat']]),
-    'sonKontrol': son, 'sonKontrolYazi': f'{d.day} {AYLAR[d.month - 1]} {d.year}', 'ay': f'{AYLAR[d.month - 1]} {d.year}',
+    'sonKontrol': son, 'sonKontrolYazi': f'{d.day} {AYLAR[d.month - 1]} {d.year}', 'ay': f'{AYLAR[d.month - 1]} {d.year}', 'donem': donem,
     'tipler': TIP, 'istatistik': stats,
 }
 # Firma iletişim e-postaları (firmaların kendi sitelerinden) ve logolar (public/img/firma/<slug>.png)

@@ -5,6 +5,7 @@
  "sonKontrol": "2026-11-23",
  "sonKontrolYazi": "23 Kasım 2026",
  "ay": "Kasım 2026",
+ "donem": "2026",
  "tipler": {
   "prefabrik": {
    "ad": "Prefabrik ev",
@@ -51,14 +52,14 @@
    "min": 225000,
    "max": 4999999,
    "medyan": 835000,
-   "m2Medyan": 10000
+   "m2Medyan": 10077
   },
   "celik": {
    "model": 107,
    "fiyatli": 81,
    "firma": 22,
    "min": 561977,
-   "max": 5375000,
+   "max": 6060000,
    "medyan": 1915349,
    "m2Medyan": 17705
   },
@@ -87,7 +88,7 @@
    "min": 364700,
    "max": 3600000,
    "medyan": 1601250,
-   "m2Medyan": 26100
+   "m2Medyan": 29000
   },
   "bungalov": {
    "model": 26,

@@ -7,6 +7,9 @@ import Faq from './Faq.astro';
 import { SITE } from '../site.config';
 import { TIPLER, meta, istatistik, odaSayfalari, m2Sayfalari, odaSlug, tl, kisaTl, modelUrl, tipImg, TIP_IMG, type Model } from '../lib/data';
 import { TIP_ICERIK } from '../lib/icerik';
+import FiyatAnaliz from './FiyatAnaliz.astro';
+import { KONULAR } from '../lib/konular';
+import { m2Modelleri, sayi } from '../lib/data';
 
 interface Props { tip: string; list: Model[]; baslik: string; altBaslik?: string; aktif?: string; crumbs: { ad: string; url?: string }[]; aciklama?: string }
 const { tip, list, baslik, aktif = '', crumbs, aciklama } = Astro.props;
@@ -14,8 +17,16 @@ const T = TIPLER[tip];
 const s = istatistik(list);
 const icerik = TIP_ICERIK[tip];
 const odalar = odaSayfalari(tip);
+// Bu tipe ait konu sayfaları (ör. çelik → çelik konstrüksiyon, anahtar teslim çelik): açıklayıcı bağlantı metniyle
+const ilgiliKonu = KONULAR.filter((k) => k.tip === tip && !k.sehir).map((k) => ({ ad: k.baslik, url: `/${k.slug}/` }));
+// Veriden hesaplanan SSS: fiyat aralığı ve 100 m² (yalnızca tip ana sayfasında, yeterli veri varsa)
+const yuzM2 = !aktif ? istatistik(m2Modelleri(tip, 100)) : null;
+const ekSss = [
+  ...(s.min && s.max ? [{ s: `${T.ad} fiyatları ne kadar?`, c: `Listedeki ${s.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar ${meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi; KDV, nakliye ve montajın dahil olup olmadığı her kartta yazıyor.` }] : []),
+  ...(yuzM2 && yuzM2.fiyatli >= 3 ? [{ s: `100 m² ${T.kisa} ne kadar?`, c: `88–112 m² arasındaki ${yuzM2.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(yuzM2.min)} ile ${kisaTl(yuzM2.max)} arasında, ortanca ${kisaTl(yuzM2.medyan)}. Zemin betonu, nakliye ve ruhsat çoğu fiyata dahil değildir.` }] : []),
+];
 const m2ler = m2Sayfalari(tip);
-const h1 = `${baslik} ${meta.ay}`;
+const h1 = `${baslik} ${meta.donem}`;
 const desc = aciklama ?? `${s.firma} firmanın ${s.model} ${T.kisa} modeli${s.min ? `, ${kisaTl(s.min)}’den başlayan fiyatlarla` : ''}. KDV, nakliye ve montaj dahil mi görün, kıyaslayın, ${SITE.teklifSaat} saatte ücretsiz teklif alın.`;
 const priced = list.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
 const ld = [{
@@ -54,6 +65,8 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
     </nav>
     <ModelList list={list} />
 
+    <FiyatAnaliz list={list} tip={tip} kisa={T.kisa} linkler={!aktif} ilgili={ilgiliKonu} />
+
     {firmaEnUcuz.length > 2 && (
       <section>
         <h2>Firmalara göre en uygun {T.kisa} fiyatları</h2>
@@ -74,7 +87,7 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
       <div class="prose">
         <h2>{T.baslik} hakkında</h2>
         <p>{icerik.giris}</p>
-        <Faq items={icerik.sss} />
+        <Faq items={[...ekSss, ...icerik.sss]} />
       </div>
       <aside class="sticky-side">
         <div class="box dk">

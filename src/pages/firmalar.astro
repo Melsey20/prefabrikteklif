@@ -13,7 +13,7 @@ const sirali = [...firms].sort((a, b) => a.kisaAd.localeCompare(b.kisaAd, 'tr'))
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Prefabrik ve modüler ev firmaları', numberOfItems: firms.length,
   itemListElement: sirali.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://www.prefabrikteklif.com.tr/firma/${f.slug}/`, name: f.kisaAd })) }];
 ---
-<Base title={`Prefabrik Ev Firmaları ${meta.ay}: ${firms.length} Üretici ve Fiyatları`} jsonLd={ld}
+<Base title={`Prefabrik Ev Firmaları ${meta.donem}: ${firms.length} Üretici ve Fiyatları`} jsonLd={ld}
   description={`Türkiye'deki ${firms.length} prefabrik, çelik, konteyner, tiny house ve ahşap ev üreticisi: şehir, ürün tipleri, model sayısı ve başlangıç fiyatları. Firmaları kıyaslayın, teklif alın.`}>
   <div class="wrap">
     <Crumbs items={[{ ad: 'Firmalar' }]} />

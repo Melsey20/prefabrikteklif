@@ -25,7 +25,7 @@ const kisaBaslik = (t: string) => {
   let x = t;
   if (x.length > 62) x = x.replace(/\s*\([^)]*\)/g, '');
   if (x.length > 62) x = x.replace(/\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+(20\d\d)/, ' $2');
-  if (x.length > 62) x = x.replace(` | ${SITE.ad}`, '');
+  if (x.length > 62) x = x.replace(` | ${SITE.ad}`, '').replace(' | Prefabrik Teklif', '');
   return kelimeKes(x, 62);
 };
 // Marka adı başlıklarda iki kelime yazılır (“prefabrik teklif” aramaları için)

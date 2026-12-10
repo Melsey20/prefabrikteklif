@@ -75,6 +75,7 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
           satir('Model', d.veri?.ad || d.model?.ad || d.modelId),
           d.model ? satir('Mevcut fiyat', tl(d.model.fiyat)) : null,
           d.tur === 'fiyat-kontrol' ? h('div', { class: 'small' }, h('b', {}, 'Kayıtlı: '), tl(d.veri.eski), ' · ', h('b', {}, 'Sayfada bulunan: '), d.veri.adaylar?.length ? d.veri.adaylar.map(tl).join(', ') : 'fiyat bulunamadı', ' · ', h('a', { href: d.veri.kaynak, target: '_blank', rel: 'noopener' }, 'sayfayı aç ↗')) : null,
+          d.tur === 'fiyat-kontrol' && d.veri?.guven === 'dusuk' ? h('div', { class: 'small', style: { color: '#9a3412', fontWeight: 700 } }, '⚠ Model adı sayfada eşleşmedi; fiyatı sayfadan kendiniz kontrol edip yazın.') : null,
           d.tur !== 'fiyat-kontrol' && d.veri?.fiyat ? satir('Yeni fiyat', tl(d.veri.fiyat) + (d.veri.kdv === 'haric' ? ' + KDV' : d.veri.kdv === 'dahil' ? ' (KDV dahil)' : '')) : null,
           satir('Tip / alan', [TIP[d.veri?.tip], d.veri?.m2 ? `${d.veri.m2} m²` : '', d.veri?.oda].filter(Boolean).join(' · ')),
           satir('Teslim', d.veri?.teslim), satir('Kapsam', d.veri?.kapsam), satir('Firmanın notu', d.veri?.not),

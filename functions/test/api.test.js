@@ -877,3 +877,16 @@ test('başvuruyla katılan firmanın adı kod yerine kayıttaki adla görünür'
   assert.equal(firmaGorunenAd([], 'yeni-firma-adi'), 'Yeni Firma Adi');
   assert.equal(firmaGorunenAd([{ slug: 'x', kisaAd: 'X Prefabrik' }], 'x'), 'X Prefabrik');
 });
+
+test('fiyat tarama: çok modelli sayfada modelin adına en yakın fiyatı önerir', async () => {
+  const { modeleEnYakinFiyat, fiyatTara } = await import('../app.js');
+  const metin = 'K01 Konteyner 21 m² 99.000 TL K02 Konteyner 99.000 TL K05 Konteyner 110.900 TL K06 Konteyner Fiyat 113.900 TL';
+  assert.equal(modeleEnYakinFiyat(metin, { ad: 'K05 Konteyner' }), 110900);
+  assert.equal(modeleEnYakinFiyat(metin, { ad: 'K06 Konteyner' }), 113900);
+  assert.equal(modeleEnYakinFiyat('A 52 m² 540.000 TL B 62 m² 560.000 TL', { ad: 'Tek Katlı 62 m²', m2: 62 }), 560000);
+  assert.equal(modeleEnYakinFiyat('A 540.000 TL B 560.000 TL', { ad: 'Villa X' }), null);
+  const html = '<p>K04 Konteyner 104.800 TL</p><p>K05 Konteyner 112.000 TL</p>';
+  const { sonuc } = await fiyatTara({ MODELS: [{ id: 'a/k05', firma: 'a', ad: 'K05 Konteyner', fiyat: 110900, fiyatTuru: 'model', kaynak: 'https://x.test/' }], fetch: async () => ({ ok: true, text: async () => html }) });
+  assert.equal(sonuc.degismis[0].oneri, 112000);
+  assert.equal(sonuc.degismis[0].guven, 'yuksek');
+});

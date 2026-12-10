@@ -34,7 +34,7 @@
   "seviye": "listelenmis",
   "modelBekliyor": false,
   "modelSayisi": 20,
-  "enDusuk": 121200,
+  "enDusuk": 109700,
   "modelTipler": [
    "celik",
    "konteyner",
@@ -114,7 +114,7 @@
   "seviye": "listelenmis",
   "modelBekliyor": false,
   "modelSayisi": 12,
-  "enDusuk": 480000,
+  "enDusuk": 540000,
   "modelTipler": [
    "prefabrik"
   ],
@@ -296,7 +296,7 @@
   "seviye": "listelenmis",
   "modelBekliyor": false,
   "modelSayisi": 12,
-  "enDusuk": 930000,
+  "enDusuk": 1116000,
   "modelTipler": [
    "bungalov",
    "celik"
@@ -3114,7 +3114,7 @@
   "seviye": "listelenmis",
   "modelBekliyor": false,
   "modelSayisi": 6,
-  "enDusuk": 97300,
+  "enDusuk": 99000,
   "modelTipler": [
    "konteyner"
   ],

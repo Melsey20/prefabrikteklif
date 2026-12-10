@@ -1,0 +1,64 @@
+---
+// Çelik ev maliyeti: tüm rakamlar sitedeki gerçek çelik ev modellerinden hesaplanır (tahmin değil, ilan fiyatı).
+import Makale from '../../components/Makale.astro';
+import { meta, models, kisaTl, sayi, m2Modelleri, istatistik } from '../../lib/data';
+const celik = models.filter((m) => m.tip === 'celik');
+const fiyatli = celik.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
+const sc = istatistik(celik);
+const hedefler = [50, 60, 70, 80, 90, 100, 120, 150, 200].map((h) => ({ h, s: istatistik(m2Modelleri('celik', h)) })).filter((x) => x.s.fiyatli >= 3);
+const oran = (f: (m: (typeof models)[number]) => boolean) => Math.round((fiyatli.filter(f).length / Math.max(1, fiyatli.length)) * 100);
+const kdvHaric = oran((m) => m.kdv === 'haric');
+const kdvYok = oran((m) => !m.kdv);
+const anahtar = oran((m) => /anahtar/i.test(m.teslim || ''));
+const nakliye = oran((m) => m.nakliye === 'dahil');
+const tek = istatistik(celik.filter((m) => m.kat === 1));
+const iki = istatistik(celik.filter((m) => m.kat === 2));
+const yuz = hedefler.find((x) => x.h === 100);
+const ornek = sc.m2Medyan ? Math.round((sc.m2Medyan * 100) / 10000) * 10000 : null;
+const sss = [
+  { s: 'Çelik ev maliyeti m² başına ne kadar?', c: `Listemizdeki ${sc.fiyatli} fiyatlı çelik ev modelinin ortanca m² fiyatı ${sayi(sc.m2Medyan || 0)} TL. Bu rakam ilan fiyatıdır; temel, nakliye, ruhsat ve çoğu zaman KDV dahil değildir.` },
+  ...(yuz ? [{ s: '100 m² çelik ev kaç para?', c: `88–112 m² arasındaki ${yuz.s.fiyatli} fiyatlı çelik ev modelinde fiyatlar ${kisaTl(yuz.s.min)} ile ${kisaTl(yuz.s.max)} arasında; ortanca ${kisaTl(yuz.s.medyan)}.` }] : []),
+  { s: 'Çelik ev mi betonarme ev mi daha ucuz?', c: 'Kaba yapı maliyeti projeye göre değişir; çelik evin asıl avantajı kısa yapım süresi ve hafif yapı ağırlığıdır. Aynı metrekare ve aynı iç bitiş seviyesi için iki sisteme ayrı teklif alıp karşılaştırmak en doğru yoldur.' },
+];
+---
+<Makale gorsel="celik" kategori="Fiyatlar" title={`Çelik Ev Maliyeti ${meta.donem}: 100 m² Çelik Ev Kaç Para?`} h1="Çelik ev maliyeti: m² fiyatı, 100 m² çelik ev ve gizli kalemler" tarih={meta.sonKontrol} sss={sss}
+  description={`Çelik ev maliyeti ${meta.ay}: ${sc.firma} firmanın ${sc.fiyatli} fiyatlı çelik ev modelinden derlenen m² fiyatları, metrekareye göre maliyet tablosu ve ilan fiyatına dahil olmayan kalemler.`}>
+  <p>Bu yazıdaki rakamlar, {sc.firma} firmanın kendi sitesinde yayınladığı {sc.fiyatli} fiyatlı çelik ev modelinden <strong>{meta.sonKontrolYazi}</strong> tarihinde derlendi. Rakamlar ilan fiyatıdır; kesin fiyat için <a href="/teklif-al/?tip=celik">teklif alın</a>. Tüm modelleri <a href="/celik-ev-fiyatlari/">çelik ev fiyatları</a> sayfasında görebilirsiniz.</p>
+
+  <h2>Özet</h2>
+  <ul>
+    <li><strong>En düşük:</strong> {kisaTl(sc.min)} · <strong>ortanca:</strong> {kisaTl(sc.medyan)} · <strong>en yüksek:</strong> {kisaTl(sc.max)}</li>
+    <li><strong>Ortanca m² fiyatı:</strong> {sayi(sc.m2Medyan || 0)} TL</li>
+    {tek.medyan && <li><strong>Tek katlı çelik ev ortancası:</strong> {kisaTl(tek.medyan)} ({tek.fiyatli} model) · <a href="/tek-katli-celik-ev-fiyatlari/">tek katlı çelik ev fiyatları</a></li>}
+    {iki.medyan && <li><strong>İki katlı çelik ev ortancası:</strong> {kisaTl(iki.medyan)} ({iki.fiyatli} model) · <a href="/iki-katli-celik-ev-fiyatlari/">iki katlı çelik ev fiyatları</a></li>}
+  </ul>
+
+  <h2>Metrekareye göre çelik ev maliyeti</h2>
+  <p>Her satır, hedef metrekarenin ±%12 aralığındaki fiyatlı modelleri kapsar.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Büyüklük</th><th class="n">Model</th><th class="n">En düşük</th><th class="n">Ortanca</th><th class="n">Ortanca m²</th></tr></thead>
+    <tbody>{hedefler.map((x) => <tr><td><a href={`/celik-ev-fiyatlari/${x.h}-m2/`}>{x.h} m² çelik ev</a></td><td class="n">{x.s.fiyatli}</td><td class="n">{kisaTl(x.s.min)}</td><td class="n">{kisaTl(x.s.medyan)}</td><td class="n">{x.s.m2Medyan ? `${sayi(x.s.m2Medyan)} TL` : '–'}</td></tr>)}</tbody>
+  </table></div>
+
+  <h2>Örnek: 100 m² çelik evin bina maliyeti</h2>
+  {ornek && <p>Ortanca m² fiyatıyla kaba bir hesap: {sayi(sc.m2Medyan!)} TL × 100 m² ≈ <strong>{kisaTl(ornek)}</strong>. Bu yalnızca bina bedelidir. {yuz && <>Gerçek ilanlarda 100 m² civarındaki modellerin ortancası {kisaTl(yuz.s.medyan)}.</>} Toplam bütçeye aşağıdaki kalemler eklenir.</p>}
+
+  <h2>İlan fiyatına çoğunlukla dahil olmayan kalemler</h2>
+  <ol>
+    <li><strong>Temel:</strong> Çelik ev genellikle radye (plak) temel üzerine kurulur. Ölçü ve donatı statik projeye göre belirlenir. Ayrıntı: <a href="/rehber/prefabrik-ev-zemin-betonu-maliyeti/">zemin betonu maliyeti</a>.</li>
+    <li><strong>Proje, ruhsat ve yapı denetimi:</strong> Çelik ev kalıcı bir yapıdır; mimari ve statik proje, yapı ruhsatı ve yapı denetimi gerekir. <a href="/rehber/prefabrik-ev-ruhsati-nasil-alinir/">Ruhsat nasıl alınır?</a></li>
+    <li><strong>Nakliye ve vinç:</strong> Fiyatlı modellerin yalnızca %{nakliye}’inde nakliyenin dahil olduğu yazıyor. <a href="/rehber/prefabrik-ev-nakliyesi/">Nakliye rehberi</a>.</li>
+    <li><strong>KDV:</strong> Modellerin %{kdvHaric}’inde fiyat KDV hariç yazılıyor, %{kdvYok}’inde ise KDV durumu hiç belirtilmiyor. Teklifte KDV oranını yazılı isteyin.</li>
+    <li><strong>İç bitiş:</strong> Modellerin yalnızca %{anahtar}’ı anahtar teslim ilan ediliyor. Kaba teslimde zemin kaplaması, boya, mutfak ve banyo ayrıca bütçelenir. <a href="/anahtar-teslim-celik-ev-fiyatlari/">Anahtar teslim çelik ev fiyatları</a>.</li>
+    <li><strong>Altyapı bağlantıları:</strong> Elektrik, su ve kanalizasyon abonelikleri ve hat çekimi. <a href="/rehber/prefabrik-eve-elektrik-su-baglatma/">Elektrik-su bağlatma</a>.</li>
+  </ol>
+
+  <h2>Maliyeti düşürmenin güvenli yolları</h2>
+  <ul>
+    <li>Plana sadık kalın: standart modeller özel projeden ucuzdur, sonradan yapılan değişiklikler fiyatı artırır.</li>
+    <li>Kare veya dikdörtgene yakın sade bir plan seçin; çok girintili cephe ve karmaşık çatı işçiliği büyütür.</li>
+    <li>Yalıtımdan ve statik projeden tasarruf etmeyin: çelik evde ısı köprüsü ve deprem güvenliği bu iki kaleme bağlıdır.</li>
+    <li>Teklifleri aynı kapsamla karşılaştırın: “anahtar teslim” ve “kaba teslim” fiyatı yan yana konmaz.</li>
+  </ul>
+  <p>Çelik ev ile diğer sistemler arasındaki farklar için <a href="/rehber/celik-ev-mi-betonarme-mi/">çelik ev mi betonarme mi?</a>, <a href="/rehber/hafif-celik-ev-nedir/">hafif çelik ev nedir?</a> ve <a href="/rehber/celik-ev-avantajlari-dezavantajlari/">çelik evin avantajları ve dezavantajları</a> yazılarına bakın. Bütçenize uygun firmalardan fiyat almak için <a href="/teklif-al/?tip=celik">teklif formunu</a> bir kez doldurmanız yeterli.</p>
+</Makale>

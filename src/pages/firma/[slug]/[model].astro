@@ -24,7 +24,7 @@ const haric = kalemler.filter((k) => k.v === 'haric').map((k) => k.ad);
 const belirsiz = kalemler.filter((k) => !k.v).map((k) => k.ad);
 const detay = [m.m2 ? `${sayi(m.m2)} m²` : '', m.oda].filter(Boolean).join(' ');
 const kat = katYazi(m);
-const title = `${f.kisaAd} ${m.ad}${m.fiyat && m.fiyatTuru === 'model' ? ` Fiyatı ${meta.ay}` : ''}`;
+const title = `${f.kisaAd} ${m.ad}${m.fiyat && m.fiyatTuru === 'model' ? ` Fiyatı ${meta.donem}` : ''}`;
 const desc = `${f.kisaAd} ${m.ad}${detay ? ` (${detay})` : ''}: ${fiyatYazi(m)}. Fiyata neyin dahil olduğu, kaynak ve benzer ${T.kisa} modelleriyle kıyas. ${SITE.teklifSaat} saatte ücretsiz teklif alın.`;
 const url = new URL(modelUrl(m), SITE.url).href;
 // Google sku için en fazla 50 karakter ister: kimliğin kısa, sabit bir özeti
