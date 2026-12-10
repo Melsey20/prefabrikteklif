@@ -364,7 +364,9 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       ]);
     }
     const tkSon = (await v.ref.collection('teklifler').doc(firmaSlug).get()).data();
-    return { ok: true, ...(iletisimAcik(tkSon) ? { musteri: musteri(d) } : {}) };
+    // Telefonda eski panel sayfası açık kalmış firmalar "musteri.ad" bekliyor; boş dönersek fiyat kaydedildiği halde ekranda hata görürler.
+    // Bu yüzden iletişim kapalıyken de açıklama içeren bir yer tutucu döner (gizli: true). Yeni sayfalar gizli olanı göstermez.
+    return { ok: true, musteri: iletisimAcik(tkSon) ? musteri(d) : { gizli: true, ad: 'Fiyatınız kaydedildi. Müşteri “İlgileniyorum” deyince iletişim bilgileri panelinizde açılır', telefon: '', eposta: '' } };
   }
 
   // ---- GET /api/talep ----

@@ -213,7 +213,7 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
         if (paraSayi(fiyat.value) < 10000) { hata.textContent = 'Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000).'; hata.hidden = false; return; }
         try {
           const r = await api('/api/firma/teklif' + fq, { talep: t.id, fiyat: paraSayi(fiyat.value), kdvDahil: kdv.checked, dahil: [...f.querySelectorAll<HTMLInputElement>('input[name=dahil]:checked')].map((x) => x.value), teslimGun: gun.value, garantiYil: garanti.value, not: not.value });
-          f.replaceChildren(h('div', { class: 'okmsg' }, h('b', {}, 'Fiyatınız kaydedildi ve müşteriye iletildi.'), r.musteri ? h('p', { style: { margin: '8px 0 0' } }, `${r.musteri.ad} · `, h('a', { href: 'tel:' + r.musteri.telefon }, r.musteri.telefon), ' · ', h('a', { href: 'mailto:' + r.musteri.eposta }, r.musteri.eposta)) : h('p', { class: 'small', style: { margin: '8px 0 0' } }, 'Müşteri “İlgileniyorum” dediğinde iletişim bilgileri e-postanıza gelir ve burada açılır.')));
+          f.replaceChildren(h('div', { class: 'okmsg' }, h('b', {}, 'Fiyatınız kaydedildi ve müşteriye iletildi.'), r.musteri && !r.musteri.gizli ? h('p', { style: { margin: '8px 0 0' } }, `${r.musteri.ad} · `, h('a', { href: 'tel:' + r.musteri.telefon }, r.musteri.telefon), ' · ', h('a', { href: 'mailto:' + r.musteri.eposta }, r.musteri.eposta)) : h('p', { class: 'small', style: { margin: '8px 0 0' } }, 'Müşteri “İlgileniyorum” dediğinde iletişim bilgileri e-postanıza gelir ve burada açılır.')));
           yukle();
         } catch (err: any) { hata.textContent = err.message; hata.hidden = false; }
       });

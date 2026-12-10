@@ -87,7 +87,7 @@ import Base from '../layouts/Base.astro';
       new FormData(f).forEach((v, k) => { if (k === 'dahil') d.dahil.push(v); else d[k] = v; });
       d.kdvDahil = !!d.kdvDahil; d.fiyat = paraSayi(d.fiyat);
       if (d.fiyat < 10000) return err('Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000).');
-      try { const j = await post('/api/teklif-ver', d); f.hidden = true; if (j.musteri) musteriGoster(j.musteri); $('tamam').replaceChildren(h('b', {}, `Fiyatınız (${tl(+d.fiyat)}) kaydedildi.`), h('p', { style: { margin: '6px 0 0' } }, j.musteri ? 'Müşteriyi arayıp teklifinizi netleştirebilirsiniz.' : 'Teklifiniz müşteriye iletildi. Müşteri “İlgileniyorum” dediğinde ad ve telefon bilgisi e-postanıza gelir. Süre dolunca tüm teklifler müşteriye tek tabloda iletilecek.')); $('tamam').hidden = false; $('hata').hidden = true; }
+      try { const j = await post('/api/teklif-ver', d); f.hidden = true; if (j.musteri && !j.musteri.gizli) musteriGoster(j.musteri); $('tamam').replaceChildren(h('b', {}, `Fiyatınız (${tl(+d.fiyat)}) kaydedildi.`), h('p', { style: { margin: '6px 0 0' } }, j.musteri ? 'Müşteriyi arayıp teklifinizi netleştirebilirsiniz.' : 'Teklifiniz müşteriye iletildi. Müşteri “İlgileniyorum” dediğinde ad ve telefon bilgisi e-postanıza gelir. Süre dolunca tüm teklifler müşteriye tek tabloda iletilecek.')); $('tamam').hidden = false; $('hata').hidden = true; }
       catch (x: any) { err(x.message); }
     });
     $('red').addEventListener('click', async () => {
