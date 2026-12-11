@@ -120,7 +120,48 @@
         "model": "eleven_multilingual_v2",
         "voice_id": "IuRRIAcbQK5AQk1XevPj"
       },
-      "altyazi": "otomatik"
+      "altyazi": [
+        [
+          0.0,
+          1.7,
+          "25 metrekare tiny house"
+        ],
+        [
+          1.7,
+          2.54,
+          "kaça çıkar,"
+        ],
+        [
+          2.82,
+          3.62,
+          "tahmin edin."
+        ],
+        [
+          4.04,
+          4.86,
+          "İpucu:"
+        ],
+        [
+          4.86,
+          6.36,
+          "aynı boy prefabrik ev"
+        ],
+        [
+          6.36,
+          8.78,
+          "yaklaşık 252 bin lira."
+        ],
+        [
+          9.22,
+          10.88,
+          "Tiny house'ta ise kaba"
+        ],
+        [
+          10.88,
+          13.02,
+          "hesapla 969 bin."
+        ]
+      ]
     }
   ]
 }
