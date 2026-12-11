@@ -119,7 +119,8 @@
         "kaynak": "elevenlabs",
         "model": "eleven_multilingual_v2",
         "voice_id": "IuRRIAcbQK5AQk1XevPj"
-      }
+      },
+      "altyazi": "otomatik"
     }
   ]
 }
