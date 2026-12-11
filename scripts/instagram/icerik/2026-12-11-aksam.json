@@ -1,0 +1,119 @@
+{
+  "tarih": "2026-12-11",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Bungalov ev fiyatları mı, konteyner ev fiyatları mı? 40 m²'de kaba hesapla 416 bin TL fark 👇\n\n23 Kasım 2026 itibarıyla listemizde m² ortancası bungalovda 19.333 TL, konteyner evde 8.929 TL. 40 m² için kaba hesap: bungalov yaklaşık 773 bin, konteyner ev yaklaşık 357 bin TL. Bungalovda fiyatı en çok ahşap türü ve kalınlığı, yalıtım ve iç bitiş belirler; konteynerde mutfak, banyo ve yalıtım eklendikçe fark kapanır. Şantiye tipi boş konteyner sürekli konut için uygun değildir.\n\nPrefabrikTeklif bungalov ve konteyner ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Siz hangisini seçerdiniz?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #konteynerev #konteynerevfiyatları",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Karşılaştırma",
+          "h": "Bungalov mu,<br>konteyner mi?<br><em>40 m²'de 416 bin fark.</em>",
+          "boy": 78,
+          "p": "Kaba hesap; 23 Kasım 2026 itibarıyla listemizdeki m² fiyatlarıyla.",
+          "img": "bungalov-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "40 m² <em>kaba hesap</em>",
+          "boy": 84,
+          "p": "m² × listemizdeki ortanca m² fiyatı. Yaklaşık değerler.",
+          "maddeler": [
+            [
+              "Bungalov",
+              "Yaklaşık 773.000 TL"
+            ],
+            [
+              "Konteyner ev",
+              "Yaklaşık 357.000 TL"
+            ],
+            [
+              "Bungalov m²",
+              "19.333 TL"
+            ],
+            [
+              "Konteyner m²",
+              "8.929 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Fark nereden<br><em>geliyor?</em>",
+          "boy": 84,
+          "p": "Konteynerde mutfak, banyo, yalıtım eklendikçe fark kapanır.",
+          "maddeler": [
+            "Ahşap türü, kalınlığı",
+            "Yalıtım",
+            "İç bitiş",
+            "Mutfak ve banyo"
+          ],
+          "img": "montaj-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Siz hangisini<br><em>seçerdiniz?</em>",
+          "p": "İl ve m² yazın; iki tipten de teklif gelsin.",
+          "img": "konteyner-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Yirmi beş metrekare tiny house kaça çıkar? Tahmin edin. İpucu: aynı boy prefabrik ev yaklaşık iki yüz elli iki bin lira. Tiny house'ta ise kaba hesapla dokuz yüz altmış dokuz bin. Tahmininiz tuttu mu? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Tiny house fiyat 2026: 25 m² tiny house kaça çıkar? Tahmin edin, cevap videoda 👇\n\n23 Kasım 2026 itibarıyla listemizde tiny house m² ortancası 38.750 TL; 25 m² için kaba hesap yaklaşık 969 bin TL. Aynı büyüklükte prefabrik ev (m² ortancası 10.077 TL) yaklaşık 252 bin TL. Temel, nakliye ve KDV'yi teklifte ayrıca sorun. Temsilî görüntü.\n\nPrefabrikTeklif tiny house sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Tahmininiz tuttu mu?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhousefiyat #tinyhousetürkiye #prefabrikevfiyatları",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "25 m² tiny house<br><em>kaça çıkar?</em>"
+        },
+        {
+          "t": 3.0,
+          "tur": "video",
+          "h": "İpucu: prefabrikte<br><em>252 bin TL</em>"
+        },
+        {
+          "t": 7.0,
+          "tur": "sayi",
+          "h": "25 m² tiny house",
+          "n": 969,
+          "birim": "bin TL · kaba hesap"
+        },
+        {
+          "t": 11.0,
+          "tur": "son",
+          "h": "Tahmininiz<br><em>tuttu mu?</em>"
+        }
+      ],
+      "video": {
+        "klipler": [
+          {
+            "kaynak": "https://videos.pexels.com/video-files/38858991/16518467_2160_3840_30fps.mp4",
+            "bas": 0,
+            "bit": 3.0
+          },
+          {
+            "kaynak": "https://videos.pexels.com/video-files/38905889/16543868_2160_3840_30fps.mp4",
+            "bas": 0,
+            "bit": 4.0
+          }
+        ],
+        "ses": "seslendirme"
+      },
+      "sure": 15.0
+    }
+  ]
+}

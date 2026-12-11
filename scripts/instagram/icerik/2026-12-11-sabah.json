@@ -1,0 +1,82 @@
+{
+  "tarih": "2026-12-11",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "En ucuz prefabrik ev fiyatları 2026: konteyner 67 bin, prefabrik ev 225 bin TL'den başlıyor 👇\n\n23 Kasım 2026 itibarıyla listemizdeki en düşük model fiyatları: konteyner ev 67.000, bungalov 162.000, prefabrik ev 225.000, tiny house 330.000, ahşap ev 364.700, çelik ev 561.977 TL. Başlangıç fiyatıyla teklif aynı olmayabilir; m², temel, nakliye, montaj ve KDV'yi ayrıca sorun.\n\nPrefabrikTeklif sorularınızı yanıtlar, 164 firmanın fiyatlarını karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#enucuzprefabrikev #prefabrikevfiyatları #konteynerevfiyatları #prefabrikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "En ucuz ev<br><em>kaç TL'den başlıyor?</em>",
+          "boy": 88,
+          "p": "6 ev tipinin listemizdeki en düşük fiyatı. Kaydırın.",
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Listemizde <em>en düşük fiyat</em>",
+          "boy": 84,
+          "p": "Model fiyatı; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "67.000 TL'den"
+            ],
+            [
+              "Bungalov",
+              "162.000 TL'den"
+            ],
+            [
+              "Prefabrik ev",
+              "225.000 TL'den"
+            ],
+            [
+              "Tiny house",
+              "330.000 TL'den"
+            ],
+            [
+              "Ahşap ev",
+              "364.700 TL'den"
+            ],
+            [
+              "Çelik ev",
+              "561.977 TL'den"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "En ucuz modelde<br><em>bunu sorun</em>",
+          "boy": 84,
+          "p": "Başlangıç fiyatıyla teklif aynı olmayabilir.",
+          "maddeler": [
+            "Kaç m², kaç oda?",
+            "Temel dahil mi?",
+            "Nakliye ve montaj?",
+            "KDV dahil mi?"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Bütçeniz ne kadar?<br><em>Yoruma yazın.</em>",
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "hero-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
