@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 12.12.2026 00:57
+# Instagram istatistik raporu — 12.12.2026 23:43
 
-Hesap: @prefabrik.teklif · takipçi **2.515** · gönderi 207 · son 30 günün 101 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **2.565** · gönderi 212 · son 30 günün 97 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,6 +9,9 @@ Hesap: @prefabrik.teklif · takipçi **2.515** · gönderi 207 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 12.12 19:20 | Reels | ev arayan | [Tiny house'ta soba yakılır mı?](https://www.instagram.com/reel/Dg2t_TIupZl/) | — | — | — | — | — | 0 | 0 | — | — |
+| 12.12 19:00 | Karusel | firma | [Tiny house üreticileri, ilk ay bizden.](https://www.instagram.com/p/Dg2rt3mjN5G/) | — | — | — | — | — | 0 | 0 | — | — |
+| 12.12 10:00 | Karusel | ev arayan | [Prefabrik evi en çok ne yıpratır?](https://www.instagram.com/p/Dg1t7tFjw_j/) | — | — | — | — | — | 0 | 0 | — | — |
 | 11.12 19:20 | Reels | ev arayan | [25 m² tiny house kaça çıkar?](https://www.instagram.com/reel/Dg0JMeGtuc6/) | — | — | — | — | — | 0 | 0 | — | — |
 | 11.12 19:00 | Karusel | ev arayan | [Bungalov mu, konteyner mi? 40 m²'de 416 bin fark.](https://www.instagram.com/p/Dg0G8YImibr/) | — | — | — | — | — | 0 | 0 | — | — |
 | 11.12 10:00 | Karusel | ev arayan | [En ucuz ev kaç TL'den başlıyor?](https://www.instagram.com/p/DgzJIeJD8Vp/) | — | — | — | — | — | 1 | 0 | — | — |
@@ -39,12 +42,12 @@ Hesap: @prefabrik.teklif · takipçi **2.515** · gönderi 207 · son 30 günün
 | 03.12 19:20 | Reels | ev arayan | [Tiny house m²'si neden 4 kat pahalı?](https://www.instagram.com/reel/Dgfi1PtsHVs/) | — | — | — | — | — | 0 | 0 | — | — |
 | 03.12 19:00 | Tekli | firma | [Müşteri hazır, teklifiniz nerede?](https://www.instagram.com/p/DgfgioSG5Ed/) | — | — | — | — | — | 1 | 0 | — | — |
 | 03.12 10:00 | Karusel | ev arayan | [Arsanıza kaç m² ev sığar?](https://www.instagram.com/p/DgeiyfxI8vY/) | — | — | — | — | — | 4 | 0 | — | — |
-| 02.12 19:20 | Reels | ev arayan | [Prefabrik eve ruhsat gerekir mi?](https://www.instagram.com/reel/Dgc-Co7Ni1p/) | — | — | — | — | — | 4 | 1 | — | — |
+| 02.12 19:20 | Reels | ev arayan | [Prefabrik eve ruhsat gerekir mi?](https://www.instagram.com/reel/Dgc-Co7Ni1p/) | — | — | — | — | — | 5 | 1 | — | — |
 | 02.12 19:00 | Karusel | ev arayan | [30 m² bungalov kaça çıkar?](https://www.instagram.com/p/Dgc7yh-kSnm/) | — | — | — | — | — | 1 | 0 | — | — |
 | 02.12 10:00 | Karusel | ev arayan | [Bağ evi şartları 2026'da değişti.](https://www.instagram.com/p/Dgb9_folsPp/) | — | — | — | — | — | 0 | 0 | — | — |
 | 01.12 19:20 | Reels | ev arayan | [Çelik ev soğuk olur mu?](https://www.instagram.com/reel/DgaZPyEoOUU/) | — | — | — | — | — | 4 | 0 | — | — |
 | 01.12 19:00 | Karusel | ev arayan | [Tiny house kaç m² olmalı?](https://www.instagram.com/p/DgaW_zfIBrE/) | — | — | — | — | — | 0 | 0 | — | — |
-| 01.12 10:00 | Karusel | ev arayan | [1 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DgZZMIWHCnz/) | — | — | — | — | — | 5 | 0 | — | — |
+| 01.12 10:00 | Karusel | ev arayan | [1 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DgZZMIWHCnz/) | — | — | — | — | — | 7 | 0 | — | — |
 | 30.11 19:40 | Reels | firma | [Tiny house ya da bungalov mu üretiyorsunuz?](https://www.instagram.com/reel/DgX2vZqosCD/) | — | — | — | — | — | 1 | 0 | — | — |
 | 30.11 19:20 | Reels | ev arayan | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/reel/DgX0cy8gdds/) | — | — | — | — | — | 1 | 0 | — | — |
 | 30.11 19:00 | Tekli | firma | [Talepler panelde fiyatınızı bekliyor.](https://www.instagram.com/p/DgXyKMhD4oQ/) | — | — | — | — | — | 3 | 0 | — | — |
@@ -103,13 +106,6 @@ Hesap: @prefabrik.teklif · takipçi **2.515** · gönderi 207 · son 30 günün
 | 13.11 10:40 | Reels | ev arayan | [Prefabrik ev desteği kaç TL?](https://www.instagram.com/reel/DfrHbW_Gswr/) | — | — | — | — | — | 5 | 0 | — | — |
 | 13.11 10:21 | Reels | ev arayan | [Prefabrik ev fiyatına neler dahil değil?](https://www.instagram.com/reel/DfrFPSmkVas/) | — | — | — | — | — | 2 | 0 | — | — |
 | 13.11 10:00 | Karusel | ev arayan | [Tiny house fiyatları 2026'da kaç TL?](https://www.instagram.com/p/DfrC4T8DRsj/) | — | — | — | — | — | 0 | 0 | — | — |
-| 12.11 20:03 | Karusel | ? | [Prefabrik evin en büyük düşmanı ne? Cevap: su. Prefabrik ev ](https://www.instagram.com/p/DfpjCewl5kM/) | — | — | — | — | — | 2 | 0 | — | — |
-| 12.11 19:40 | Reels | ev arayan | [Prefabrik eve kapora vermeden önce?](https://www.instagram.com/reel/DfpgboogfTk/) | — | — | — | — | — | 2 | 0 | — | — |
-| 12.11 19:21 | Reels | ev arayan | [40 m² bungalov kaça çıkar?](https://www.instagram.com/reel/DfpeJFLDaew/) | — | — | — | — | — | 2 | 0 | — | — |
-| 12.11 19:00 | Karusel | ev arayan | [Prefabrik evin en büyük düşmanı ne?](https://www.instagram.com/p/Dfpb4Cnl06Y/) | — | — | — | — | — | 2 | 0 | — | — |
-| 12.11 10:41 | Reels | ev arayan | [2+1 prefabrik ev kaça mal olur?](https://www.instagram.com/reel/Dfoiuqrgce4/) | — | — | — | — | — | 3 | 0 | — | — |
-| 12.11 10:21 | Reels | ev arayan | [Konteyner mi, tiny house mı?](https://www.instagram.com/reel/DfogYltgbsp/) | — | — | — | — | — | 2 | 0 | — | — |
-| 12.11 10:00 | Karusel | ev arayan | [Ahşap ev mi, çelik ev mi?](https://www.instagram.com/p/DfoeF_iDWc8/) | — | — | — | — | — | 2 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
