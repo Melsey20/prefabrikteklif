@@ -1,0 +1,60 @@
+{
+  "tarih": "2026-12-12",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev bakımı: evi en çok ne yıpratır? Cevap ve kaydedilecek bakım takvimi 👇\n\nPrefabrik evin en büyük düşmanı su: çatıdan, pencere kenarından ya da tabandan giren su yalıtımı ıslatır, metal bağlantılarda korozyonu hızlandırır. Çatı, oluk, silikon derzler ve taban çevresi yılda en az iki kez (sonbaharda ve ilkbaharda) kontrol edilirse ev uzun yıllar sorunsuz kullanılır. Bakım talimatını teslimde firmadan yazılı isteyin.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bakım talimatını yazılı istediniz mi?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevbakımı #prefabrikevler #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaydedin",
+          "h": "Prefabrik evi en çok<br><em>ne yıpratır?</em>",
+          "boy": 84,
+          "p": "Cevap 2. kartta, bakım takvimi 3. kartta.",
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Cevap: <em>su.</em>",
+          "boy": 88,
+          "p": "Yalıtımı ıslatır, metal bağlantıları paslandırır. Buralara bakın:",
+          "maddeler": [
+            ["Çatı geçişleri", "Sızıntıların çoğu baca ve boru çevresinden başlar."],
+            ["Oluklar", "Yılda en az bir kez temizleyin."],
+            ["Pencere kenarı", "Çatlayan silikon derzden su girer."],
+            ["Taban çevresi", "Su birikmesin; iniş borusu suyu temelden uzağa taşısın."]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bakım <em>takvimi</em>",
+          "boy": 84,
+          "p": "Çoğu göz kontrolü; çatı ve tesisat için usta.",
+          "maddeler": [
+            "Her ay: aspiratör",
+            "Sonbahar: oluk, çatı",
+            "Kış başı: boru donması",
+            "Kış başı: soba bakımı",
+            "İlkbahar: cephe, taban",
+            "Her yıl: DASK poliçesi"
+          ]
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Bakım talimatını<br><em>yazılı istediniz mi?</em>",
+          "boy": 80,
+          "p": "Teklif alırken garanti ve bakım şartlarını sorun.",
+          "img": "celik-b-960.webp",
+          "cipler": ["Ücretsiz", "{firmaSayisi} firma", "{modelSayisi} model"]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}

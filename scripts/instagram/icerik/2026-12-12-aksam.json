@@ -1,0 +1,68 @@
+{
+  "tarih": "2026-12-12",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev satan firmalar: tiny house üreticileri, ilk 50 firmaya 1 ay ücretsiz üyelik 📣\n\nTalep; il, ev tipi, m², oda sayısı, bütçe, arsa durumu ve başlama zamanıyla firma panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Kayıt için vergi levhası yeter; kart bilgisi istenmez, komisyon yok.\n\nPrefabrikTeklif ev arayanların sorularını yanıtlar, fiyatları karşılaştırır ve talepleri doğru firmalara getirir.\n\n👇 Yoruma yazın: Tiny house'larınız tekerlekli mi, sabit mi?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#tinyhouse #tinyhouseüreticisi #prefabrikevfirmaları #tinyhousetürkiye",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Firmalar için",
+          "h": "Tiny house üreticileri,<br><em>ilk ay bizden.</em>",
+          "boy": 80,
+          "p": "İlk 50 firmaya 1 ay ücretsiz üyelik; talepler hizmet verdiğiniz illerden gelir.",
+          "img": "tiny-house-960.webp",
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 3",
+          "h": "Talepte <em>ne yazar?</em>",
+          "boy": 84,
+          "maddeler": [
+            ["İl ve ev tipi", "Yalnızca hizmet verdiğiniz il ve yapı tiplerinden."],
+            ["m² ve oda sayısı", "Müşterinin istediği büyüklük."],
+            ["Bütçe ve arsa durumu", "Fiyatı buna göre hazırlarsınız."],
+            ["Soru sorma", "Fiyat vermeden önce müşteriye panelden sorun."]
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "3 / 3",
+          "h": "Tiny house'larınız<br><em>tekerlekli mi?</em>",
+          "boy": 82,
+          "p": "Vergi levhası yeter; kart bilgisi istenmez.",
+          "img": "tiny-house-c-960.webp",
+          "cipler": ["Komisyon yok", "1 iş gününde onay", "Üye firma rozeti"],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Tiny house'ta soba yakılır mı? Yakılır, ama küçük hacimde karbonmonoksit riski yüksek. Soba bacalı olmalı, odaya temiz hava girmeli, dedektör şart. Bacasız tüplü ısıtıcı önerilmez. Sizce en iyi ısıtma hangisi? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Tiny house'ta soba yakılır mı? Yakılır ama 3 şartı var, kışa girmeden bilin 👇\n\nKüçük hacimde karbonmonoksit riski yüksek: soba bacalı olmalı, baca dışarıya sızdırmaz çıkmalı, odaya temiz hava girişi bırakılmalı ve karbonmonoksit dedektörü takılmalı. Bacasız tüplü ısıtıcılar kapalı küçük alanlar için önerilmez. Elektrik bağlantısı varsa inverter klima çoğu zaman en verimli seçenek. Temsilî görüntü.\n\nPrefabrikTeklif tiny house sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Sizce en iyi ısıtma hangisi?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhousetürkiye #tinyhousekış #prefabrikev",
+      "sahneler": [
+        {"t": 0, "tur": "video", "h": "Tiny house'ta<br><em>soba yakılır mı?</em>"},
+        {"t": 3.0, "tur": "video", "h": "Yakılır ama<br><em>karbonmonoksit riski</em>"},
+        {"t": 7.0, "tur": "liste", "h": "Üç şart<br><em>var</em>", "ikon": "✓", "maddeler": ["Bacalı soba", "Temiz hava girişi", "Karbonmonoksit dedektörü"], "cipler": ["Bacasız tüplü ısıtıcı yok"]},
+        {"t": 12.0, "tur": "son", "h": "Sizce en iyi<br><em>ısıtma hangisi?</em>"}
+      ],
+      "video": {
+        "klipler": [
+          {"kaynak": "https://videos.pexels.com/video-files/30584231/13097120_2160_3840_30fps.mp4", "bas": 0, "bit": 3.0},
+          {"kaynak": "https://videos.pexels.com/video-files/40995619/17536679_1080_1920_30fps.mp4", "bas": 0, "bit": 4.0}
+        ],
+        "ses": "seslendirme"
+      }
+    }
+  ]
+}
