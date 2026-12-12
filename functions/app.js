@@ -1008,7 +1008,12 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const slug = u.firma;
     // Tüm okumalar tek turda, paralel (önceden 8 sorgu art arda bekleniyordu)
     const tqP = db.collection('talepler').where('firmalar', 'array-contains', slug).limit(60).get()
-      .then(async (tq) => [tq, await Promise.all(tq.docs.map((d) => Promise.all([d.ref.collection('davetler').doc(slug).get(), d.ref.collection('teklifler').doc(slug).get(), d.ref.collection('mesajlar').doc(slug).get()])))]);
+      .then(async (tq) => {
+        // Talep başına 3 ayrı okuma (60 talepte 180 istek) yerine tek toplu okuma
+        const refs = tq.docs.flatMap((d) => [d.ref.collection('davetler').doc(slug), d.ref.collection('teklifler').doc(slug), d.ref.collection('mesajlar').doc(slug)]);
+        const hepsi = refs.length ? await db.getAll(...refs) : [];
+        return [tq, tq.docs.map((_, i) => hepsi.slice(i * 3, i * 3 + 3))];
+      });
     const [fs, kq, dq, [tq, ekler], gq, rq, aq, planKodu] = await Promise.all([
       db.collection('firmalar').doc(slug).get(),
       db.collection('katalog').where('firma', '==', slug).get(),
@@ -1335,15 +1340,30 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const al = async (q, dön = (d) => ({ id: d.id, ...d.data() })) => (await q.get()).docs.map(dön);
     const ms = (x) => x?.toMillis?.() || 0;
     const z = (x) => ({ ...x, zaman: ms(x.zaman), olusturma: ms(x.olusturma), guncelleme: ms(x.guncelleme), sonTarih: ms(x.sonTarih), rizaZamani: undefined });
-    // Son talepler ve her birinin davet/teklif alt kayıtları (diğer sorgularla aynı anda başlar)
-    const talepP = al(db.collection('talepler').orderBy('olusturma', 'desc').limit(60)).then((liste) => Promise.all(liste.map(async (t) => {
-      const ref = db.collection('talepler').doc(t.id);
-      const [dv, tk] = await Promise.all([ref.collection('davetler').get(), ref.collection('teklifler').get()]);
-      t.davetler = dv.docs.map((d) => ({ firma: d.id, durum: d.data().durum }));
-      t.teklifSayisi = tk.size; delete t.token;
-      t.teklifler = tk.docs.map((x) => { const y = x.data(); return { firma: x.id, firmaAd: firmAd(x.id), fiyat: y.fiyat || 0, kdvDahil: !!y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: y.teslimGun || null, garantiYil: y.garantiYil || null, not: y.not || '', zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: RED_NEDEN[y.kararNeden] || '', kararNot: y.kararNot || '' }; }).sort((a, b) => a.fiyat - b.fiyat);
-      return t;
-    })));
+    // Süre ölçümü (Server-Timing başlığına yazılır; yavaşlayan bölüm tarayıcıdan görülebilir)
+    const zamanlar = (req._zaman = {}); const t0 = Date.now();
+    const olc = (ad, p) => Promise.resolve(p).then((x) => { zamanlar[ad] = Date.now() - t0; return x; });
+    // Son talepler + tüm teklif ve davet kayıtları: talep başına 2 sorgu (120 sorgu) yerine 3 sorgu, aynı anda
+    const talepP = Promise.all([
+      al(db.collection('talepler').orderBy('olusturma', 'desc').limit(60)),
+      db.collectionGroup('teklifler').get().catch(() => null),
+      db.collectionGroup('davetler').select('durum').get().catch(() => null),
+    ]).then(async ([liste, tkq, dvq]) => {
+      const grup = (q) => { const m = new Map(); for (const d of q.docs) { const ust = d.ref.parent?.parent; if (!ust || !String(ust.path || '').startsWith('talepler/')) continue; (m.get(ust.id) || m.set(ust.id, []).get(ust.id)).push(d); } return m; };
+      let tkM; let dvM;
+      if (tkq && dvq) { tkM = grup(tkq); dvM = grup(dvq); } else {
+        // Yedek yol: koleksiyon grubu sorgusu olmazsa talep başına okunur (eski yöntem)
+        tkM = new Map(); dvM = new Map();
+        await Promise.all(liste.map(async (t) => { const ref = db.collection('talepler').doc(t.id); const [dv, tk] = await Promise.all([ref.collection('davetler').get(), ref.collection('teklifler').get()]); dvM.set(t.id, dv.docs); tkM.set(t.id, tk.docs); }));
+      }
+      for (const t of liste) {
+        const tk = tkM.get(t.id) || []; const dv = dvM.get(t.id) || [];
+        t.davetler = dv.map((d) => ({ firma: d.id, durum: d.data().durum }));
+        t.teklifSayisi = tk.length; delete t.token;
+        t.teklifler = tk.map((x) => { const y = x.data(); return { firma: x.id, firmaAd: firmAd(x.id), fiyat: y.fiyat || 0, kdvDahil: !!y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: y.teslimGun || null, garantiYil: y.garantiYil || null, not: y.not || '', zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: RED_NEDEN[y.kararNeden] || '', kararNot: y.kararNot || '' }; }).sort((a, b) => a.fiyat - b.fiyat);
+      }
+      return liste;
+    });
     // Tüm sorgular tek turda, paralel (önceden 4 tur art arda bekleniyordu)
     const sec = (q, ...alan) => (q.select ? q.select(...alan) : q);
     const [degisiklik, basvuru, yorumB, geri, talep, siparis, firma, banner, kontrol, reklamT, iletisimM, epostaH, epostaDurum, kullaniciQ, sayacD, onayQ, tanitimD, tanitimQ, tumTalepQ, adaySayisi, planKodu, kurucuK] = await Promise.all([
@@ -1351,7 +1371,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       al(db.collection('firmaBasvurulari').where('durum', '==', 'bekliyor').limit(50)),
       al(db.collection('yorumlar').where('durum', '==', 'bekliyor').limit(50)),
       al(db.collection('geriBildirimler').limit(100)),
-      talepP,
+      olc('talep', talepP),
       al(db.collection('siparisler').where('aktif', '==', true).limit(100)),
       al(db.collection('firmalar')),
       al(db.collection('bannerlar')),
@@ -1360,16 +1380,17 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       al(db.collection('iletisimMesajlari').orderBy('zaman', 'desc').limit(50)),
       al(db.collection('epostaHatalari').orderBy('zaman', 'desc').limit(20)),
       db.collection('sistem').doc('eposta').get().then((d) => d.data() || {}).catch(() => ({})),
-      al(sec(db.collection('kullanicilar').limit(1000), 'ad', 'eposta', 'telefon', 'rol', 'ilkGiris', 'sonGiris', 'favoriler', 'pazarlama')),
+      olc('kullanici', al(sec(db.collection('kullanicilar').limit(1000), 'ad', 'eposta', 'telefon', 'rol', 'ilkGiris', 'sonGiris', 'favoriler', 'pazarlama'))),
       db.collection('sistem').doc('sayac').get().then((d) => d.data() || {}).catch(() => ({})),
       al(db.collection('onaylar').orderBy('zaman', 'desc').limit(100)).catch(() => []),
       db.collection('sistem').doc('tanitim').get().then((d) => d.data() || {}).catch(() => ({})),
       al(sec(db.collection('tanitimKayit').limit(2000), 'ad', 'eposta', 'sayi', 'iptal', 'son')).catch(() => []),
       al(sec(db.collection('talepler').limit(2000), 'eposta', 'telefonNorm', 'telefon', 'uid', 'test', 'mod', 'teklifSayisi', 'ad'), (d) => { const x = d.data(); return { eposta: x.eposta, ad: x.ad, telefonNorm: x.telefonNorm || telNorm(x.telefon), uid: x.uid, test: !!x.test, mod: x.mod, teklifSayisi: x.teklifSayisi || 0 }; }),
-      tanitimAdaySayisi(),
+      olc('aday', tanitimAdaySayisi()),
       iyzicoPlan(),
-      kurucuKalan(),
+      olc('kurucu', kurucuKalan()),
     ]);
+    zamanlar.okuma = Date.now() - t0;
     // Kullanıcılar: hesap açanlar + hesabı olmadan talep gönderenler; her biri için talep ve gelen teklif sayısı
     const gercekT = tumTalepQ.filter((t) => !t.test);
     const kisiler = kullaniciQ.filter((k) => k.rol !== 'firma').map((k) => {
@@ -1881,7 +1902,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       const send = (code, body) => {
         res.status(code);
         if (!res.getHeader?.('Cache-Control')) res.set?.('Cache-Control', code === 200 && CDN[rota] ? `public, max-age=60, s-maxage=${CDN[rota]}` : 'no-store');
-        res.set?.('Server-Timing', `app;dur=${Date.now() - t0}`);
+        res.set?.('Server-Timing', [`app;dur=${Date.now() - t0}`, ...Object.entries(req._zaman || {}).map(([k, v]) => `${k};dur=${v}`)].join(', '));
         // Büyük JSON yanıtları sıkıştır (yönetim özeti ~230 KB → ~35 KB); tarayıcı açar
         if (res.send && /\bgzip\b/.test(String(req.headers?.['accept-encoding'] || ''))) {
           const ham = Buffer.from(JSON.stringify(body ?? null));

@@ -924,3 +924,21 @@ test('hız: büyük JSON gzip ile sıkıştırılır, herkese açık katalog CDN
   assert.equal(k.h['content-encoding'], undefined, 'gzip istemeyen istemciye sıkıştırılmamış gider');
   assert.match(String(y.h['server-timing']), /app;dur=\d+/);
 });
+
+test('hız: yönetim özeti teklif ve davetleri doğru talebe bağlar; firma paneli toplu okumayla aynı sonucu verir', async () => {
+  const { db, call } = kur();
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', panelEpostalari: ['satis@kardesler.com'], tipler: ['prefabrik'], iller: ['Malatya'], abonelik: { durum: 'aktif' } });
+  await call('POST', '/api/teklif', { body: TALEP });
+  await call('POST', '/api/teklif', { body: { ...TALEP, il: 'Elazığ', eposta: 'iki@ornek.com' } });
+  const tl = db.dump('talepler/').filter(([k]) => k.split('/').length === 2).map(([k]) => k.split('/')[1]);
+  const malatya = tl.find((id) => db.v.get(`talepler/${id}`).il === 'Malatya');
+  assert.equal((await call('POST', '/api/firma/teklif', { tok: 'tok-firma', body: { talep: malatya, fiyat: '650.000', kdvDahil: true } })).statusCode, 200);
+  const oz = (await call('GET', '/api/yonetim/ozet', { tok: 'tok-admin' })).body;
+  const m = oz.talepler.find((t) => t.id === malatya); const e = oz.talepler.find((t) => t.id !== malatya);
+  assert.equal(m.teklifSayisi, 1); assert.equal(m.teklifler[0].firma, 'kardesler'); assert.equal(m.teklifler[0].fiyat, 650000);
+  assert.ok(m.davetler.some((d) => d.firma === 'kardesler' && d.durum === 'kabul'), 'davet durumu');
+  assert.equal(e.teklifSayisi, 0); assert.ok(!e.davetler.some((d) => d.firma === 'kardesler'), 'başka talebin davetleri karışmaz');
+  const f = (await call('GET', '/api/firma/ozet', { tok: 'tok-firma' })).body;
+  const ft = f.talepler.find((t) => t.id === malatya);
+  assert.equal(ft.teklif.fiyat, 650000); assert.equal(ft.davet, 'kabul');
+});

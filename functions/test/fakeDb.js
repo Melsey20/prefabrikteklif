@@ -22,12 +22,15 @@ const kars = (a, b) => (a instanceof Ts ? a.ms : a) - (b instanceof Ts ? b.ms : 
 export class FakeDb {
   constructor() { this.v = new Map(); this.n = 0; }
   collection(p) { return new Coll(this, p); }
+  collectionGroup(ad) { return new GrupQuery(this, ad); }
+  async getAll(...refs) { return Promise.all(refs.map((r) => r.get())); }
   async runTransaction(fn) { return fn({ get: (r) => r.get(), set: (r, d) => r.set(d), update: (r, d) => r.update(d) }); }
   dump(prefix) { return [...this.v.entries()].filter(([k]) => k.startsWith(prefix)); }
 }
 class Snap { constructor(ref, d) { this.ref = ref; this.id = ref.id; this._d = d; this.exists = d !== undefined; } data() { return this._d === undefined ? undefined : this._d; } }
 class Doc {
   constructor(db, path) { this.db = db; this.path = path; this.id = path.split('/').pop(); }
+  get parent() { const p = this.path.split('/'); p.pop(); const c = { id: p[p.length - 1], path: p.join('/') }; const ust = p.slice(0, -1); c.parent = ust.length ? new Doc(this.db, ust.join('/')) : null; return c; }
   collection(n) { return new Coll(this.db, `${this.path}/${n}`); }
   async get() { return new Snap(this, this.db.v.has(this.path) ? this.db.v.get(this.path) : undefined); }
   async set(d, o = {}) { this.db.v.set(this.path, uygula(o.merge ? this.db.v.get(this.path) : {}, d)); }
@@ -46,6 +49,16 @@ class Query {
     for (const [a, op, b] of this.f) docs = docs.filter((s) => { const x = al(s.data(), a); if (op === '==') return x === b; if (op === 'array-contains') return Array.isArray(x) && x.includes(b); if (x == null) return false; const c = kars(x, b); return op === '<=' ? c <= 0 : op === '>=' ? c >= 0 : op === '<' ? c < 0 : c > 0; });
     if (this.o) { const [a, dir] = this.o; docs = docs.filter((s) => al(s.data(), a) != null).sort((x, y) => kars(al(x.data(), a), al(y.data(), a)) * (dir === 'desc' ? -1 : 1)); }
     docs = docs.slice(0, this.l);
+    return { docs, empty: docs.length === 0, size: docs.length };
+  }
+}
+class GrupQuery {
+  constructor(db, ad, f = []) { Object.assign(this, { db, ad, f }); }
+  where(a, op, b) { return new GrupQuery(this.db, this.ad, [...this.f, [a, op, b]]); }
+  select() { return this; }
+  async get() {
+    let docs = [...this.db.v.entries()].filter(([k]) => { const p = k.split('/'); return p.length % 2 === 0 && p[p.length - 2] === this.ad; }).map(([k, d]) => new Snap(new Doc(this.db, k), d));
+    for (const [a, op, b] of this.f) docs = docs.filter((s) => { const x = al(s.data(), a); return op === '==' ? x === b : op === 'in' ? b.includes(x) : true; });
     return { docs, empty: docs.length === 0, size: docs.length };
   }
 }
