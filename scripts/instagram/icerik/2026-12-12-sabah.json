@@ -23,10 +23,22 @@
           "boy": 88,
           "p": "Yalıtımı ıslatır, metal bağlantıları paslandırır. Buralara bakın:",
           "maddeler": [
-            ["Çatı geçişleri", "Sızıntıların çoğu baca ve boru çevresinden başlar."],
-            ["Oluklar", "Yılda en az bir kez temizleyin."],
-            ["Pencere kenarı", "Çatlayan silikon derzden su girer."],
-            ["Taban çevresi", "Su birikmesin; iniş borusu suyu temelden uzağa taşısın."]
+            [
+              "Çatı geçişleri",
+              "Sızıntıların çoğu baca ve boru çevresinden başlar."
+            ],
+            [
+              "Oluklar",
+              "Yılda en az bir kez temizleyin."
+            ],
+            [
+              "Pencere kenarı",
+              "Çatlayan silikon derzden su girer."
+            ],
+            [
+              "Taban çevresi",
+              "Su birikmesin; iniş borusu suyu temelden uzağa taşısın."
+            ]
           ]
         },
         {
@@ -42,7 +54,8 @@
             "Kış başı: soba bakımı",
             "İlkbahar: cephe, taban",
             "Her yıl: DASK poliçesi"
-          ]
+          ],
+          "img": "ic-mekan-1344.webp"
         },
         {
           "sablon": "cta",
@@ -51,7 +64,11 @@
           "boy": 80,
           "p": "Teklif alırken garanti ve bakım şartlarını sorun.",
           "img": "celik-b-960.webp",
-          "cipler": ["Ücretsiz", "{firmaSayisi} firma", "{modelSayisi} model"]
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
         }
       ]
     }
