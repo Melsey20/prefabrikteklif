@@ -39,6 +39,7 @@ class Query {
   where(a, op, b) { return new Query(this.db, this.path, [...this.f, [a, op, b]], this.o, this.l); }
   orderBy(a, dir = 'asc') { return new Query(this.db, this.path, this.f, [a, dir], this.l); }
   limit(n) { return new Query(this.db, this.path, this.f, this.o, n); }
+  select() { return this; }
   async get() {
     const depth = this.path.split('/').length + 1;
     let docs = [...this.db.v.entries()].filter(([k]) => k.startsWith(this.path + '/') && k.split('/').length === depth).map(([k, d]) => new Snap(new Doc(this.db, k), d));

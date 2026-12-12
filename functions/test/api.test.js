@@ -904,3 +904,23 @@ test('firma geri bildirimi ve ürün değişikliği ek bildirim adresine de gide
   assert.equal(k.statusCode, 400);
   assert.match(JSON.stringify(k.body), /tam tutar/);
 });
+
+test('hız: büyük JSON gzip ile sıkıştırılır, herkese açık katalog CDN önbelleğine uygundur, kişisel yanıtlar önbelleğe alınmaz', async () => {
+  const zlib = await import('node:zlib');
+  const { app, call } = kur();
+  // Express benzeri yanıt nesnesi (send + set)
+  const r = () => ({ statusCode: 0, h: {}, govde: null, status(c) { this.statusCode = c; return this; }, set(k, v) { this.h[k.toLowerCase()] = v; return this; }, getHeader(k) { return this.h[k.toLowerCase()]; }, json(b) { this.govde = Buffer.from(JSON.stringify(b)); return this; }, send(b) { this.govde = b; return this; } });
+  await call('POST', '/api/teklif', { body: { ...TALEP } });
+  const y = r(); await app.handle({ method: 'GET', path: '/api/yonetim/ozet', query: {}, headers: { authorization: 'Bearer tok-admin', 'accept-encoding': 'gzip, br' } }, y);
+  assert.equal(y.statusCode, 200);
+  assert.equal(y.h['content-encoding'], 'gzip');
+  assert.equal(y.h['cache-control'], 'no-store');
+  const acik = JSON.parse(zlib.gunzipSync(y.govde).toString());
+  assert.ok(Array.isArray(acik.talepler) && acik.talepler.length >= 1);
+  assert.ok(y.govde.length < Buffer.byteLength(JSON.stringify(acik)) / 2, 'sıkıştırma en az yarıya indirmeli');
+  const k = r(); await app.handle({ method: 'GET', path: '/api/katalog', query: {}, headers: {} }, k);
+  assert.equal(k.statusCode, 200);
+  assert.match(k.h['cache-control'], /public, .*s-maxage=\d+/);
+  assert.equal(k.h['content-encoding'], undefined, 'gzip istemeyen istemciye sıkıştırılmamış gider');
+  assert.match(String(y.h['server-timing']), /app;dur=\d+/);
+});

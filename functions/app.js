@@ -1,6 +1,7 @@
 // PrefabrikTeklif API: tüm iş kuralları burada. index.js gerçek Firebase bağlantılarıyla çağırır,
 // testler sahte veritabanıyla çağırır (functions/test/).
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { iyzicoIstemci } from './iyzico.js';
 import { netgsmIstemci } from './netgsm.js';
 import { iletiMerkeziIstemci } from './iletimerkezi.js';
@@ -123,9 +124,10 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   // ziyaretçi SMTP'yi beklemez. Kuyruk yoksa (testler) doğrudan gönderilir.
   const ileti = (to, subject, html, o) => (to ? { to, subject, html, o: o || {} } : null);
   // Yeni talep bildirimleri: yönetici adresi + ek bildirim adresleri (her biri ayrı e-posta)
-  // Yönetimin aksiyon alması gereken e-postalar: panel yöneticisi + ek bildirim adresleri (ör. mitragrup4@gmail.com)
-  const yonetimMail = (...r) => { const a = ayar(); return Promise.all([...new Set([a.admin, ...(a.bildirim || [])].filter(Boolean))].map((to) => mail(to, ...r))); };
+  // Yönetimin aksiyon alması gereken e-postalar: panel yöneticisi + ek bildirim adresleri (index.js'teki bildirim listesi)
   const yonetimIleti = (...r) => { const a = ayar(); return [...new Set([a.admin, ...(a.bildirim || [])].filter(Boolean))].map((to) => ileti(to, ...r)); };
+  // Kuyruğa yazılır (canlıda 1 dk içinde gider): kullanıcı ve firma, yönetime giden bildirim için SMTP'yi beklemez
+  const yonetimMail = (...r) => gonder(yonetimIleti(...r));
   async function gonder(liste) {
     const l = liste.filter(Boolean);
     if (!l.length) return;
@@ -162,6 +164,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   const firmaSayac = (slug, alanlar) => db.collection('firmalar').doc(slug).set(Object.fromEntries(Object.entries(alanlar).map(([k, v]) => [k, FieldValue.increment(v)])), { merge: true }).catch(() => {});
 
   // ---- Kimlik ----
+  const firmaEslesme = new Map();
   async function kim(req, zorunlu = true) {
     const h = String(req.headers?.authorization || '');
     const t = h.startsWith('Bearer ') ? h.slice(7) : '';
@@ -176,8 +179,15 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     let rol = 'kullanici'; let firma = null;
     if (dogrulandi && a.yoneticiler.includes(eposta)) rol = 'admin';
     if (dogrulandi && eposta) {
-      const q = await db.collection('firmalar').where('panelEpostalari', 'array-contains', eposta).limit(1).get();
-      if (!q.empty) { firma = q.docs[0].id; if (rol !== 'admin') rol = 'firma'; }
+      // Her istekte firma sorgusu yapılmasın: e-posta → firma eşleşmesi 60 sn bellekte tutulur (firma kaydı değişince temizlenir)
+      const c = firmaEslesme.get(eposta);
+      if (c && now() - c.t < 60000) firma = c.firma;
+      else {
+        const q = await db.collection('firmalar').where('panelEpostalari', 'array-contains', eposta).limit(1).get();
+        firma = q.empty ? null : q.docs[0].id;
+        firmaEslesme.set(eposta, { firma, t: now() });
+      }
+      if (firma && rol !== 'admin') rol = 'firma';
     }
     return { uid: u.uid, eposta, telefon, dogrulandi, ad: u.name || '', rol, firma };
   }
@@ -358,9 +368,10 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       await v.ref.set({ teklifSayisi: FieldValue.increment(1), sonTeklif: FieldValue.serverTimestamp() }, { merge: true });
       const kac = (await v.ref.collection('teklifler').get()).size;
       const fa = firmAd(firmaSlug);
-      await Promise.allSettled([
-        v.davet?.eposta ? mail(v.davet.eposta, `Teklifiniz iletildi: ${TIP_AD[d.tip]}, ${d.il}`, sablon('Teklifiniz müşteriye iletildi', `<p>${tl(fiyat)} tutarındaki fiyatınız kaydedildi ve müşteriye e-postayla iletildi.</p><p>Müşteri teklifinizi inceleyip <b>“İlgileniyorum”</b> dediğinde ad, telefon ve e-posta bilgileri size e-postayla gelir ve panelinizde açılır. Bu arada müşteriye panelinizden mesaj yazabilir, teklifinizi netleştirecek bilgileri (model, kat planı, ödeme planı) paylaşabilirsiniz.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`, { ust: 'Teklif gönderildi' })) : null,
-        mail(d.eposta, `${kac === 1 ? 'İlk teklifiniz geldi' : `${kac}. teklif geldi`}: ${fa}`, sablon(`${fa} projenize teklif verdi`, `<p>Merhaba ${esc(d.ad)},</p><p><b>${esc(fa)}</b> ${esc(TIP_AD[d.tip].toLocaleLowerCase('tr'))} talebinize fiyat verdi. Şu ana kadar <b>${kac} firma</b> teklif verdi.</p>${kart([['Firma', fa], ['Toplam fiyat', `${tl(fiyat)}${b.kdvDahil ? ' (KDV dahil)' : ''}`], ['Teslim süresi', b.teslimGun ? `${sayi(b.teslimGun, 1, 365)} gün` : ''], ['Garanti', b.garantiYil ? `${sayi(b.garantiYil, 0, 50)} yıl` : '']])}<p>Aşağıdaki bağlantıdan, hesap açmanıza gerek kalmadan teklifin ayrıntılarını görebilir, firmayı arayabilir <b>firmaya soru sorup detay isteyebilir</b> (nakliye, kat planı, ödeme planı gibi), beğendiyseniz <b>teklifi kabul edebilirsiniz</b>.</p>${cevapDugmeleri(`${a.site}/hesabim/?bagla=${v.ref.id}.${d.sahipKod}&tk=${encodeURIComponent(firmaSlug)}`, !!d.sahipKod)}${buton(`${a.site}/hesabim/${d.sahipKod ? `?bagla=${v.ref.id}.${d.sahipKod}&tk=${encodeURIComponent(firmaSlug)}` : ''}#teklifler`, 'Teklifi gör, soru sor')}<p style="font-size:13px;color:#5b6760;margin:12px 0 0">Süre dolunca tüm teklifler karşılaştırma tablosu olarak e-postanıza da gelecek. Firmayı seçmek ve teslime kadar takip etmek için yardım isterseniz: <a href="${a.site}/teklif-al/?mod=surec&tip=${encodeURIComponent(d.tip)}&firmalar=${encodeURIComponent(firmaSlug)}" style="color:#17663f;font-weight:bold">süreci siz yönetin</a>.</p>`, { ust: `${kac}. teklif`, onizleme: `${fa}: ${tl(fiyat)}` })),
+      // Kuyruğa yazılır: firma "Fiyatı gönder"e bastığında SMTP'yi beklemez
+      await gonder([
+        v.davet?.eposta ? ileti(v.davet.eposta, `Teklifiniz iletildi: ${TIP_AD[d.tip]}, ${d.il}`, sablon('Teklifiniz müşteriye iletildi', `<p>${tl(fiyat)} tutarındaki fiyatınız kaydedildi ve müşteriye e-postayla iletildi.</p><p>Müşteri teklifinizi inceleyip <b>“İlgileniyorum”</b> dediğinde ad, telefon ve e-posta bilgileri size e-postayla gelir ve panelinizde açılır. Bu arada müşteriye panelinizden mesaj yazabilir, teklifinizi netleştirecek bilgileri (model, kat planı, ödeme planı) paylaşabilirsiniz.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`, { ust: 'Teklif gönderildi' })) : null,
+        ileti(d.eposta, `${kac === 1 ? 'İlk teklifiniz geldi' : `${kac}. teklif geldi`}: ${fa}`, sablon(`${fa} projenize teklif verdi`, `<p>Merhaba ${esc(d.ad)},</p><p><b>${esc(fa)}</b> ${esc(TIP_AD[d.tip].toLocaleLowerCase('tr'))} talebinize fiyat verdi. Şu ana kadar <b>${kac} firma</b> teklif verdi.</p>${kart([['Firma', fa], ['Toplam fiyat', `${tl(fiyat)}${b.kdvDahil ? ' (KDV dahil)' : ''}`], ['Teslim süresi', b.teslimGun ? `${sayi(b.teslimGun, 1, 365)} gün` : ''], ['Garanti', b.garantiYil ? `${sayi(b.garantiYil, 0, 50)} yıl` : '']])}<p>Aşağıdaki bağlantıdan, hesap açmanıza gerek kalmadan teklifin ayrıntılarını görebilir, firmayı arayabilir <b>firmaya soru sorup detay isteyebilir</b> (nakliye, kat planı, ödeme planı gibi), beğendiyseniz <b>teklifi kabul edebilirsiniz</b>.</p>${cevapDugmeleri(`${a.site}/hesabim/?bagla=${v.ref.id}.${d.sahipKod}&tk=${encodeURIComponent(firmaSlug)}`, !!d.sahipKod)}${buton(`${a.site}/hesabim/${d.sahipKod ? `?bagla=${v.ref.id}.${d.sahipKod}&tk=${encodeURIComponent(firmaSlug)}` : ''}#teklifler`, 'Teklifi gör, soru sor')}<p style="font-size:13px;color:#5b6760;margin:12px 0 0">Süre dolunca tüm teklifler karşılaştırma tablosu olarak e-postanıza da gelecek. Firmayı seçmek ve teslime kadar takip etmek için yardım isterseniz: <a href="${a.site}/teklif-al/?mod=surec&tip=${encodeURIComponent(d.tip)}&firmalar=${encodeURIComponent(firmaSlug)}" style="color:#17663f;font-weight:bold">süreci siz yönetin</a>.</p>`, { ust: `${kac}. teklif`, onizleme: `${fa}: ${tl(fiyat)}` })),
       ]);
     }
     const tkSon = (await v.ref.collection('teklifler').doc(firmaSlug).get()).data();
@@ -789,11 +800,16 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       const f = await fCache.get(slug); const st = FIRMS.find((x) => x.slug === slug) || {};
       return { telefon: f.telefon || '', eposta: f.eposta || '', web: st.web || '', sayfa: st.slug ? `/firma/${st.slug}/` : '' };
     };
-    const tkler = new Map(await Promise.all([...docs.values()].filter((d) => d.data().mod !== 'surec').map(async (d) => [d.id, await d.ref.collection('teklifler').get()])));
+    // Teklifler ve mesajlar tüm talepler için aynı anda okunur (önceden mesajlar talep talep sırayla okunuyordu)
+    const acikTalepler = [...docs.values()].filter((d) => d.data().mod !== 'surec');
+    const [tkler, mjler] = await Promise.all([
+      Promise.all(acikTalepler.map(async (d) => [d.id, await d.ref.collection('teklifler').get()])).then((x) => new Map(x)),
+      Promise.all(acikTalepler.map(async (d) => [d.id, await d.ref.collection('mesajlar').get()])).then((x) => new Map(x)),
+    ]);
     for (const d of docs.values()) {
       const t = d.data();
       if (t.mod === 'surec') continue;
-      const ms = new Map((await d.ref.collection('mesajlar').get()).docs.map((x) => [x.id, (x.data().mesajlar || []).slice(-100)]));
+      const ms = new Map(mjler.get(d.id).docs.map((x) => [x.id, (x.data().mesajlar || []).slice(-100)]));
       const tk = (await Promise.all(tkler.get(d.id).docs.map(async (x) => { const y = x.data(); return { firma: firmAd(y.firma), firmaSlug: y.firma, fiyat: y.fiyat, kdvDahil: y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k]), teslimGun: y.teslimGun, garantiYil: y.garantiYil, not: y.not, zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: y.kararNeden || '', iletisim: await firmaIletisim(y.firma), mesajlar: ms.get(y.firma) || [] }; }))).sort((a, b) => a.fiyat - b.fiyat);
       // Fiyat vermeden soru soran firmalar (yanıt bekleyen sorular)
       const sorular = [...ms.entries()].filter(([f, m]) => m.length && !tk.some((x) => x.firmaSlug === f)).map(([f, m]) => ({ firmaSlug: f, firma: firmAd(f), mesajlar: m }));
@@ -887,9 +903,9 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (kimden === 'musteri') {
       const f = (await db.collection('firmalar').doc(firma).get()).data() || {};
       const to = f.eposta || f.panelEpostalari?.[0];
-      if (to) await mail(to, `Müşteriden mesaj: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteriniz size yazdı', `<p><b>${teklifVar ? esc(t.ad) : 'Müşteri'}</b> ${teklifVar ? 'fiyat verdiğiniz' : 'sorduğunuz'} talep için mesaj gönderdi:</p><blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(metin)}</blockquote>${buton(`${a.site}/firma-paneli/?mesaj=${encodeURIComponent(ref.id)}#mesajlar`, 'Panelden yanıtla')}`, { ust: 'Yeni mesaj' }));
+      if (to) await gonder([ileti(to, `Müşteriden mesaj: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteriniz size yazdı', `<p><b>${teklifVar ? esc(t.ad) : 'Müşteri'}</b> ${teklifVar ? 'fiyat verdiğiniz' : 'sorduğunuz'} talep için mesaj gönderdi:</p><blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(metin)}</blockquote>${buton(`${a.site}/firma-paneli/?mesaj=${encodeURIComponent(ref.id)}#mesajlar`, 'Panelden yanıtla')}`, { ust: 'Yeni mesaj' }))]);
     } else if (t.eposta) {
-      await mail(t.eposta, `${fa} size yazdı`, sablon(`${fa} size yazdı`, `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> talebinizle ilgili ${teklifVar ? 'mesaj gönderdi' : 'fiyat vermeden önce bir soru sordu (adınız ve iletişim bilgileriniz firmaya gizli)'}:</p><blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(metin)}</blockquote>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Yanıtla')}`, { ust: 'Yeni mesaj' }));
+      await gonder([ileti(t.eposta, `${fa} size yazdı`, sablon(`${fa} size yazdı`, `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> talebinizle ilgili ${teklifVar ? 'mesaj gönderdi' : 'fiyat vermeden önce bir soru sordu (adınız ve iletişim bilgileriniz firmaya gizli)'}:</p><blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(metin)}</blockquote>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Yanıtla')}`, { ust: 'Yeni mesaj' }))]);
     }
     return { ok: true };
   }
@@ -909,8 +925,8 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const ref = await db.collection('sorular').add({ ...d, iletildi: !!to, zaman: FieldValue.serverTimestamp() });
     const a = ayar();
     const govde = `<p>Merhaba,</p><p>PrefabrikTeklif’teki firma sayfanız üzerinden bir soru geldi:</p><blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(d.soru)}</blockquote>${kart([['Ad soyad', d.ad], ['E-posta', d.eposta], ['Telefon', d.telefon]].filter((x) => x[1]))}<p>Bu e-postayı <b>yanıtladığınızda</b> cevabınız doğrudan soruyu soran kişiye gider.</p>`;
-    if (to) await mail(to, `Firma sayfanızdan soru: ${d.ad}`, sablon('Size bir soru var', govde, { ust: 'Yeni soru' }), { yanit: d.eposta });
-    await mail(a.admin, `[Soru] ${st.kisaAd}: ${d.ad}`, sablon('Firmaya soru soruldu', `<p><b>${esc(st.kisaAd)}</b> ${to ? `(${esc(to)}) adresine iletildi` : '<b>e-postası olmadığı için iletilemedi</b>; lütfen firmaya ulaştırın'}.</p>${govde}`), { yanit: d.eposta });
+    if (to) await gonder([ileti(to, `Firma sayfanızdan soru: ${d.ad}`, sablon('Size bir soru var', govde, { ust: 'Yeni soru' }), { yanit: d.eposta })]);
+    await gonder([ileti(a.admin, `[Soru] ${st.kisaAd}: ${d.ad}`, sablon('Firmaya soru soruldu', `<p><b>${esc(st.kisaAd)}</b> ${to ? `(${esc(to)}) adresine iletildi` : '<b>e-postası olmadığı için iletilemedi</b>; lütfen firmaya ulaştırın'}.</p>${govde}`), { yanit: d.eposta })]);
     return { ok: true, iletildi: !!to, id: ref.id };
   }
   const musteriMesaj = (req) => mesajYaz(req, 'musteri');
@@ -963,25 +979,25 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const notKutu = not ? `<blockquote style="margin:14px 0;padding:12px 16px;border-left:4px solid #17663f;background:#f8faf7;border-radius:8px">${esc(not)}</blockquote>` : '';
     const isler = [];
     if (karar === 'kabul') {
-      if (to) isler.push(mail(to, `Teklifiniz kabul edildi: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilerlemek istiyor', `<p><b>${esc(t.ad)}</b>, ${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifi seçti ve sizinle ilerlemek istiyor. Lütfen en kısa sürede arayarak keşif, sözleşme ve ödeme planını netleştirin.</p>${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}${kart([['Müşteri', t.ad], ['Telefon', t.telefon], ['E-posta', t.eposta]])}${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}<p style="font-size:12px;color:#4a5751">Bu seçim bir sözleşme değildir; müşteri sizinle görüşerek karar verecektir.</p>`, { ust: 'Teklif kabul edildi' })));
-      isler.push(mail(t.eposta, `Seçiminiz ${fa} firmasına iletildi`, sablon('Seçiminiz firmaya iletildi', `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> firmasının <b>${tl(tk.fiyat)}</b> teklifiyle ilerlemek istediğinizi firmaya ilettik; firma sizi arayacak. Bu seçim bir sözleşme değildir, istediğiniz zaman geri alabilirsiniz.</p><p><b>Sözleşmeden önce yazılı olarak netleştirin:</b></p><ul style="padding-left:18px;margin:6px 0 12px;line-height:1.6"><li>Fiyata dahil olan ve olmayan işler (nakliye, montaj, zemin, tesisat)</li><li>Ödeme planı ve teslim tarihi</li><li>Garanti kapsamı ve süresi</li></ul>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Tekliflerime dön')}${surecKutu(`${a.site}/teklif-al/?mod=surec&firmalar=${encodeURIComponent(firma)}&tip=${encodeURIComponent(t.tip || '')}`, `${fa} ile süreci biz yönetelim`, 'Sözleşmeyi kontrol eder; üretim, nakliye ve montajı teslime kadar sizin adınıza takip ederiz.')}`, { ust: 'Teklif seçildi' })));
+      if (to) isler.push(ileti(to, `Teklifiniz kabul edildi: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilerlemek istiyor', `<p><b>${esc(t.ad)}</b>, ${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifi seçti ve sizinle ilerlemek istiyor. Lütfen en kısa sürede arayarak keşif, sözleşme ve ödeme planını netleştirin.</p>${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}${kart([['Müşteri', t.ad], ['Telefon', t.telefon], ['E-posta', t.eposta]])}${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}<p style="font-size:12px;color:#4a5751">Bu seçim bir sözleşme değildir; müşteri sizinle görüşerek karar verecektir.</p>`, { ust: 'Teklif kabul edildi' })));
+      isler.push(ileti(t.eposta, `Seçiminiz ${fa} firmasına iletildi`, sablon('Seçiminiz firmaya iletildi', `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> firmasının <b>${tl(tk.fiyat)}</b> teklifiyle ilerlemek istediğinizi firmaya ilettik; firma sizi arayacak. Bu seçim bir sözleşme değildir, istediğiniz zaman geri alabilirsiniz.</p><p><b>Sözleşmeden önce yazılı olarak netleştirin:</b></p><ul style="padding-left:18px;margin:6px 0 12px;line-height:1.6"><li>Fiyata dahil olan ve olmayan işler (nakliye, montaj, zemin, tesisat)</li><li>Ödeme planı ve teslim tarihi</li><li>Garanti kapsamı ve süresi</li></ul>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Tekliflerime dön')}${surecKutu(`${a.site}/teklif-al/?mod=surec&firmalar=${encodeURIComponent(firma)}&tip=${encodeURIComponent(t.tip || '')}`, `${fa} ile süreci biz yönetelim`, 'Sözleşmeyi kontrol eder; üretim, nakliye ve montajı teslime kadar sizin adınıza takip ederiz.')}`, { ust: 'Teklif seçildi' })));
       // Fiyat veren diğer firmalar müşteriyi boşuna aramasın
       const digerleri = (await ref.collection('teklifler').get()).docs.map((x) => x.data()).filter((x) => x.firma !== firma && x.musteriKarar !== 'red');
       for (const x of digerleri) {
         const fx = (await db.collection('firmalar').doc(x.firma).get()).data() || {}; const tx = fx.eposta || fx.panelEpostalari?.[0];
-        if (tx) isler.push(mail(tx, `Müşteri başka bir teklifle ilerliyor: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri başka bir teklifi seçti', `<p>${esc(baslik)} talebi için fiyat verdiğiniz müşteri, başka bir firmanın teklifiyle ilerlemeyi seçti. Teklifiniz için teşekkür ederiz.</p><p>Müşteri kararını değiştirirse panelinizde görünür. Size uyan yeni talepler panelinizde.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panele git')}`)));
+        if (tx) isler.push(ileti(tx, `Müşteri başka bir teklifle ilerliyor: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri başka bir teklifi seçti', `<p>${esc(baslik)} talebi için fiyat verdiğiniz müşteri, başka bir firmanın teklifiyle ilerlemeyi seçti. Teklifiniz için teşekkür ederiz.</p><p>Müşteri kararını değiştirirse panelinizde görünür. Size uyan yeni talepler panelinizde.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panele git')}`)));
       }
     } else if (karar === 'ilgi') {
-      if (to) isler.push(mail(to, `Müşteri teklifinizle ilgileniyor: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilgileniyor', `<p><b>${esc(t.ad)}</b>, ${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifle ilgilendiğini bildirdi ve iletişim bilgilerinin size iletilmesini onayladı. Lütfen en kısa sürede arayarak sorularını yanıtlayın, gerekirse keşif planlayın.</p>${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}${kart([['Müşteri', t.ad], ['Telefon', t.telefon], ['E-posta', t.eposta]])}${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}<p style="font-size:12px;color:#4a5751">Bu bilgileri yalnızca bu talep için kullanın.</p>`, { ust: 'Müşteri ilgileniyor' })));
-      isler.push(mail(t.eposta, `Bilgileriniz ${fa} firmasına iletildi`, sablon('Firma sizi arayacak', `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> firmasının <b>${tl(tk.fiyat)}</b> teklifiyle ilgilendiğinizi ilettik. Telefonunuz yalnızca bu firmayla paylaşıldı; firma sizi arayacak. Diğer teklifleri incelemeye ve karşılaştırmaya devam edebilirsiniz.</p>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Teklifleri gör')}`)));
+      if (to) isler.push(ileti(to, `Müşteri teklifinizle ilgileniyor: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilgileniyor', `<p><b>${esc(t.ad)}</b>, ${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifle ilgilendiğini bildirdi ve iletişim bilgilerinin size iletilmesini onayladı. Lütfen en kısa sürede arayarak sorularını yanıtlayın, gerekirse keşif planlayın.</p>${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}${kart([['Müşteri', t.ad], ['Telefon', t.telefon], ['E-posta', t.eposta]])}${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}<p style="font-size:12px;color:#4a5751">Bu bilgileri yalnızca bu talep için kullanın.</p>`, { ust: 'Müşteri ilgileniyor' })));
+      isler.push(ileti(t.eposta, `Bilgileriniz ${fa} firmasına iletildi`, sablon('Firma sizi arayacak', `<p>Merhaba ${esc(t.ad)},</p><p><b>${esc(fa)}</b> firmasının <b>${tl(tk.fiyat)}</b> teklifiyle ilgilendiğinizi ilettik. Telefonunuz yalnızca bu firmayla paylaşıldı; firma sizi arayacak. Diğer teklifleri incelemeye ve karşılaştırmaya devam edebilirsiniz.</p>${buton(`${a.site}/hesabim/${t.sahipKod ? `?bagla=${ref.id}.${t.sahipKod}` : ''}#teklifler`, 'Teklifleri gör')}`)));
     } else if (karar === 'red') {
-      if (to) isler.push(mail(to, `Müşteri teklifinizle ilerlemeyecek: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilerlemeyecek', `<p>${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifle müşteri şu an ilerlemeyecek.</p>${kart([['Neden', neden ? RED_NEDEN[neden] : 'Belirtilmedi']])}${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}<p>Teklifinizi güncellemek isterseniz müşteriye panelinizden yazabilirsiniz. Bu geri bildirim, sonraki tekliflerinizi iyileştirmeniz için paylaşılır.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`)));
+      if (to) isler.push(ileti(to, `Müşteri teklifinizle ilerlemeyecek: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri teklifinizle ilerlemeyecek', `<p>${esc(baslik)} talebi için verdiğiniz <b>${tl(tk.fiyat)}</b> teklifle müşteri şu an ilerlemeyecek.</p>${kart([['Neden', neden ? RED_NEDEN[neden] : 'Belirtilmedi']])}${notKutu ? `<p>Müşterinin notu:</p>${notKutu}` : ''}<p>Teklifinizi güncellemek isterseniz müşteriye panelinizden yazabilirsiniz. Bu geri bildirim, sonraki tekliflerinizi iyileştirmeniz için paylaşılır.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`)));
     } else if (onceki === 'kabul' && to) {
-      isler.push(mail(to, `Müşteri seçimini geri aldı: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri seçimini geri aldı', `<p>${esc(baslik)} talebinde müşteri, teklifinizle ilerleme seçimini geri aldı. Görüşmeniz devam ediyorsa müşteriye panelinizden yazabilirsiniz.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`)));
+      isler.push(ileti(to, `Müşteri seçimini geri aldı: ${TIP_AD[t.tip]}, ${t.il}`, sablon('Müşteri seçimini geri aldı', `<p>${esc(baslik)} talebinde müşteri, teklifinizle ilerleme seçimini geri aldı. Görüşmeniz devam ediyorsa müşteriye panelinizden yazabilirsiniz.</p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panelde aç')}`)));
     }
     const KARAR_AD = { kabul: 'Teklif kabul edildi', ilgi: 'Müşteri ilgileniyor', red: 'Teklif reddedildi', geri: 'Müşteri kararını geri aldı' };
-    for (const m of yonetimIleti(`${KARAR_AD[karar]}: ${fa} · ${t.il}`, sablon(KARAR_AD[karar], kart([['Talep', `${baslik} (${ref.id})`], ['Firma', fa], ['Fiyat', `${tl(tk.fiyat)}${tk.kdvDahil ? ' (KDV dahil)' : ' (KDV hariç)'}`], ['Müşteri bütçesi', BUTCE_AD[t.butce] || t.butce || ''], ['Müşteri', `${t.ad} · ${t.telefon}`], ['Neden', neden ? RED_NEDEN[neden] : ''], ['Not', not]])))) if (m) isler.push(mail(m.to, m.subject, m.html, m.o));
-    await Promise.allSettled(isler);
+    for (const m of yonetimIleti(`${KARAR_AD[karar]}: ${fa} · ${t.il}`, sablon(KARAR_AD[karar], kart([['Talep', `${baslik} (${ref.id})`], ['Firma', fa], ['Fiyat', `${tl(tk.fiyat)}${tk.kdvDahil ? ' (KDV dahil)' : ' (KDV hariç)'}`], ['Müşteri bütçesi', BUTCE_AD[t.butce] || t.butce || ''], ['Müşteri', `${t.ad} · ${t.telefon}`], ['Neden', neden ? RED_NEDEN[neden] : ''], ['Not', not]])))) if (m) isler.push(m);
+    await gonder(isler); // kuyruğa yazılır, müşteri SMTP'yi beklemez
     return { ok: true, karar };
   }
   const firmaMesaj = (req) => mesajYaz(req, 'firma');
@@ -990,27 +1006,33 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   async function firmaOzet(req) {
     const u = await firmaKim(req);
     const slug = u.firma;
-    const fs = await db.collection('firmalar').doc(slug).get();
+    // Tüm okumalar tek turda, paralel (önceden 8 sorgu art arda bekleniyordu)
+    const tqP = db.collection('talepler').where('firmalar', 'array-contains', slug).limit(60).get()
+      .then(async (tq) => [tq, await Promise.all(tq.docs.map((d) => Promise.all([d.ref.collection('davetler').doc(slug).get(), d.ref.collection('teklifler').doc(slug).get(), d.ref.collection('mesajlar').doc(slug).get()])))]);
+    const [fs, kq, dq, [tq, ekler], gq, rq, aq, planKodu] = await Promise.all([
+      db.collection('firmalar').doc(slug).get(),
+      db.collection('katalog').where('firma', '==', slug).get(),
+      db.collection('urunDegisiklikleri').where('firma', '==', slug).where('durum', '==', 'bekliyor').get(),
+      tqP,
+      db.collection('geriBildirimler').where('firma', '==', slug).limit(50).get(),
+      db.collection('reklamTalepleri').where('firma', '==', slug).limit(30).get(),
+      db.collection('talepler').where('durum', '==', 'acik').get(),
+      iyz().hazir ? iyzicoPlan() : Promise.resolve(''),
+    ]);
     const fd = fs.exists ? fs.data() : {};
-    const kq = await db.collection('katalog').where('firma', '==', slug).get();
     const kat = Object.fromEntries(kq.docs.map((d) => [d.data().id, d.data()]));
     const modeller = MODELS.filter((m) => m.firma === slug).map((m) => ({ ...m, ...(kat[m.id] ? { fiyat: kat[m.id].fiyat ?? m.fiyat, kdv: kat[m.id].kdv ?? m.kdv, gorseller: kat[m.id].gorseller || [], gizli: !!kat[m.id].gizli } : { gorseller: [] }) }));
     for (const x of Object.values(kat)) if (x.yeni) modeller.push({ ...x, fiyatTuru: x.fiyat ? 'model' : 'yok' });
-    const dq = await db.collection('urunDegisiklikleri').where('firma', '==', slug).where('durum', '==', 'bekliyor').get();
     const bekleyen = dq.docs.map((d) => ({ id: d.id, ...d.data(), zaman: d.data().zaman?.toMillis?.() || 0 }));
-    const tq = await db.collection('talepler').where('firmalar', 'array-contains', slug).limit(60).get();
     const talepler = [];
-    const ekler = await Promise.all(tq.docs.map((d) => Promise.all([d.ref.collection('davetler').doc(slug).get(), d.ref.collection('teklifler').doc(slug).get(), d.ref.collection('mesajlar').doc(slug).get()])));
     for (const [n, d] of tq.docs.entries()) {
       const t = d.data();
       const [dv, tk, mj] = ekler[n];
       talepler.push({ id: d.id, test: !!t.test, mesajlar: mj.exists ? (mj.data().mesajlar || []).slice(-100) : [], okunmadi: mj.exists && mj.data().okunmadi_firma === true, ...anonim(t), davetTur: dv.exists ? dv.data().tur || '' : '', olusturma: t.olusturma?.toMillis?.() || 0, sonTarihMs: t.sonTarih?.toMillis?.() || 0, davet: dv.exists ? dv.data().durum : 'yok', teklif: tk.exists ? (({ fiyat, kdvDahil, dahil, teslimGun, garantiYil, not, zaman, musteriKarar, kararNeden, kararNot }) => ({ fiyat, kdvDahil: !!kdvDahil, dahil: (dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: teslimGun || null, garantiYil: garantiYil || null, not: not || '', zaman: zaman?.toMillis?.() || 0, karar: musteriKarar || (t.secilenFirma && t.secilenFirma !== slug ? 'baska' : ''), kararNeden: RED_NEDEN[kararNeden] || '', kararNot: kararNot || '' }))(tk.data()) : null, ...(tk.exists && iletisimAcik(tk.data()) ? { musteri: musteri(t) } : {}) });
     }
     talepler.sort((a, b) => b.olusturma - a.olusturma);
-    const gq = await db.collection('geriBildirimler').where('firma', '==', slug).limit(50).get();
     const geri = gq.docs.map((d) => ({ id: d.id, ...d.data(), zaman: d.data().zaman?.toMillis?.() || 0 })).sort((a, b) => b.zaman - a.zaman);
     const st = FIRMS.find((f) => f.slug === slug) || {};
-    const rq = await db.collection('reklamTalepleri').where('firma', '==', slug).limit(30).get();
     const reklamlar = rq.docs.map((d) => { const r = d.data(); return { id: d.id, paket: r.paket, paketAd: REKLAM_PAKET[r.paket]?.ad || r.paket, fiyat: r.fiyat, durum: r.durum, odemeLinki: r.odemeLinki || '', modelId: r.modelId || '', zaman: r.zaman?.toMillis?.() || 0 }; }).sort((a, b) => b.zaman - a.zaman);
     const ab = fd.abonelik || {};
     // İstatistik: sayaçlar (kalıcı) + son 60 talepten hesaplanan değerler (sayaç yoksa)
@@ -1021,12 +1043,11 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     ist.oran = ist.talep ? Math.round((ist.teklif / ist.talep) * 100) : 0;
     // Sitede şu an fiyat bekleyen talepler: toplam ve firmanın tiplerine/illerine uyanlar (gerçek sayılar, kişisel veri yok)
     const fTip = fd.tipler || st.tipler || []; const fIl = fd.iller || [];
-    const aq = await db.collection('talepler').where('durum', '==', 'acik').get();
     const acikT = aq.docs.map((d) => d.data()).filter((t) => !t.test && (t.sonTarih?.toMillis?.() || 0) > now());
     const piyasa = { acik: acikT.length, uyan: acikT.filter((t) => tipEslesir(fTip, t.tip) && (!fIl.length || fIl.includes('*') || fIl.includes(t.il))).length };
     return {
       piyasa,
-      uye: uyeAktif(fd), istatistik: ist, kartliOdeme: { acik: iyz().hazir && !!(await iyzicoPlan()), aktif: !!fd.iyzicoAbonelik },
+      uye: uyeAktif(fd), istatistik: ist, kartliOdeme: { acik: iyz().hazir && !!planKodu, aktif: !!fd.iyzicoAbonelik },
       ben: u, firma: { slug, ad: st.kisaAd || fd.ad || slug, il: st.il || '', tipler: fd.tipler || st.tipler || [], iller: fd.iller || [], eposta: fd.eposta || '', telefon: fd.telefon || '', web: fd.web || st.web || '', adres: fd.adres || '', aktif: !!fd.aktif, gorselIzni: !!fd.gorselIzni },
       abonelik: { tutar: ab.tutar || ABONELIK_TL, durum: ab.durum || 'odeme-bekliyor', durumAd: ABONELIK_DURUM[ab.durum || 'odeme-bekliyor'], odemeLinki: ab.odemeLinki || '', sonOdeme: ab.sonOdeme || '', sonrakiOdeme: ab.sonrakiOdeme || '', kurucu: !!ab.kurucu, ucretsizBitis: ab.ucretsizBitis || '' },
       reklamPaketleri: REKLAM_PAKET, reklamlar, modeller, bekleyen, talepler, geriBildirimler: geri,
@@ -1313,12 +1334,24 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     await yonetici(req);
     const al = async (q, dön = (d) => ({ id: d.id, ...d.data() })) => (await q.get()).docs.map(dön);
     const ms = (x) => x?.toMillis?.() || 0;
-    const [degisiklik, basvuru, yorumB, geri, talep, siparis, firma, banner, kontrol, reklamT, iletisimM, epostaH, epostaDurum] = await Promise.all([
+    const z = (x) => ({ ...x, zaman: ms(x.zaman), olusturma: ms(x.olusturma), guncelleme: ms(x.guncelleme), sonTarih: ms(x.sonTarih), rizaZamani: undefined });
+    // Son talepler ve her birinin davet/teklif alt kayıtları (diğer sorgularla aynı anda başlar)
+    const talepP = al(db.collection('talepler').orderBy('olusturma', 'desc').limit(60)).then((liste) => Promise.all(liste.map(async (t) => {
+      const ref = db.collection('talepler').doc(t.id);
+      const [dv, tk] = await Promise.all([ref.collection('davetler').get(), ref.collection('teklifler').get()]);
+      t.davetler = dv.docs.map((d) => ({ firma: d.id, durum: d.data().durum }));
+      t.teklifSayisi = tk.size; delete t.token;
+      t.teklifler = tk.docs.map((x) => { const y = x.data(); return { firma: x.id, firmaAd: firmAd(x.id), fiyat: y.fiyat || 0, kdvDahil: !!y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: y.teslimGun || null, garantiYil: y.garantiYil || null, not: y.not || '', zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: RED_NEDEN[y.kararNeden] || '', kararNot: y.kararNot || '' }; }).sort((a, b) => a.fiyat - b.fiyat);
+      return t;
+    })));
+    // Tüm sorgular tek turda, paralel (önceden 4 tur art arda bekleniyordu)
+    const sec = (q, ...alan) => (q.select ? q.select(...alan) : q);
+    const [degisiklik, basvuru, yorumB, geri, talep, siparis, firma, banner, kontrol, reklamT, iletisimM, epostaH, epostaDurum, kullaniciQ, sayacD, onayQ, tanitimD, tanitimQ, tumTalepQ, adaySayisi, planKodu, kurucuK] = await Promise.all([
       al(db.collection('urunDegisiklikleri').where('durum', '==', 'bekliyor').limit(100)),
       al(db.collection('firmaBasvurulari').where('durum', '==', 'bekliyor').limit(50)),
       al(db.collection('yorumlar').where('durum', '==', 'bekliyor').limit(50)),
       al(db.collection('geriBildirimler').limit(100)),
-      al(db.collection('talepler').orderBy('olusturma', 'desc').limit(60)),
+      talepP,
       al(db.collection('siparisler').where('aktif', '==', true).limit(100)),
       al(db.collection('firmalar')),
       al(db.collection('bannerlar')),
@@ -1327,23 +1360,16 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       al(db.collection('iletisimMesajlari').orderBy('zaman', 'desc').limit(50)),
       al(db.collection('epostaHatalari').orderBy('zaman', 'desc').limit(20)),
       db.collection('sistem').doc('eposta').get().then((d) => d.data() || {}).catch(() => ({})),
-    ]);
-    const [kullaniciQ, sayacD, onayQ, tanitimD, tanitimQ, tumTalepQ] = await Promise.all([
-      al(db.collection('kullanicilar').limit(1000)),
+      al(sec(db.collection('kullanicilar').limit(1000), 'ad', 'eposta', 'telefon', 'rol', 'ilkGiris', 'sonGiris', 'favoriler', 'pazarlama')),
       db.collection('sistem').doc('sayac').get().then((d) => d.data() || {}).catch(() => ({})),
       al(db.collection('onaylar').orderBy('zaman', 'desc').limit(100)).catch(() => []),
       db.collection('sistem').doc('tanitim').get().then((d) => d.data() || {}).catch(() => ({})),
-      al(db.collection('tanitimKayit').limit(2000)).catch(() => []),
-      al(db.collection('talepler').limit(2000), (d) => { const x = d.data(); return { eposta: x.eposta, telefonNorm: x.telefonNorm || telNorm(x.telefon), uid: x.uid, test: !!x.test, mod: x.mod, teklifSayisi: x.teklifSayisi || 0 }; }),
+      al(sec(db.collection('tanitimKayit').limit(2000), 'ad', 'eposta', 'sayi', 'iptal', 'son')).catch(() => []),
+      al(sec(db.collection('talepler').limit(2000), 'eposta', 'telefonNorm', 'telefon', 'uid', 'test', 'mod', 'teklifSayisi', 'ad'), (d) => { const x = d.data(); return { eposta: x.eposta, ad: x.ad, telefonNorm: x.telefonNorm || telNorm(x.telefon), uid: x.uid, test: !!x.test, mod: x.mod, teklifSayisi: x.teklifSayisi || 0 }; }),
+      tanitimAdaySayisi(),
+      iyzicoPlan(),
+      kurucuKalan(),
     ]);
-    const z = (x) => ({ ...x, zaman: ms(x.zaman), olusturma: ms(x.olusturma), guncelleme: ms(x.guncelleme), sonTarih: ms(x.sonTarih), rizaZamani: undefined });
-    await Promise.all(talep.map(async (t) => {
-      const ref = db.collection('talepler').doc(t.id);
-      const [dv, tk] = await Promise.all([ref.collection('davetler').get(), ref.collection('teklifler').get()]);
-      t.davetler = dv.docs.map((d) => ({ firma: d.id, durum: d.data().durum }));
-      t.teklifSayisi = tk.size; delete t.token;
-      t.teklifler = tk.docs.map((x) => { const y = x.data(); return { firma: x.id, firmaAd: firmAd(x.id), fiyat: y.fiyat || 0, kdvDahil: !!y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: y.teslimGun || null, garantiYil: y.garantiYil || null, not: y.not || '', zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: RED_NEDEN[y.kararNeden] || '', kararNot: y.kararNot || '' }; }).sort((a, b) => a.fiyat - b.fiyat);
-    }));
     // Kullanıcılar: hesap açanlar + hesabı olmadan talep gönderenler; her biri için talep ve gelen teklif sayısı
     const gercekT = tumTalepQ.filter((t) => !t.test);
     const kisiler = kullaniciQ.filter((k) => k.rol !== 'firma').map((k) => {
@@ -1366,9 +1392,9 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       sayac: sayacD,
     };
     const tanitim = { aktif: !!tanitimD.aktif, gunluk: tanitimD.gunluk || 20, saat: tanitimD.saat || 10, sonCalisma: ms(tanitimD.sonCalisma), gonderilen: tanitimQ.filter((x) => x.sayi).length, iptal: tanitimQ.filter((x) => x.iptal).length, aday: 0, son: tanitimQ.filter((x) => x.son).sort((a, b) => ms(b.son) - ms(a.son)).slice(0, 30).map((x) => ({ ad: x.ad || x.id, eposta: x.eposta, son: ms(x.son), sayi: x.sayi || 0, iptal: !!x.iptal })) };
-    tanitim.aday = (await tanitimAdaylari()).length;
+    tanitim.aday = adaySayisi;
     return {
-      iyzico: { hazir: iyz().hazir, planKodu: await iyzicoPlan() },
+      iyzico: { hazir: iyz().hazir, planKodu },
       istatistik, kullanicilar: kisiler.slice(0, 500), hesapsizMusteriler: [...hesapsiz.values()].slice(0, 300), onaylar: onayQ.map((o) => ({ ...o, zaman: ms(o.zaman), ip: undefined })), tanitim,
       degisiklikler: degisiklik.map((d) => ({ ...z(d), firmaAd: firmAd(d.firma), model: d.modelId ? (modelBul(d.modelId) || null) : null })),
       basvurular: basvuru.map(z), yorumlar: yorumB.map((y) => ({ ...z(y), firmaAd: firmAd(y.firma) })),
@@ -1379,7 +1405,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       reklamTalepleri: reklamT.map((r) => ({ ...z(r), firmaAd: firmAd(r.firma), paketAd: REKLAM_PAKET[r.paket]?.ad || r.paket, modelAd: r.modelId ? (modelBul(r.modelId)?.ad || r.modelId) : '' })).sort((a, b) => (a.durum === 'bitti' || a.durum === 'red') - (b.durum === 'bitti' || b.durum === 'red') || b.zaman - a.zaman),
       iletisim: iletisimM.map((m) => ({ ...z(m), konuAd: ILETISIM_KONU[m.konu] || m.konu })),
       epostaHatalari: epostaH.map(z), epostaSonBasari: ms(epostaDurum.sonBasari) || 0,
-      abonelik: ABONELIK_TL, kurucuKalan: await kurucuKalan(), kurucuToplam: KURUCU_KONTENJAN, reklamPaketleri: REKLAM_PAKET, konumSiniri: KONUM_SINIRI, abonelikDurumlari: ABONELIK_DURUM,
+      abonelik: ABONELIK_TL, kurucuKalan: kurucuK, kurucuToplam: KURUCU_KONTENJAN, reklamPaketleri: REKLAM_PAKET, konumSiniri: KONUM_SINIRI, abonelikDurumlari: ABONELIK_DURUM,
     };
   }
   async function yonetimDegisiklik(req) {
@@ -1506,6 +1532,11 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
 
   // ---- Firmalara tanıtım e-postası (günlük kota; tacir/esnafa onaysız gönderilebilir, ret hakkı her e-postada) ----
   const tanitimId = (eposta) => crypto.createHash('sha256').update(`tanitim:${eposta}`).digest('hex').slice(0, 24);
+  let _adaySayisi = null;
+  const tanitimAdaySayisi = async () => {
+    if (_adaySayisi && now() - _adaySayisi.t < 5 * 60000) return _adaySayisi.n;
+    const n = (await tanitimAdaylari()).length; _adaySayisi = { n, t: now() }; return n;
+  };
   async function tanitimAdaylari() {
     const [kayitQ, firmaQ, listeQ, davetQ] = await Promise.all([db.collection('tanitimKayit').get(), db.collection('firmalar').get(), db.collection('tanitimListesi').get(), db.collection('davetKayit').get()]);
     const acikQ = await db.collection('talepler').where('durum', '==', 'acik').get();
@@ -1594,6 +1625,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       await ref.set({ eposta: e, ad, slug: st?.slug || '', kod, sayi: (k.sayi || 0) + 1, son: FieldValue.serverTimestamp(), elle: u.eposta }, { merge: true });
       return { ok: true, gonderildi: e, firma: ad, oncekiSayi: k.sayi || 0 };
     }
+    _adaySayisi = null;
     if (b.simdiGonder) return { ok: true, gonderilen: await tanitimGonder(Math.min(sayi(b.adet, 1, TANITIM_UST) || 20, TANITIM_UST)) };
     await db.collection('sistem').doc('tanitim').set({ aktif: !!b.aktif, gunluk: Math.min(sayi(b.gunluk, 1, TANITIM_UST) || 20, TANITIM_UST) }, { merge: true });
     return { ok: true };
@@ -1840,12 +1872,27 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
         res.set?.('Content-Type', `image/${d.tur}`); res.set?.('Cache-Control', 'public, max-age=31536000, immutable'); res.status(200);
         return res.send ? res.send(Buffer.from(d.veri)) : res.json({ boyut: d.boyut });
       }
+      const t0 = Date.now();
       await firmaAdlariniYenile(db, now());
-      const fn = this.routes[`${req.method} ${String(req.path || '').replace(/\/$/, '')}`];
-      const send = (code, body) => { res.status(code); if (!res.getHeader?.('Cache-Control')) res.set?.('Cache-Control', 'no-store'); return res.json(body); };
+      const rota = `${req.method} ${String(req.path || '').replace(/\/$/, '')}`;
+      const fn = this.routes[rota];
+      // Herkese açık, sık okunan ve kişiye özel olmayan uçlar: Firebase Hosting CDN'de 5 dk, tarayıcıda 1 dk önbellek
+      const CDN = { 'GET /api/katalog': 300, 'GET /api/bannerlar': 300, 'GET /api/yorumlar': 300 };
+      const send = (code, body) => {
+        res.status(code);
+        if (!res.getHeader?.('Cache-Control')) res.set?.('Cache-Control', code === 200 && CDN[rota] ? `public, max-age=60, s-maxage=${CDN[rota]}` : 'no-store');
+        res.set?.('Server-Timing', `app;dur=${Date.now() - t0}`);
+        // Büyük JSON yanıtları sıkıştır (yönetim özeti ~230 KB → ~35 KB); tarayıcı açar
+        if (res.send && /\bgzip\b/.test(String(req.headers?.['accept-encoding'] || ''))) {
+          const ham = Buffer.from(JSON.stringify(body ?? null));
+          if (ham.length > 1500) { res.set('Content-Type', 'application/json; charset=utf-8'); res.set('Content-Encoding', 'gzip'); res.set('Vary', 'Accept-Encoding'); return res.send(zlib.gzipSync(ham, { level: 6 })); }
+        }
+        return res.json(body);
+      };
       if (!fn) return send(404, { hata: 'Bulunamadı' });
       try {
         const out = await fn(req, res); if (fn === yonetimBelge && out === undefined) return undefined;
+        if (req.method === 'POST' && /^POST \/api\/(yonetim\/|firma-basvuru|firma\/profil)/.test(rota)) firmaEslesme.clear();
         if (out && out.__yonlendir) { if (res.redirect) return res.redirect(302, out.__yonlendir); res.status(302); res.set?.('Location', out.__yonlendir); return res.json({}); }
         return send(200, out);
       } catch (e) {

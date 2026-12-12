@@ -95,7 +95,12 @@
           {
             "key": "Cross-Origin-Opener-Policy",
             "value": "same-origin-allow-popups"
-          },
+          }
+        ]
+      },
+      {
+        "regex": "^/(?:[^a].*|a[^p].*|ap[^i].*|api[^/].*|a|ap|api)?$",
+        "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache"
