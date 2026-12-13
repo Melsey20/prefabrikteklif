@@ -1,0 +1,85 @@
+{
+  "tarih": "2026-12-13",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "1,5 milyon TL'ye kaç m² ev çıkar? Prefabrik ev fiyatlarıyla tipe göre kaba hesap 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla: 1.500.000 TL yaklaşık 168 m² konteyner ev, 149 m² prefabrik ev, 85 m² çelik ev, 78 m² bungalov, 52 m² ahşap ev ya da 39 m² tiny house ediyor. Zemin betonu, nakliye, KDV ve bağlantı bedellerini ayrıca hesaplayın.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Hangi tipe bakıyorsunuz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #prefabrikev #çelikevfiyatları #konteynerev #tinyhouse",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "1,5 milyon TL'ye<br><em>kaç m² ev çıkar?</em>",
+          "boy": 86,
+          "p": "Tipe göre 4 kattan fazla fark var, kaydırın.",
+          "img": "ahsap-c-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "1,5 milyon TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 168 m²"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 149 m²"
+            ],
+            [
+              "Çelik ev",
+              "Yaklaşık 85 m²"
+            ],
+            [
+              "Bungalov",
+              "Yaklaşık 78 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 52 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 39 m²"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bütçeye <em>ayrıca ekleyin</em>",
+          "boy": 84,
+          "p": "Zemin betonu, listemizde bilgi veren 222 modelin 220'sinde hariç.",
+          "maddeler": [
+            "Zemin betonu",
+            "Nakliye ve vinç",
+            "KDV",
+            "Proje ve ruhsat",
+            "Elektrik-su bağlantısı",
+            "İç bitiş"
+          ],
+          "img": "montaj-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Hangi tipe<br><em>bakıyorsunuz?</em>",
+          "boy": 82,
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "konteyner-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}

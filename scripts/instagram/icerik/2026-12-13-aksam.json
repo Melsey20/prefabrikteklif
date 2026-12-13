@@ -1,0 +1,119 @@
+{
+  "tarih": "2026-12-13",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev dezavantajları: satın almadan önce bilinmesi gereken 4 konu ve çözümleri 👇\n\nHafif duvarlar ses geçirebilir, panel duvara ağır dolap ya da TV asmak sorun çıkarabilir, yanlış detaylı yalıtım nem ve küf yapabilir, ikinci elde alıcı kitlesi daha dar olabilir. Çoğu teklif aşamasında doğru soruyla önlenir: iç duvarda taş yünü, montaj öncesi takviye, buhar kesici katman, ruhsatlı ve iskânlı ev.\n\nPrefabrikTeklif prefabrik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Sizi en çok hangisi düşündürüyor?\n📌 Kaydedin, firmaya sorarken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevdezavantajları #prefabrikevler #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Almadan önce",
+          "h": "Prefabrik evin<br><em>4 dezavantajı</em>",
+          "boy": 86,
+          "p": "Satıcılar pek söylemez; çözümleri 2. kartta.",
+          "img": "prefabrik-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Dezavantaj <em>ve çözümü</em>",
+          "boy": 84,
+          "maddeler": [
+            [
+              "Ses geçişi",
+              "İç duvarda taş yünü ve çift kat levha isteyin."
+            ],
+            [
+              "Duvara ağır yük",
+              "TV, dolap ve kombi yerini montajdan önce bildirin; takviye konsun."
+            ],
+            [
+              "Nem ve yoğuşma",
+              "Buhar kesici katmanı sorun, aspiratör kullanın."
+            ],
+            [
+              "İkinci el değeri",
+              "Ruhsatlı, iskânlı ve bakımlı ev değerini korur."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Teklifte <em>yazılı isteyin</em>",
+          "boy": 84,
+          "p": "Aynı m²'de iki ev çok farklı malzemeyle yapılabilir.",
+          "maddeler": [
+            "Panel kalınlığı",
+            "Yalıtım malzemesi",
+            "İç duvar ses yalıtımı",
+            "Buhar kesici katman",
+            "Islak hacim levhası",
+            "CE / TSE belgeleri"
+          ],
+          "img": "ic-mekan-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Sizi en çok<br><em>hangisi düşündürüyor?</em>",
+          "boy": 78,
+          "p": "Teklifler aynı başlıklarla tek tabloda gelsin.",
+          "img": "hero-1344.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "seslendirme": "Çelik ev betonarmeden ucuz mu? Her zaman değil. Listemizde çelik evin metrekaresi ortanca on yedi bin yedi yüz lira. Asıl avantajı hız ve hafif temel. Aynı plana iki teklif alıp karşılaştırın. Siz hangisini seçerdiniz? Yoruma yazın, bağlantı profilde.",
+      "aciklama": "Çelik ev betonarmeden ucuz mu? Çelik ev fiyatları m² başına kaç TL, asıl avantajı ne? 👇\n\n23 Kasım 2026 itibarıyla listemizde çelik evin m² ortancası 17.705 TL. Çelik ev her zaman betonarmeden ucuz değildir; belirgin avantajı yapım süresinin kısa olması ve daha hafif temel gerektirmesi. Aynı plan ve bitiş seviyesi için iki sisteme ayrı teklif alıp karşılaştırın. Temsilî görüntü.\n\nPrefabrikTeklif çelik ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Siz hangisini seçerdiniz?\n📌 Kaydedin.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #çelikkonstrüksiyonev #hafifçelikev",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Çelik ev betonarmeden<br><em>ucuz mu?</em>"
+        },
+        {
+          "t": 3.0,
+          "tur": "sayi",
+          "h": "Her zaman <em>değil.</em>",
+          "n": 17705,
+          "birim": "TL / m² · çelik ev ortancası"
+        },
+        {
+          "t": 8.0,
+          "tur": "foto",
+          "h": "Asıl avantaj:<br><em>hız ve hafif temel</em>",
+          "img": "celik-b-960.webp",
+          "p": "Aynı plana iki teklif alıp karşılaştırın."
+        },
+        {
+          "t": 12.0,
+          "tur": "son",
+          "h": "Siz hangisini<br><em>seçerdiniz?</em>"
+        }
+      ],
+      "video": {
+        "klipler": [
+          {
+            "kaynak": "https://videos.pexels.com/video-files/29810985/12806220_1080_1920_30fps.mp4",
+            "bas": 0,
+            "bit": 3.0
+          }
+        ],
+        "ses": "seslendirme"
+      },
+      "altyazi": "otomatik",
+      "sure": 16.0
+    }
+  ]
+}
