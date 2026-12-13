@@ -83,21 +83,21 @@
           "h": "Çelik ev betonarmeden<br><em>ucuz mu?</em>"
         },
         {
-          "t": 3.0,
+          "t": 3.36,
           "tur": "sayi",
           "h": "Her zaman <em>değil.</em>",
           "n": 17705,
           "birim": "TL / m² · çelik ev ortancası"
         },
         {
-          "t": 8.0,
+          "t": 8.16,
           "tur": "foto",
           "h": "Asıl avantaj:<br><em>hız ve hafif temel</em>",
           "img": "celik-b-960.webp",
           "p": "Aynı plana iki teklif alıp karşılaştırın."
         },
         {
-          "t": 12.0,
+          "t": 13.58,
           "tur": "son",
           "h": "Siz hangisini<br><em>seçerdiniz?</em>"
         }
@@ -107,13 +107,13 @@
           {
             "kaynak": "https://videos.pexels.com/video-files/29810985/12806220_1080_1920_30fps.mp4",
             "bas": 0,
-            "bit": 3.0
+            "bit": 3.36
           }
         ],
         "ses": "seslendirme"
       },
       "altyazi": "otomatik",
-      "sure": 16.0,
+      "sure": 17.96,
       "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-13-aksam-1.mp3",
       "ses": {
         "kaynak": "elevenlabs",
