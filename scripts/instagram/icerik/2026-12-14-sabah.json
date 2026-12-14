@@ -19,14 +19,26 @@
      "sablon": "liste",
      "koyu": true,
      "etiket": "2 / 4",
-     "h": "Gerçek riskler <em>ve çözümü</em>",
+     "h": "Gerçek riskler<br><em>ve çözümü</em>",
      "boy": 84,
      "p": "Hiçbiri prefabriğe özgü değil; betonarmede de geçerli.",
      "maddeler": [
-      ["Asbest", "Yalnız 2010 öncesi eski yapılarda; söküm öncesi analiz."],
-      ["Formaldehit", "OSB, MDF gibi levhalarda; E1 sınıfı belge isteyin."],
-      ["Nem ve küf", "Kesintisiz yalıtım, aspiratör, düzenli havalandırma."],
-      ["Karbonmonoksit", "Sobalı evde baca kontrolü ve dedektör."]
+      [
+       "Asbest",
+       "Yalnız 2010 öncesi eski yapılarda; söküm öncesi analiz."
+      ],
+      [
+       "Formaldehit",
+       "OSB, MDF gibi levhalarda; E1 sınıfı belge isteyin."
+      ],
+      [
+       "Nem ve küf",
+       "Kesintisiz yalıtım, aspiratör, düzenli havalandırma."
+      ],
+      [
+       "Karbonmonoksit",
+       "Sobalı evde baca kontrolü ve dedektör."
+      ]
      ]
     },
     {
