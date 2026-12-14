@@ -1,0 +1,65 @@
+{
+ "tarih": "2026-12-14",
+ "slot": "sabah",
+ "saat": "10:00",
+ "tasarimlar": [
+  {
+   "ad": "A",
+   "aciklama": "Prefabrik ev sağlıklı mı? Asıl belirleyen yapı türü değil, iç hava. Kaydedin 👇\n\nRisk; levhaların formaldehit sınıfından, nemden, küften ve sobadan gelir; betonarme evde de aynısı geçerli. Asbest ise 2010 öncesi eski yapılarda aranır. Teklif alırken levha sınıfını, yalıtım kalınlığını ve aspiratörü yazılı sorun.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Sizi en çok hangisi düşündürüyor: nem mi, koku mu?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevsağlıklımı #konteynerev #çelikev",
+   "kartlar": [
+    {
+     "sablon": "kapak",
+     "etiket": "Yanlış bilinen",
+     "h": "Prefabrik ev<br><em>sağlığa zararlı mı?</em>",
+     "boy": 86,
+     "p": "Asıl belirleyen yapı türü değil, iç hava.",
+     "img": "prefabrik-b-960.webp"
+    },
+    {
+     "sablon": "liste",
+     "koyu": true,
+     "etiket": "2 / 4",
+     "h": "Gerçek riskler <em>ve çözümü</em>",
+     "boy": 84,
+     "p": "Hiçbiri prefabriğe özgü değil; betonarmede de geçerli.",
+     "maddeler": [
+      ["Asbest", "Yalnız 2010 öncesi eski yapılarda; söküm öncesi analiz."],
+      ["Formaldehit", "OSB, MDF gibi levhalarda; E1 sınıfı belge isteyin."],
+      ["Nem ve küf", "Kesintisiz yalıtım, aspiratör, düzenli havalandırma."],
+      ["Karbonmonoksit", "Sobalı evde baca kontrolü ve dedektör."]
+     ]
+    },
+    {
+     "sablon": "kontrol",
+     "etiket": "3 / 4",
+     "h": "Firmaya <em>yazılı sorun</em>",
+     "boy": 84,
+     "p": "Cevaplar yazılı olsun; teklifleri aynı kapsamla kıyaslayın.",
+     "maddeler": [
+      "Levha formaldehit sınıfı",
+      "Yalıtım kalınlığı",
+      "Buhar kesici var mı",
+      "Aspiratör dahil mi",
+      "Topraklama, kaçak akım rölesi",
+      "İç boya su bazlı mı"
+     ],
+     "img": "ic-mekan-1344.webp"
+    },
+    {
+     "sablon": "cta",
+     "etiket": "4 / 4",
+     "h": "Sizi en çok<br><em>ne düşündürüyor?</em>",
+     "boy": 82,
+     "p": "Nem mi, koku mu, ısınma mı? Yoruma yazın.",
+     "img": "ahsap-b-960.webp",
+     "cipler": [
+      "Ücretsiz",
+      "{firmaSayisi} firma",
+      "{modelSayisi} model"
+     ]
+    }
+   ]
+  }
+ ],
+ "reels": []
+}
