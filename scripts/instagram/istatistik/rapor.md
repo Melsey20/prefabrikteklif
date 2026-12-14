@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 13.12.2026 22:56
+# Instagram istatistik raporu — 15.12.2026 01:31
 
-Hesap: @prefabrik.teklif · takipçi **2.670** · gönderi 217 · son 30 günün 96 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **2.768** · gönderi 223 · son 30 günün 97 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,9 +9,13 @@ Hesap: @prefabrik.teklif · takipçi **2.670** · gönderi 217 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 14.12 19:40 | Reels | firma | [Konteyner ev mi üretiyorsunuz?](https://www.instagram.com/reel/Dg753zePM1Y/) | — | — | — | — | — | 0 | 0 | — | — |
+| 14.12 19:20 | Reels | ev arayan | [Tiny house neden hep dar?](https://www.instagram.com/reel/Dg73lHEwoUo/) | — | — | — | — | — | 0 | 0 | — | — |
+| 14.12 19:00 | Tekli | firma | [Talep geldi. Fiyatınız hazır mı?](https://www.instagram.com/p/Dg71SLgj0Er/) | — | — | — | — | — | 1 | 0 | — | — |
+| 14.12 10:00 | Karusel | ev arayan | [Prefabrik ev sağlığa zararlı mı?](https://www.instagram.com/p/Dg63hrvjecZ/) | — | — | — | — | — | 1 | 0 | — | — |
 | 13.12 19:20 | Reels | ev arayan | [Çelik ev betonarmeden ucuz mu?](https://www.instagram.com/reel/Dg5SyJWprzo/) | — | — | — | — | — | 0 | 0 | — | — |
 | 13.12 19:00 | Karusel | ev arayan | [Prefabrik evin 4 dezavantajı](https://www.instagram.com/p/Dg5QhKrjDt-/) | — | — | — | — | — | 1 | 0 | — | — |
-| 13.12 10:00 | Karusel | ev arayan | [1,5 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg4SuU0iWy0/) | — | — | — | — | — | 1 | 0 | — | — |
+| 13.12 10:00 | Karusel | ev arayan | [1,5 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg4SuU0iWy0/) | — | — | — | — | — | 2 | 0 | — | — |
 | 12.12 19:20 | Reels | ev arayan | [Tiny house'ta soba yakılır mı?](https://www.instagram.com/reel/Dg2t_TIupZl/) | — | — | — | — | — | 0 | 0 | — | — |
 | 12.12 19:00 | Karusel | firma | [Tiny house üreticileri, ilk ay bizden.](https://www.instagram.com/p/Dg2rt3mjN5G/) | — | — | — | — | — | 0 | 0 | — | — |
 | 12.12 10:00 | Karusel | ev arayan | [Prefabrik evi en çok ne yıpratır?](https://www.instagram.com/p/Dg1t7tFjw_j/) | — | — | — | — | — | 0 | 0 | — | — |
@@ -21,7 +25,7 @@ Hesap: @prefabrik.teklif · takipçi **2.670** · gönderi 217 · son 30 günün
 | 10.12 19:40 | Reels | firma | [Prefabrik ev satıyor musunuz?](https://www.instagram.com/reel/DgxmuEWhgKn/) | — | — | — | — | — | 2 | 0 | — | — |
 | 10.12 19:20 | Reels | ev arayan | [Tekerlekli tiny house tarlaya konur mu?](https://www.instagram.com/reel/DgxkZiJBG_5/) | — | — | — | — | — | 1 | 0 | — | — |
 | 10.12 19:00 | Karusel | firma | [Fiyat bekleyen müşteri var. Kim teklif verecek?](https://www.instagram.com/p/DgxiIObmnT-/) | — | — | — | — | — | 0 | 1 | — | — |
-| 10.12 10:00 | Karusel | ev arayan | [60 m² ev: 536 bin mi, 1,6 milyon mu?](https://www.instagram.com/p/DgwkW7rD448/) | — | — | — | — | — | 3 | 0 | — | — |
+| 10.12 10:00 | Karusel | ev arayan | [60 m² ev: 536 bin mi, 1,6 milyon mu?](https://www.instagram.com/p/DgwkW7rD448/) | — | — | — | — | — | 4 | 0 | — | — |
 | 09.12 19:20 | Reels | ev arayan | [Prefabrik eve yapı denetimi zorunlu mu?](https://www.instagram.com/reel/Dgu_mgIhA0Y/) | — | — | — | — | — | 1 | 0 | — | — |
 | 09.12 19:00 | Karusel | ev arayan | [Elektrik ve su fiyata dahil mi?](https://www.instagram.com/p/Dgu9Vv8Fyb8/) | — | — | — | — | — | 4 | 0 | — | — |
 | 09.12 10:00 | Karusel | ev arayan | [Prefabrik ev depreme dayanıklı mı?](https://www.instagram.com/p/Dgt_j71Dg6R/) | — | — | — | — | — | 2 | 0 | — | — |
@@ -95,16 +99,13 @@ Hesap: @prefabrik.teklif · takipçi **2.670** · gönderi 217 · son 30 günün
 | 18.11 10:00 | Karusel | ev arayan | [Çelik konstrüksiyon ev almadan önce sorun.](https://www.instagram.com/p/Df3627dHO7u/) | — | — | — | — | — | 0 | 0 | — | — |
 | 17.11 19:20 | Reels | ev arayan | [Hobi bahçesine ev konur mu?](https://www.instagram.com/reel/Df2WHcBF3th/) | — | — | — | — | — | 0 | 0 | — | — |
 | 17.11 19:00 | Karusel | ev arayan | [İskânsız eve elektrik bağlanmaz.](https://www.instagram.com/p/Df2T2t5l4MY/) | — | — | — | — | — | 0 | 0 | — | — |
-| 17.11 10:00 | Karusel | ev arayan | [2 katlı prefabrik ev kaça çıkar?](https://www.instagram.com/p/Df1WDuHjXPV/) | — | — | — | — | — | 3 | 0 | — | — |
+| 17.11 10:00 | Karusel | ev arayan | [2 katlı prefabrik ev kaça çıkar?](https://www.instagram.com/p/Df1WDuHjXPV/) | — | — | — | — | — | 4 | 0 | — | — |
 | 16.11 19:20 | Reels | ev arayan | [Çelik ev mi, prefabrik mi?](https://www.instagram.com/reel/DfzxVulir71/) | — | — | — | — | — | 3 | 0 | — | — |
 | 16.11 19:00 | Tekli | ev arayan | [Her ay 150 binden fazla prefabrik ev araması.](https://www.instagram.com/p/DfzvBtkD3Rd/) | — | — | — | — | — | 0 | 0 | — | — |
 | 16.11 10:00 | Karusel | ev arayan | [Tiny house küçük, m²'si en pahalısı.](https://www.instagram.com/p/DfyxR3AmA6Y/) | — | — | — | — | — | 0 | 0 | — | — |
 | 15.11 19:21 | Reels | ev arayan | [Tiny house B ehliyetle çekilir mi?](https://www.instagram.com/reel/DfxMk4DlD2o/) | — | — | — | — | — | 0 | 0 | — | — |
 | 15.11 19:00 | Karusel | ev arayan | [Bungalov ev mi, prefabrik ev mi?](https://www.instagram.com/p/DfxKSdaFzws/) | — | — | — | — | — | 0 | 0 | — | — |
 | 15.11 10:00 | Karusel | ev arayan | [2. el prefabrik ev mi, sıfır mı?](https://www.instagram.com/p/DfwMdo_F_KU/) | — | — | — | — | — | 1 | 0 | — | — |
-| 14.11 19:20 | Reels | ev arayan | [100 m² çelik ev kaça çıkar?](https://www.instagram.com/reel/Dfunu31la27/) | — | — | — | — | — | 2 | 0 | — | — |
-| 14.11 19:00 | Karusel | ev arayan | [Konteyner ev içi dar olmak zorunda değil.](https://www.instagram.com/p/DfuldqllFTx/) | — | — | — | — | — | 3 | 0 | — | — |
-| 14.11 10:00 | Karusel | ev arayan | [Bağ evi yapma şartları 2026'da değişti.](https://www.instagram.com/p/DftnrQEjUKT/) | — | — | — | — | — | 1 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
