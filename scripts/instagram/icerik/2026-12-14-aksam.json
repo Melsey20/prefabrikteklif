@@ -108,13 +108,13 @@
      "img": "konteyner-960.webp"
     },
     {
-     "t": 3,
+     "t": 3.12,
      "tur": "foto",
      "h": "Fiyat bekleyen<br><em>müşteriler var.</em>",
      "img": "konteyner-c-960.webp"
     },
     {
-     "t": 6,
+     "t": 6.28,
      "tur": "liste",
      "h": "Talep <em>hazır gelir</em>",
      "ikon": "✓",
@@ -125,7 +125,7 @@
      ]
     },
     {
-     "t": 11,
+     "t": 10.56,
      "tur": "sayi",
      "h": "İlk 50 firmaya",
      "n": 1,
@@ -136,12 +136,12 @@
      ]
     },
     {
-     "t": 15,
+     "t": 14.9,
      "tur": "son",
      "h": "Başvuru bağlantısı<br><em>profilde.</em>"
     }
    ],
-   "sure": 18,
+   "sure": 17.94,
    "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/7a46984826c318660af35b0576f391c529e0c890/scripts/instagram/ses/2026-12-14-aksam-2.mp3",
    "ses": {
     "kaynak": "elevenlabs",
