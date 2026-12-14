@@ -1,91 +1,97 @@
 {
- "tarih": "2026-12-14",
- "slot": "sabah",
- "saat": "10:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Prefabrik ev sağlıklı mı? Asıl belirleyen yapı türü değil, iç hava. Kaydedin 👇\n\nRisk; levhaların formaldehit sınıfından, nemden, küften ve sobadan gelir; betonarme evde de aynısı geçerli. Asbest ise 2010 öncesi eski yapılarda aranır. Teklif alırken levha sınıfını, yalıtım kalınlığını ve aspiratörü yazılı sorun.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Sizi en çok hangisi düşündürüyor: nem mi, koku mu?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevsağlıklımı #konteynerev #çelikev",
-   "kartlar": [
+  "tarih": "2026-12-14",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Yanlış bilinen",
-     "h": "Prefabrik ev<br><em>sağlığa zararlı mı?</em>",
-     "boy": 86,
-     "p": "Asıl belirleyen yapı türü değil, iç hava.",
-     "img": "prefabrik-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 4",
-     "h": "Gerçek riskler<br><em>ve çözümü</em>",
-     "boy": 84,
-     "p": "Hiçbiri prefabriğe özgü değil; betonarmede de geçerli.",
-     "maddeler": [
-      [
-       "Asbest",
-       "Yalnız 2010 öncesi eski yapılarda; söküm öncesi analiz."
-      ],
-      [
-       "Formaldehit",
-       "OSB, MDF gibi levhalarda; E1 sınıfı belge isteyin."
-      ],
-      [
-       "Nem ve küf",
-       "Kesintisiz yalıtım, aspiratör, düzenli havalandırma."
-      ],
-      [
-       "Karbonmonoksit",
-       "Sobalı evde baca kontrolü ve dedektör."
+      "ad": "A",
+      "aciklama": "Prefabrik ev sağlıklı mı? Asıl belirleyen yapı türü değil, iç hava. Kaydedin 👇\n\nRisk; levhaların formaldehit sınıfından, nemden, küften ve sobadan gelir; betonarme evde de aynısı geçerli. Asbest ise 2010 öncesi eski yapılarda aranır. Teklif alırken levha sınıfını, yalıtım kalınlığını ve aspiratörü yazılı sorun.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Sizi en çok hangisi düşündürüyor: nem mi, koku mu?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevsağlıklımı #konteynerev #çelikev",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Yanlış bilinen",
+          "h": "Prefabrik ev<br><em>sağlığa zararlı mı?</em>",
+          "boy": 86,
+          "p": "Asıl belirleyen yapı türü değil, iç hava.",
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "Gerçek riskler<br><em>ve çözümü</em>",
+          "boy": 84,
+          "p": "Hiçbiri prefabriğe özgü değil; betonarmede de geçerli.",
+          "maddeler": [
+            [
+              "Asbest",
+              "Yalnız 2010 öncesi eski yapılarda; söküm öncesi analiz."
+            ],
+            [
+              "Formaldehit",
+              "OSB, MDF gibi levhalarda; E1 sınıfı belge isteyin."
+            ],
+            [
+              "Nem ve küf",
+              "Kesintisiz yalıtım, aspiratör, düzenli havalandırma."
+            ],
+            [
+              "Karbonmonoksit",
+              "Sobalı evde baca kontrolü ve dedektör."
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Firmaya <em>yazılı sorun</em>",
+          "boy": 84,
+          "p": "Cevaplar yazılı olsun; teklifleri aynı kapsamla kıyaslayın.",
+          "maddeler": [
+            "Levha formaldehit sınıfı",
+            "Yalıtım kalınlığı",
+            "Buhar kesici var mı",
+            "Aspiratör dahil mi",
+            "Topraklama, kaçak akım rölesi",
+            "İç boya su bazlı mı"
+          ],
+          "img": "ic-mekan-1344.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Sizi en çok<br><em>ne düşündürüyor?</em>",
+          "boy": 82,
+          "p": "Nem mi, koku mu, ısınma mı? Yoruma yazın.",
+          "img": "ahsap-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "3 / 4",
-     "h": "Firmaya <em>yazılı sorun</em>",
-     "boy": 84,
-     "p": "Cevaplar yazılı olsun; teklifleri aynı kapsamla kıyaslayın.",
-     "maddeler": [
-      "Levha formaldehit sınıfı",
-      "Yalıtım kalınlığı",
-      "Buhar kesici var mı",
-      "Aspiratör dahil mi",
-      "Topraklama, kaçak akım rölesi",
-      "İç boya su bazlı mı"
-     ],
-     "img": "ic-mekan-1344.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "4 / 4",
-     "h": "Sizi en çok<br><em>ne düşündürüyor?</em>",
-     "boy": 82,
-     "p": "Nem mi, koku mu, ısınma mı? Yoruma yazın.",
-     "img": "ahsap-b-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/98ac2f42-9727-4637-bceb-8f4cac93a83e.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/bed93eb7-7da8-4be8-800d-36d9a5efc505.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/58959c38-10be-4c5a-80de-35c51da3870a.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/be969e2f-fe5f-48c5-8f95-dde0eda90c13.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c53cc88c-57a4-4cd1-9738-2b9e823604a1.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18216399607370981",
+        "zaman": "2026-12-14 10:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/98ac2f42-9727-4637-bceb-8f4cac93a83e.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/bed93eb7-7da8-4be8-800d-36d9a5efc505.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/58959c38-10be-4c5a-80de-35c51da3870a.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/be969e2f-fe5f-48c5-8f95-dde0eda90c13.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c53cc88c-57a4-4cd1-9738-2b9e823604a1.jpg",
-   "reels": []
-  }
- }
 }
