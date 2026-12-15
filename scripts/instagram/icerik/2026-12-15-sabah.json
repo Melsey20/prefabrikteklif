@@ -1,85 +1,99 @@
 {
- "tarih": "2026-12-15",
- "slot": "sabah",
- "saat": "10:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "500 bin TL'ye kaç m² ev çıkar? Prefabrik ev fiyatlarıyla tipe göre kaba hesap 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla 500.000 TL yaklaşık 56 m² konteyner ev, 50 m² prefabrik ev, 26 m² bungalov, 17 m² ahşap ev ya da 13 m² tiny house ediyor. Çelik ev listemizde 561.977 TL'den başlıyor. Zemin betonu, nakliye, KDV ve bağlantı bedellerini ayrıca hesaplayın.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #konteynerevfiyatları #prefabrikev #tinyhousefiyat",
-   "kartlar": [
+  "tarih": "2026-12-15",
+  "slot": "sabah",
+  "saat": "10:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kaba hesap",
-     "h": "500 bin TL'ye<br><em>kaç m² ev çıkar?</em>",
-     "boy": 86,
-     "p": "Tipe göre 4 kat fark var, kaydırın.",
-     "img": "konteyner-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 4",
-     "h": "500 bin TL <em>≈ kaç m²?</em>",
-     "boy": 84,
-     "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "Yaklaşık 56 m²"
-      ],
-      [
-       "Prefabrik ev",
-       "Yaklaşık 50 m²"
-      ],
-      [
-       "Bungalov",
-       "Yaklaşık 26 m²"
-      ],
-      [
-       "Ahşap ev",
-       "Yaklaşık 17 m²"
-      ],
-      [
-       "Tiny house",
-       "Yaklaşık 13 m²"
-      ],
-      [
-       "Çelik ev",
-       "562 bin TL'den başlıyor"
+      "ad": "A",
+      "aciklama": "500 bin TL'ye kaç m² ev çıkar? Prefabrik ev fiyatlarıyla tipe göre kaba hesap 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla 500.000 TL yaklaşık 56 m² konteyner ev, 50 m² prefabrik ev, 26 m² bungalov, 17 m² ahşap ev ya da 13 m² tiny house ediyor. Çelik ev listemizde 561.977 TL'den başlıyor. Zemin betonu, nakliye, KDV ve bağlantı bedellerini ayrıca hesaplayın.\n\nPrefabrikTeklif ev sorularınızı yanıtlar, fiyatları karşılaştırır ve teklifleri 48 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #konteynerevfiyatları #prefabrikev #tinyhousefiyat",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "500 bin TL'ye<br><em>kaç m² ev çıkar?</em>",
+          "boy": 86,
+          "p": "Tipe göre 4 kat fark var, kaydırın.",
+          "img": "konteyner-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "500 bin TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 56 m²"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 50 m²"
+            ],
+            [
+              "Bungalov",
+              "Yaklaşık 26 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 17 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 13 m²"
+            ],
+            [
+              "Çelik ev",
+              "562 bin TL'den başlıyor"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Bütçeye <em>ayrıca ekleyin</em>",
+          "boy": 84,
+          "p": "500 bin TL'nin hepsini eve ayırmayın.",
+          "maddeler": [
+            "Zemin betonu",
+            "Nakliye ve vinç",
+            "KDV",
+            "Proje ve ruhsat",
+            "Elektrik-su bağlantısı",
+            "İç bitiş"
+          ],
+          "img": "montaj-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Bütçeniz<br><em>ne kadar?</em>",
+          "boy": 82,
+          "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
+          "img": "tiny-house-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "3 / 4",
-     "h": "Bütçeye <em>ayrıca ekleyin</em>",
-     "boy": 84,
-     "p": "500 bin TL'nin hepsini eve ayırmayın.",
-     "maddeler": [
-      "Zemin betonu",
-      "Nakliye ve vinç",
-      "KDV",
-      "Proje ve ruhsat",
-      "Elektrik-su bağlantısı",
-      "İç bitiş"
-     ],
-     "img": "montaj-960.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "4 / 4",
-     "h": "Bütçeniz<br><em>ne kadar?</em>",
-     "boy": 82,
-     "p": "İl, m² ve bütçe yazın; teklifler 48 saatte gelsin.",
-     "img": "tiny-house-b-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayın bekliyor",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/101a4e9a-41a4-4ff3-9c43-707396d68bb3.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/fa113447-386e-45eb-893d-f11862e7d02b.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/2007d578-b50f-4606-a414-70f362c2033c.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/37aa6174-6be6-47de-9a17-58a9ee7834b1.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/bae90bf8-82a3-4dbf-89ad-e7b427e56fff.jpg",
+      "reels": []
+    }
   }
- ],
- "reels": []
 }
