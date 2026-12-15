@@ -72,6 +72,7 @@ async function sayfaHazirla(p) {
   const p = await br.newPage({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, locale: 'tr-TR', isMobile: true, hasTouch: true });
   await p.goto(TABAN + reels.ekran.sayfa, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sayfaHazirla(p);
+  const metinler = [await p.evaluate(() => document.body.innerText)];
 
   // Adımların hedef konumlarını önceden çöz (kaydırma hedefi: öğe ekranın üst üçte birine)
   let y = 0; const plan = [];
@@ -111,7 +112,7 @@ async function sayfaHazirla(p) {
       if (u >= 1) kayma = null;
     }
     // parmak halkası 0,45 sn görünür; 0,25. sn'de tıklanır
-    for (const a of plan) if (a.tikla && t - a.t >= 0.25) { const l = a.tikla; a.tikla = null; await l.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(400); if (!(await p.$('#igk-ust'))) await sayfaHazirla(p); }
+    for (const a of plan) if (a.tikla && t - a.t >= 0.25) { const l = a.tikla; a.tikla = null; await l.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(400); if (!(await p.$('#igk-ust'))) await sayfaHazirla(p); metinler.push(await p.evaluate(() => document.body.innerText)); }
     const s = [...sahneler].reverse().find((x) => x.t <= t + 1e-6) || sahneler[0] || { baslik: '', altyazi: '' };
     await p.evaluate(([b, alt, e, pm]) => {
       const u = document.getElementById('igk-ust'); const yeni = `<div class="e">${e}</div><div class="b">${b}</div>`; if (u.innerHTML !== yeni) u.innerHTML = yeni;
@@ -123,5 +124,14 @@ async function sayfaHazirla(p) {
     await p.screenshot({ path: path.join(klasor, `f${String(f + 1).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 90 });
   }
   await br.close();
-  console.log('EKRAN_OK', N, 'kare');
+  // VERİ DOĞRULUĞU (Yusuf Bey, 15 Aralık 2026: "veriler doğru olsun"): başlık ve altyazıdaki her rakam,
+  // kaydedilen sayfa(lar)da o an görünen bir rakam olmalı; değilse video üretilmez.
+  const rakam = (x) => (String(x).replace(/<[^>]+>/g, ' ').match(/\d+(?:[.,]\d+)*/g) || []);
+  const sayfada = new Set(metinler.flatMap(rakam));
+  const serbest = new Set((reels.ekran.serbestRakamlar || []).map(String));
+  const yanlis = [];
+  for (const [i, s] of sahneler.entries()) for (const r of [...rakam(s.baslik || ''), ...rakam(s.altyazi || '')])
+    if (!sayfada.has(r) && !serbest.has(r)) yanlis.push(`sahne ${i + 1}: ${r}`);
+  if (yanlis.length) { console.error('VERİ: sayfada görünmeyen rakam — ' + yanlis.join(', ') + ' (sayfa ' + reels.ekran.sayfa + ')'); process.exit(2); }
+  console.log('EKRAN_OK', N, 'kare; rakamlar sayfayla eşleşti');
 })().catch((e) => { console.error(e); process.exit(1); });
