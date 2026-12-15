@@ -15,7 +15,7 @@ export const SITE = {
   maksFirma: 20,
   // Kullanıcının elle seçebileceği en fazla firma / karşılaştırılabilecek en fazla ev
   maksSecim: 5,
-  teklifSaat: 48,
+  teklifSaat: 72,
   // "Süreci biz yönetelim" hizmet bedeli (ev bedelinin yüzdesi)
   komisyon: 5,
   // Firma üyeliği (aylık, TL) ve reklam paketleri (aylık, TL; üyeliğe ektir)
