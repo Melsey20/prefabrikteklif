@@ -108,7 +108,7 @@ def plan(d):
         t = (d.get('tasarimlar') or [{}])[0]
         ogeler.append(dict(anahtar='tasarim', dk=0, tur='tasarim', medya=m['tasarim'], aciklama=t.get('aciklama', ''), alt=t.get('alt_text', '')))
     for k, u in enumerate(m.get('reels') or []):
-        ogeler.append(dict(anahtar=f'reels-{k + 1}', dk=20 * (k + 1), tur='reels', medya=u, aciklama=(reels[k] if k < len(reels) else {}).get('aciklama', '')))
+        ogeler.append(dict(anahtar=f'reels-{k + 1}', dk=20 * (k + 1) if m.get('tasarim') else 20 * k, tur='reels', medya=u, aciklama=(reels[k] if k < len(reels) else {}).get('aciklama', '')))
     if m.get('story'):
         ogeler.append(dict(anahtar='story', dk=45, tur='story', medya=m['story'], aciklama=''))
     for k, u in enumerate(m.get('reels') or []):

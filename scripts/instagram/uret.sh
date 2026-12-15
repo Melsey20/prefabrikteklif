@@ -5,6 +5,7 @@
 # Reels öğesinde "video" alanı varsa gerçek videodan video.sh ile üretilir (kontrol kareleri tmp/kareN/sNN.jpg).
 # Gerekenler: FONT_DIR ve NODE_PATH ortam değişkenleri; JSON'daki her reels için ses_url.
 set -euo pipefail
+shopt -s nullglob
 J="$1"; O="$2"; T="$O/tmp"
 rm -rf "$O"; mkdir -p "$O" "$T"
 python3 scripts/instagram/ig.py tasarim "$J" "$O"
@@ -20,6 +21,16 @@ for k in $(seq 1 "$N"); do
   if [ "$(python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['reels'];r=r if isinstance(r,dict) else r[int(sys.argv[2])-1];print('evet' if r.get('video') else 'hayir')" "$J" "$k")" = "evet" ]; then
     bash scripts/instagram/video.sh "$J" "$k" "$O/reels-$k.mp4"   # gerçek videolu Reels
     mkdir -p "$T/kare$k"; ffmpeg -y -loglevel error -i "$O/reels-$k.mp4" -vf fps=1 "$T/kare$k/s%02d.jpg"   # kontrol kareleri
+    continue
+  fi
+  if [ "$(python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['reels'];r=r if isinstance(r,dict) else r[int(sys.argv[2])-1];print('evet' if r.get('ekran') else 'hayir')" "$J" "$k")" = "evet" ]; then
+    # ekran kaydı Reels'i: sitenin gerçek sayfası telefon görünümünde (ekran.cjs) + seslendirme
+    read -r SURE URL < <(python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['reels'];r=r if isinstance(r,dict) else r[int(sys.argv[2])-1];print(r['sure'],r['ses_url'])" "$J" "$k")
+    K="$T/kare$k"; mkdir -p "$K"
+    node scripts/instagram/ekran.cjs "$J" "$k" "$K"
+    ffmpeg -y -loglevel error -framerate 30 -i "$K/f%04d.jpg" -c:v libx264 -crf 19 -pix_fmt yuv420p "$T/sessiz$k.mp4"
+    curl -sfo "$T/vo$k.mp3" "$URL"
+    bash scripts/instagram/mix.sh "$T/sessiz$k.mp4" "$T/vo$k.mp3" "$O/reels-$k.mp4" 1.0
     continue
   fi
   H="$T/reels-$k.html"; [ -f "$H" ] || H="$T/reels.html"

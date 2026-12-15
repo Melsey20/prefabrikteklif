@@ -1,0 +1,72 @@
+{
+ "aciklama": "ÖRNEK — ekran kaydı Reels'i şeması (15 Aralık 2026). Rakamlar 15 Aralık'ta /prefabrik-ev-fiyatlari/100-m2/ sayfasında görünenler; yeni içerikte sayfayı sayfa-metni.cjs ile yeniden okuyun.",
+ "reels": [
+  {
+   "sure": 15.5,
+   "seslendirme": "Yüz metrekare prefabrik ev kaça çıkar? Yirmi sekiz firmanın yetmiş dokuz modeline baktık. En ucuzu beş yüz elli altı bin lira, ortancası dokuz yüz seksen bin. Siz kaç metrekare düşünüyorsunuz? Yoruma yazın, bağlantı profilde.",
+   "sahneler": [
+    {
+     "t": 0,
+     "baslik": "100 m² prefabrik ev<br><em>kaça çıkar?</em>",
+     "altyazi": "100 m² prefabrik ev kaça çıkar?"
+    },
+    {
+     "t": 3.2,
+     "baslik": "28 firmanın<br><em>79 modeline baktık</em>",
+     "altyazi": "28 firmanın 79 modeline baktık."
+    },
+    {
+     "t": 6.4,
+     "baslik": "En ucuzu 556 bin<br><em>ortancası 980 bin TL</em>",
+     "altyazi": "En ucuzu 556 bin TL, ortancası 980 bin TL."
+    },
+    {
+     "t": 11.2,
+     "baslik": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
+     "altyazi": "Siz kaç m² düşünüyorsunuz? Yoruma yazın, bağlantı profilde."
+    }
+   ],
+   "ekran": {
+    "sayfa": "/prefabrik-ev-fiyatlari/100-m2/",
+    "adimlar": [
+     {
+      "t": 0,
+      "kaydir": 0
+     },
+     {
+      "t": 3.0,
+      "kaydir": "metin:Firma / model",
+      "sure": 1.0
+     },
+     {
+      "t": 3.4,
+      "vurgula": "metin:28 / 79"
+     },
+     {
+      "t": 6.4,
+      "vurgula": "metin:556 bin TL"
+     },
+     {
+      "t": 8.6,
+      "vurgula": "metin:980 bin TL"
+     },
+     {
+      "t": 10.6,
+      "vurgula": ""
+     },
+     {
+      "t": 10.8,
+      "kaydir": "metin:Modeller ve fiyatlar",
+      "sure": 1.4
+     },
+     {
+      "t": 12.8,
+      "kaydir": "metin:3+1 Tek Katlı Prefabrik Ev 92",
+      "sure": 1.6
+     }
+    ]
+   },
+   "aciklama": "100 m² prefabrik ev fiyatları 2026: en ucuzu kaç TL? 👇\n\n28 firmanın 79 modelini sitemizde ucuzdan pahalıya sıraladık. Ortanca fiyat 980 bin TL; fiyata nakliye ve zemin betonunun dahil olup olmadığı her modelde yazıyor.\n\n👇 Yoruma yazın: Siz kaç m² düşünüyorsunuz?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #100m2ev"
+  }
+ ]
+}

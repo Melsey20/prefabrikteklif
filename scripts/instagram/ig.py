@@ -237,6 +237,19 @@ def okunurluk(r):
     if sorun:
         sys.exit('OKUNURLUK: ' + '; '.join(sorun) + '. Sahne sayısını azaltın, seslendirmeyi uzatın ya da başlığı kısaltın.')
 
+def okunurluk_ekran(r):
+    """Ekran kaydı Reels'i: her sahne en az 3 sn, başlık en fazla 8 kelime, altyazı rakamla yazılır."""
+    S = sorted(r.get('sahneler') or [], key=lambda s: s['t']); T = [s['t'] for s in S] + [r['sure']]; sorun = []
+    if not S: sorun.append('sahneler boş')
+    if not (r.get('ekran') or {}).get('sayfa', '').startswith('/'): sorun.append('ekran.sayfa "/" ile başlamalı')
+    for i, s in enumerate(S):
+        d = T[i + 1] - T[i]; kel = len(re.sub(r'<[^>]+>', ' ', s.get('baslik', '')).split())
+        if d < MIN_SAHNE: sorun.append(f"sahne {i + 1} {d:.1f} sn — en az {MIN_SAHNE:.1f} sn olmalı")
+        if kel > MAX_KELIME: sorun.append(f"sahne {i + 1} başlığı {kel} kelime — en fazla {MAX_KELIME}")
+        if not s.get('altyazi'): sorun.append(f"sahne {i + 1} altyazı yok (seslendirmenin rakamlı kısa hâli)")
+    if sorun:
+        sys.exit('OKUNURLUK: ' + '; '.join(sorun) + '.')
+
 def reels_html(r):
     okunurluk(r)
     S = r['sahneler']; vid = any(s['tur'] == 'video' for s in S); html = '<div class="cv vid">' if vid else '<div class="cv">'
@@ -305,6 +318,8 @@ if __name__ == '__main__':
         (out / 'jobs.json').write_text(json.dumps(jobs))
     elif mod == 'reels':  # "reels" tek nesne (reels.html) ya da liste (reels-1.html, reels-2.html …)
         R = spec['reels']
-        if isinstance(R, dict): (out / 'reels.html').write_text(reels_html(R))
-        else:
-            for k, r in enumerate(R): (out / f'reels-{k + 1}.html').write_text(reels_html(r))
+        if isinstance(R, dict): R = [R]; adlar = ['reels.html']
+        else: adlar = [f'reels-{k + 1}.html' for k in range(len(R))]
+        for ad, r in zip(adlar, R):
+            if r.get('ekran'): okunurluk_ekran(r); continue   # ekran kaydı Reels'i ekran.cjs ile çekilir
+            (out / ad).write_text(reels_html(r))

@@ -5,6 +5,27 @@ Kullanım: Her içeriğin kapak / ilk sahne başlığı ve açıklamasının ilk
 Marka adları (Karmod, A101, BİM vb.), tatil/kiralık bungalov, oyuncak ev ve havuz aramaları bize uymaz, kullanmayın.
 "2. el" aramaları yüksek ama ikinci el ev satmıyoruz: "2. el mi, sıfır mı?" sorusuyla, sıfır evin fiyat aralığını gösteren içerik olarak kullanılabilir.
 
+## GÜNDE 1 PAYLAŞIM ve YENİ VİDEO STİLİ (15 Aralık 2026, Yusuf Bey: "Paylaşımlarımızı günde 1 adetle sınırlayalım. İçeriklerimizi değiştirelim, video stillerini özellikle; organik erişimimiz 0") — BU BÖLÜM AŞAĞIDAKİ TÜM ESKİ DÜZEN/REELS KURALLARINDAN ÖNCE GELİR
+
+**Neden:** 1–14 Aralık'ta günde 3–4 akış paylaşımı yapıldı; gönderi başına erişim 200–500'de kaldı ve son günlerde 45–280'e düştü. Hesap ~2.800 takipçiye çıktı ama her yeni gönderi aynı kitleye bölünüyor. Animasyonlu metin şablonu + stok (Pexels) klip + yapay seslendirme kalıbı her gün aynı göründüğü için Instagram'ın "özgün içerik" sinyali zayıf; Reels takipçi dışına dağılmıyor.
+
+**Düzen:** Her gün **yalnızca 1 akış paylaşımı**, saat **19:00** (tek dosya: `icerik/YYYY-MM-DD-aksam.json`, `saat` "19:00"; **sabah dosyası YAZILMAZ**). Hikâye olarak yalnızca o günün paylaşımı (Reels'te `story-reels-1` otomatik; tasarımda story-A.jpg). Ayrı hikâye tasarımı yok.
+- **Pazartesi, Çarşamba, Cuma, Pazar:** EKRAN KAYDI Reels'i (aşağıda) — ev arayan.
+- **Salı:** karusel "kopya kâğıdı" (kaba hesap tablosu / kontrol listesi / fiyata dahil olanlar) — ev arayan. En çok kaydedilen format bu (1 milyon TL'ye kaç m², 8 madde sözleşme).
+- **Perşembe:** Drive "Reels ham videolar" klasöründe kullanılmamış GERÇEK çekim varsa onunla Reels (video.sh, "Gerçek videolu Reels"); yoksa ekran kaydı Reels'i.
+- **Cumartesi:** haftanın TEK firma içeriği: ekran kaydı Reels'i `/firmalar-icin/` sayfasından (talepler panele nasıl gelir, vergi levhası yeter, ilk ay ücretsiz; ÜCRET YAZMA) — başvuru bağlantısı profilde.
+- Akşam dosyasında `tasarimlar` ve `reels`ten yalnız biri dolu olur: Reels günü `"tasarimlar": []`, `medya.tasarim` ve `medya.story` yok, `medya.reels` tek eleman; tasarım günü `"reels": []`, `medya.reels` boş.
+- Pexels stok klipleri ve eski animasyonlu şablon Reels'i (foto/sayi/grid/liste/son sahneleri) **artık kullanılmaz** (`stok.json` yalnız Perşembe gerçek video kurgusunda ara kesit olarak, haftada en fazla 1).
+
+**EKRAN KAYDI Reels'i (yeni ana video stili; `ekran.cjs`):** Sitemizin gerçek sayfası telefon ekranında gezilir: kaydırma, rakamların yeşil çerçeveyle vurgulanması, filtreye/düğmeye parmakla dokunma. Üstte koyu bantta sahnenin hook başlığı, altta altyazı, ElevenLabs seslendirmesi. Özgün ve gerçek (stok değil), platformun ne işe yaradığını gösterir, rakamlar ekranda görüldüğü için güven verir.
+- Konu = en çok aranan fiyat/bütçe/karşılaştırma soruları (yukarıdaki listeler). Sayfa sitedeki gerçek bir sayfa: ör. `/prefabrik-ev-fiyatlari/100-m2/`, `/prefabrik-ev-fiyatlari/3-1/`, `/tiny-house-fiyatlari/`, `/konteyner-ev-fiyatlari/`, `/celik-ev-fiyatlari/`, `/bungalov-fiyatlari/`, `/ahsap-ev-fiyatlari/`, `/en-ucuz-prefabrik-ev-fiyatlari/`, `/prefabrik-ev-metrekare-fiyatlari/`, `/prefabrik-ev-maliyet-hesaplama/`, `/arazim-uygun-mu/`, `/prefabrik-ev-fiyat-endeksi/`, rehber yazıları (`/rehber/<slug>/`). Önce `node scripts/instagram/sayfa-metni.cjs <sayfa>` ile sayfanın metnini oku; **seslendirme ve altyazıdaki her rakam sayfada o an görünen rakam olur** (uydurma, meta.json'dan farklı rakam yazma).
+- Hook kalıpları aynen geçerli (şaşırtan kural, tahmin et → cevap sonda, bütçe sorusu, karşılaştırma şoku). Örnekler: "100 m² prefabrik ev kaça çıkar? 28 firmanın 79 modeline baktık", "En ucuz tiny house kaç TL? Sitede sıraladık", "Aynı 3+1 ev: 645 bin mi, 2,2 milyon mu?".
+- Süre 13–18 sn, 3–5 sahne (her sahne ≥ 3 sn), sahne başlığı ≤ 8 kelime (`<br><em>…</em>` ile iki ton). Her sahnede `altyazi` = seslendirme cümlesinin RAKAMLA yazılmış kısa hâli ("En ucuzu 556 bin TL, ortancası 980 bin TL."); seslendirmede sayılar yazıyla. Son sahne altyazısı yorum sorusu + "bağlantı profilde".
+- `ekran.adimlar`: t (sn), `kaydir` (piksel ya da `"metin:…"`), `vurgula` (`"metin:556 bin TL"`; boş metin vurguyu kaldırır), `dokun` (`"metin:3+1"` — filtre/sıralama düğmesi; sayfa değişirse kayıt yeni sayfada sürer). Vurgu, seslendirmede o rakam söylenirken açılır. İlk 3 sn'de sayfa hareketsiz kalmasın (hafif kaydırma ya da vurgu).
+- Örnek ve şema: `scripts/instagram/video/ornek-ekran.json`. uret.sh `ekran` alanlı Reels'i ekran.cjs ile çeker; kontrol kareleri `tmp/kareN/fNNNN.jpg` (saniyede 30 kare; 1., 4., 7., 10., 13. sn karelerine bak).
+
+**Açıklama:** ilk satır hook + ana arama ifadesi; 2–3 kısa satır; tek yorum sorusu; "🔗 Bağlantı profilde: prefabrikteklif.com.tr" (firma: "👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin"); 3–5 hashtag. "48 saat" yazma: teklif süresi **72 saat**.
+
 ## Ana ifadeler (en yüksek hacim)
 
 | İfade | Hacim | KD | İçerik fikri (hook) | Veri / sayfa |
