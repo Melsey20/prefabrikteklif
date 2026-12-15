@@ -13,7 +13,7 @@ const KULLANICI = { 'tok-admin': { uid: 'a1', email: 'info@mitraajans.com', emai
 function kur(o = {}) {
   const db = new FakeDb(); const mails = [];
   const app = createApp({
-    db, FieldValue, Timestamp, FIRMS, MODELS, saat: 48, simdi: zaman.simdi, fetch: o.fetch, kuyruk: o.kuyruk, iletisimKural: o.iletisimKural ?? 0,
+    db, FieldValue, Timestamp, FIRMS, MODELS, saat: 'saat' in o ? o.saat : 48, simdi: zaman.simdi, fetch: o.fetch, kuyruk: o.kuyruk, iletisimKural: o.iletisimKural ?? 0,
     auth: { verifyIdToken: async (t) => { if (!KULLANICI[t]) throw new Error('bad'); return KULLANICI[t]; }, olusan: [], getUserByEmail: async () => { const e = new Error('yok'); e.code = 'auth/user-not-found'; throw e; }, async createUser(x) { this.olusan.push(x); return x; }, generatePasswordResetLink: async (e) => `https://p.firebaseapp.com/__/auth/action?mode=resetPassword&oobCode=KOD123&apiKey=k&continueUrl=x` },
     mail: async (to, subject, html) => { mails.push({ to, subject, html }); },
     ayar: () => ({ site: 'https://www.prefabrikteklif.com.tr', admin: 'info@mitraajans.com', bildirim: o.bildirim || [], yoneticiler: ['info@mitraajans.com'], placesKey: '' }),
@@ -44,6 +44,18 @@ async function davetLink(db, slug) {
   for (const t of tl.reverse()) { const dv = db.v.get(`talepler/${t.id}/davetler/${slug}`); if (dv) return [null, `${t.id}.${t.token}`, `${slug}.${dv.kod}`]; }
   return null;
 }
+
+test('teklif süresi: varsayılan 72 saat, firma e-postası da 72 saat der', async () => {
+  const { db, mails, call } = kur({ saat: undefined });
+  await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', tipler: ['prefabrik'], iller: ['*'], panelEpostalari: ['satis@kardesler.com'], abonelik: { durum: 'aktif' } });
+  const t0 = zaman.simdi();
+  const r = await call('POST', '/api/teklif', { body: TALEP });
+  assert.equal(r.statusCode, 200, JSON.stringify(r.body));
+  const [, t] = db.dump('talepler/').find(([k]) => k.split('/').length === 2);
+  assert.equal(t.sonTarih.toMillis() - t0, 72 * 3600000, 'son teklif zamanı talepten 72 saat sonra');
+  const fm = mails.find((m) => m.to === 'satis@kardesler.com');
+  assert.ok(fm && fm.html.includes('72 saat') && !fm.html.includes('48 saat'), 'firma e-postası 72 saat yazmalı');
+});
 
 test('teklif: talep isimsiz gider, fiyat veren firmaya müşteri bilgisi açılır', async () => {
   const { db, mails, call } = kur();

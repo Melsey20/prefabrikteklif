@@ -59,4 +59,4 @@ Daha fazlası: [Prefabrik ev alırken dikkat edilmesi gereken 12 şey](/rehber/p
 
 ## Teklif alın
 
-Arsanızın ilini, metrekareyi ve oda sayısını yazın; uygun firmalar 48 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=prefabrik). Süreçle uğraşmak istemiyorsanız [süreci biz yönetelim](/teklif-al/?mod=surec).
+Arsanızın ilini, metrekareyi ve oda sayısını yazın; uygun firmalar 72 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=prefabrik). Süreçle uğraşmak istemiyorsanız [süreci biz yönetelim](/teklif-al/?mod=surec).

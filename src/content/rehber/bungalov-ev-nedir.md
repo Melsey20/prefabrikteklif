@@ -42,4 +42,4 @@ Bungalovun "küçük" olması izin gerektirmediği anlamına gelmez. Zemine sabi
 
 Güncel modeller ve fiyatlar için: [Bungalov ev fiyatları](/bungalov-fiyatlari/) · [Bahçe evi ve bağ evi fiyatları](/bahce-evi-fiyatlari/). Fiyatı en çok metrekare, ahşap türü ve kalınlığı, yalıtım ve iç bitiş belirler.
 
-Arsanızın ilini ve istediğiniz büyüklüğü yazın, uygun firmalar 48 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=bungalov).
+Arsanızın ilini ve istediğiniz büyüklüğü yazın, uygun firmalar 72 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=bungalov).

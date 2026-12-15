@@ -57,4 +57,4 @@ Hangi kalemlerin fiyata dahil olduğunu kıyaslamak için [prefabrik ev fiyatın
 
 ## Kendi planınıza teklif alın
 
-Oda sayısını, metrekareyi ve istediğiniz iç bitiş seviyesini yazın; uygun firmalar 48 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=prefabrik).
+Oda sayısını, metrekareyi ve istediğiniz iç bitiş seviyesini yazın; uygun firmalar 72 saat içinde fiyat versin: [Ücretsiz teklif al](/teklif-al/?tip=prefabrik).

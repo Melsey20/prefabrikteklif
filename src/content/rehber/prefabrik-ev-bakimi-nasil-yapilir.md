@@ -116,4 +116,4 @@ Kasım 2026 itibarıyla listemizdeki fiyatı yayımlanmış 239 prefabrik ev mod
 
 ## Teklif alın
 
-Bakımı kolay, garantisi net bir prefabrik ev arıyorsanız firmalardan malzeme, garanti ve bakım koşullarını içeren yazılı teklif isteyin. [Ücretsiz teklif formunu](/teklif-al/) doldurun, size uygun firmalar 48 saat içinde dönsün; bütçenize ve kullanım amacınıza uyan modelleri görmek için [Hangi evi arıyorsunuz?](/evini-bul/) sihirbazını da kullanabilirsiniz.
+Bakımı kolay, garantisi net bir prefabrik ev arıyorsanız firmalardan malzeme, garanti ve bakım koşullarını içeren yazılı teklif isteyin. [Ücretsiz teklif formunu](/teklif-al/) doldurun, size uygun firmalar 72 saat içinde dönsün; bütçenize ve kullanım amacınıza uyan modelleri görmek için [Hangi evi arıyorsunuz?](/evini-bul/) sihirbazını da kullanabilirsiniz.

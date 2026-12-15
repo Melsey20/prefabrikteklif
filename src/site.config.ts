@@ -3,7 +3,7 @@ export const SITE = {
   ad: 'PrefabrikTeklif',
   alanAdi: 'prefabrikteklif.com.tr',
   url: 'https://www.prefabrikteklif.com.tr',
-  slogan: 'Prefabrik, tiny house ve modüler ev fiyatlarını kıyasla, 48 saatte teklif al',
+  slogan: 'Prefabrik, tiny house ve modüler ev fiyatlarını kıyasla, 72 saatte teklif al',
   // Aşağıdakileri doldurun (KVKK ve iletişim sayfalarında kullanılır):
   sirketUnvani: 'Mitra Grup',
   adres: 'Karakavak Mah. Güngör Cad. No:27K, Yeşilyurt / Malatya',

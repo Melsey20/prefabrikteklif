@@ -95,4 +95,4 @@ Güncel modeller için [tiny house fiyatları](/tiny-house-fiyatlari/) ve [teker
 
 ## Teklif alın
 
-Kışın da rahat kullanacağınız bir tiny house arıyorsanız, firmalardan yalıtım ve ısıtma ayrıntılarını içeren teklif isteyin. [Ücretsiz teklif formunu](/teklif-al/) doldurun, size uygun firmalar 48 saat içinde dönsün; bütçenize uyan modelleri görmek için [Hangi evi arıyorsunuz?](/evini-bul/?tip=tiny%20house) sihirbazını da kullanabilirsiniz.
+Kışın da rahat kullanacağınız bir tiny house arıyorsanız, firmalardan yalıtım ve ısıtma ayrıntılarını içeren teklif isteyin. [Ücretsiz teklif formunu](/teklif-al/) doldurun, size uygun firmalar 72 saat içinde dönsün; bütçenize uyan modelleri görmek için [Hangi evi arıyorsunuz?](/evini-bul/?tip=tiny%20house) sihirbazını da kullanabilirsiniz.

@@ -62,4 +62,4 @@ Yardım onaylansa da evin kendisini doğru seçmek size kalıyor. Teklif alırke
 
 ## Teklif alın
 
-Arsanızın bulunduğu ili ve istediğiniz metrekareyi yazın; size uygun firmalar 48 saat içinde fiyat versin. [Ücretsiz teklif alın](/teklif-al/?tip=prefabrik).
+Arsanızın bulunduğu ili ve istediğiniz metrekareyi yazın; size uygun firmalar 72 saat içinde fiyat versin. [Ücretsiz teklif alın](/teklif-al/?tip=prefabrik).

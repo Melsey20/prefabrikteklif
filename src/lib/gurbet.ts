@@ -38,7 +38,7 @@ export const ULKELER: Ulke[] = [
     tip: 'prefabrik', vurgu: tekKat, vurguBaslik: 'Köy evi ve memleket evi için uygun tek katlı modeller',
     giris: 'Almanya’daki Türklerin en çok aradığı şey memlekette, kendi arsasına, izin döneminde hazır olacak bir ev. Prefabrik ve çelik evler bunun için en hızlı yol: ev fabrikada üretilir, arsaya birkaç haftada kurulur. Aşağıda Türkiye’deki üreticilerin güncel fiyatlarını karşılaştırabilir, tek formla teklif alabilir ya da tüm süreci uzaktan bize bırakabilirsiniz.',
     ozel: [
-      { b: 'Uzaktan karar verin', t: 'Modelleri fiyat, m², oda sayısı ve neyin dahil olduğuna göre buradan karşılaştırın; teklifler 48 saat içinde e-postanıza ve hesabınıza gelir.' },
+      { b: 'Uzaktan karar verin', t: 'Modelleri fiyat, m², oda sayısı ve neyin dahil olduğuna göre buradan karşılaştırın; teklifler 72 saat içinde e-postanıza ve hesabınıza gelir.' },
       { b: 'Ödeme aşamalara bölünsün', t: 'Euro hesabınızdan firmaya doğrudan ödersiniz. Üretim, nakliye, montaj ve teslime bölünmüş ödeme planını sözleşmeye yazdırın.' },
       { b: 'İzin dönemini kaçırmayın', t: 'Yaz izninde anahtarı almak için siparişi kış aylarında verin; ruhsat ve zemin betonu süresini hesaba katın.' },
     ],
@@ -50,7 +50,7 @@ export const ULKELER: Ulke[] = [
   {
     slug: 'fransadan-turkiyeye-prefabrik-ev', ulke: 'Fransa', den: 'Fransa’dan', da: 'Fransa’da', hreflang: 'tr-FR', para: 'Euro',
     title: 'Fransa’dan Türkiye’ye Prefabrik Ev | Fiyat ve Teklif', h1: 'Fransa’dan Türkiye’ye prefabrik ev: görmeden güvenle alın',
-    desc: 'Fransa’dan Türkiye’deki arsanıza prefabrik veya çelik ev mi? Firmaları tek formda karşılaştırın, 48 saatte teklif alın; kurulumu ekibimiz takip etsin.',
+    desc: 'Fransa’dan Türkiye’deki arsanıza prefabrik veya çelik ev mi? Firmaları tek formda karşılaştırın, 72 saatte teklif alın; kurulumu ekibimiz takip etsin.',
     tip: 'celik', vurgu: (m) => (m.tip === 'celik' || m.tip === 'konteyner') && !!m.fiyat, vurguBaslik: 'Çelik ve konteyner evlerde öne çıkan modeller',
     giris: 'Fransa’da yaşayıp Türkiye’de ev yaptırmak isteyenlerin en büyük kaygısı, evi görmeden para göndermek. Bu yüzden sitemizde her fiyatın kaynağı ve kontrol tarihi yazar, üye firmalar vergi levhasıyla doğrulanır. Çelik ve konteyner evler deprem dayanımı ve hızlı kurulumu nedeniyle yurt dışından sipariş verenlerin sık seçtiği tipler.',
     ozel: [
