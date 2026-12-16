@@ -1,0 +1,52 @@
+{
+ "tarih": "2026-12-16",
+ "slot": "aksam",
+ "saat": "19:00",
+ "tasarimlar": [],
+ "reels": [
+  {
+   "sure": 15.0,
+   "seslendirme": "Tiny house üç yüz otuz bin mi, iki milyon iki yüz bin mi? On dört firmanın yetmiş yedi modeline baktık; ortancası bir milyon yüz elli bin. Ama nakliye fiyata dahil olan model yalnızca yüzde yirmi bir. Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde.",
+   "sahneler": [
+    {
+     "t": 0,
+     "baslik": "Tiny house<br><em>330 bin mi, 2,2 milyon mu?</em>",
+     "altyazi": "Tiny house: 330 bin mi, 2,2 milyon mu?"
+    },
+    {
+     "t": 3.6,
+     "baslik": "77 modelin ortancası<br><em>1,15 milyon TL</em>",
+     "altyazi": "14 firmanın 77 modeli: ortancası 1,15 milyon TL."
+    },
+    {
+     "t": 8.0,
+     "baslik": "Nakliye dahil olan<br><em>yalnız %21</em>",
+     "altyazi": "Nakliye fiyata dahil olan model: yalnız %21."
+    },
+    {
+     "t": 11.6,
+     "baslik": "Bütçeniz<br><em>ne kadar?</em>",
+     "altyazi": "Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde."
+    }
+   ],
+   "ekran": {
+    "sayfa": "/tiny-house-fiyatlari/",
+    "adimlar": [
+     {"t": 0, "kaydir": 0},
+     {"t": 0.2, "kaydir": "metin:Firma / model", "sure": 1.0},
+     {"t": 1.0, "vurgula": "metin:330 bin TL"},
+     {"t": 2.2, "vurgula": "metin:2,2 milyon TL"},
+     {"t": 3.6, "vurgula": "metin:14 / 77"},
+     {"t": 5.6, "vurgula": "metin:1,15 milyon TL"},
+     {"t": 7.6, "vurgula": ""},
+     {"t": 7.7, "kaydir": "metin:Fiyatlara neler dahil?", "sure": 1.3},
+     {"t": 9.2, "vurgula": "metin:%21 Nakliye dahil"},
+     {"t": 11.4, "vurgula": ""},
+     {"t": 11.5, "kaydir": "metin:Modeller ve fiyatlar", "sure": 1.4},
+     {"t": 13.2, "kaydir": "metin:21 m² 1+1 Dış DKP", "sure": 1.2}
+    ]
+   },
+   "aciklama": "Tiny house fiyatları 2026: 330 bin mi, 2,2 milyon mu? 77 modeli sıraladık 👇\n\nSitemizde 14 firmanın 77 tiny house modeli ucuzdan pahalıya listeli: en ucuzu 330.000 TL + KDV, ortanca fiyat 1,15 milyon TL. Fiyatlı modellerin yalnızca %21'inde nakliye fiyata dahil; teklifte yazılı sorun.\n\nPrefabrikTeklif tiny house fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhousefiyatları #tinyhousetürkiye #prefabrikev"
+  }
+ ]
+}
