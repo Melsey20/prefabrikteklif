@@ -42,12 +42,12 @@
             "sure": 1.0
           },
           {
-            "t": 0.6,
-            "vurgula": "metin:330 bin TL"
+            "t": 1.3,
+            "vurgula": "strong:has-text('330 bin TL')"
           },
           {
             "t": 2.2,
-            "vurgula": "metin:2,2 milyon TL"
+            "vurgula": "strong:has-text('2,2 milyon TL')"
           },
           {
             "t": 4.42,
@@ -55,7 +55,7 @@
           },
           {
             "t": 7.48,
-            "vurgula": "metin:1,15 milyon TL"
+            "vurgula": "strong:has-text('1,15 milyon TL')"
           },
           {
             "t": 9.7,
@@ -63,12 +63,17 @@
           },
           {
             "t": 9.82,
-            "kaydir": "metin:Fiyatlara neler dahil?",
-            "sure": 1.3
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 1.0
           },
           {
-            "t": 11.2,
-            "vurgula": "metin:%21 Nakliye dahil"
+            "t": 10.9,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 0.3
+          },
+          {
+            "t": 11.3,
+            "vurgula": "li:has-text('%21 Nakliye dahil')"
           },
           {
             "t": 14.0,
