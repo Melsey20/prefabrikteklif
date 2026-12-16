@@ -5,7 +5,7 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 15.0,
+      "sure": 18.0,
       "seslendirme": "Tiny house üç yüz otuz bin mi, iki milyon iki yüz bin mi? On dört firmanın yetmiş yedi modeline baktık; ortancası bir milyon yüz elli bin. Ama nakliye fiyata dahil olan model yalnızca yüzde yirmi bir. Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
         {
@@ -14,17 +14,17 @@
           "altyazi": "Tiny house: 330 bin mi, 2,2 milyon mu?"
         },
         {
-          "t": 3.6,
+          "t": 4.42,
           "baslik": "77 modelin ortancası<br><em>1,15 milyon TL</em>",
           "altyazi": "14 firmanın 77 modeli: ortancası 1,15 milyon TL."
         },
         {
-          "t": 8.0,
+          "t": 9.82,
           "baslik": "Nakliye dahil olan<br><em>yalnız %21</em>",
           "altyazi": "Nakliye fiyata dahil olan model: yalnız %21."
         },
         {
-          "t": 11.6,
+          "t": 14.24,
           "baslik": "Bütçeniz<br><em>ne kadar?</em>",
           "altyazi": "Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde."
         }
@@ -42,7 +42,7 @@
             "sure": 1.0
           },
           {
-            "t": 1.0,
+            "t": 0.6,
             "vurgula": "metin:330 bin TL"
           },
           {
@@ -50,37 +50,37 @@
             "vurgula": "metin:2,2 milyon TL"
           },
           {
-            "t": 3.6,
+            "t": 4.42,
             "vurgula": "metin:14 / 77"
           },
           {
-            "t": 5.6,
+            "t": 7.48,
             "vurgula": "metin:1,15 milyon TL"
           },
           {
-            "t": 7.6,
+            "t": 9.7,
             "vurgula": ""
           },
           {
-            "t": 7.7,
+            "t": 9.82,
             "kaydir": "metin:Fiyatlara neler dahil?",
             "sure": 1.3
           },
           {
-            "t": 9.2,
+            "t": 11.2,
             "vurgula": "metin:%21 Nakliye dahil"
           },
           {
-            "t": 11.4,
+            "t": 14.0,
             "vurgula": ""
           },
           {
-            "t": 11.5,
+            "t": 14.24,
             "kaydir": "metin:Modeller ve fiyatlar",
             "sure": 1.4
           },
           {
-            "t": 13.2,
+            "t": 16.0,
             "kaydir": "metin:21 m² 1+1 Dış DKP",
             "sure": 1.2
           }
