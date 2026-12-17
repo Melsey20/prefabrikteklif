@@ -60,10 +60,20 @@
           {
             "t": 9.68,
             "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
-            "sure": 1.0
+            "sure": 0.9
           },
           {
-            "t": 10.9,
+            "t": 10.65,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 0.3
+          },
+          {
+            "t": 11.05,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 0.15
+          },
+          {
+            "t": 11.3,
             "vurgula": "li:has-text('%14 Anahtar teslim')"
           },
           {
