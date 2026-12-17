@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 16.12.2026 18:58
+# Instagram istatistik raporu — 17.12.2026 14:41
 
-Hesap: @prefabrik.teklif · takipçi **2.866** · gönderi 225 · son 30 günün 94 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **2.914** · gönderi 226 · son 30 günün 92 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,7 +9,8 @@ Hesap: @prefabrik.teklif · takipçi **2.866** · gönderi 225 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 15.12 10:00 | Karusel | ev arayan | [500 bin TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg9cUt6DzTo/) | — | — | — | — | — | 0 | 0 | — | — |
+| 16.12 19:00 | Reels | ev arayan | [Tiny house fiyatları 2026: 330 bin mi, 2,2 milyon mu? 77 mod](https://www.instagram.com/reel/DhA-4cOhKAg/) | — | — | — | — | — | 1 | 0 | — | — |
+| 15.12 10:00 | Karusel | ev arayan | [500 bin TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg9cUt6DzTo/) | — | — | — | — | — | 1 | 0 | — | — |
 | 14.12 19:40 | Reels | firma | [Konteyner ev mi üretiyorsunuz?](https://www.instagram.com/reel/Dg753zePM1Y/) | — | — | — | — | — | 1 | 0 | — | — |
 | 14.12 19:20 | Reels | ev arayan | [Tiny house neden hep dar?](https://www.instagram.com/reel/Dg73lHEwoUo/) | — | — | — | — | — | 0 | 0 | — | — |
 | 14.12 19:00 | Tekli | firma | [Talep geldi. Fiyatınız hazır mı?](https://www.instagram.com/p/Dg71SLgj0Er/) | — | — | — | — | — | 3 | 0 | — | — |
@@ -19,7 +20,7 @@ Hesap: @prefabrik.teklif · takipçi **2.866** · gönderi 225 · son 30 günün
 | 13.12 10:00 | Karusel | ev arayan | [1,5 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg4SuU0iWy0/) | — | — | — | — | — | 3 | 0 | — | — |
 | 12.12 19:20 | Reels | ev arayan | [Tiny house'ta soba yakılır mı?](https://www.instagram.com/reel/Dg2t_TIupZl/) | — | — | — | — | — | 0 | 0 | — | — |
 | 12.12 19:00 | Karusel | firma | [Tiny house üreticileri, ilk ay bizden.](https://www.instagram.com/p/Dg2rt3mjN5G/) | — | — | — | — | — | 0 | 0 | — | — |
-| 12.12 10:00 | Karusel | ev arayan | [Prefabrik evi en çok ne yıpratır?](https://www.instagram.com/p/Dg1t7tFjw_j/) | — | — | — | — | — | 0 | 0 | — | — |
+| 12.12 10:00 | Karusel | ev arayan | [Prefabrik evi en çok ne yıpratır?](https://www.instagram.com/p/Dg1t7tFjw_j/) | — | — | — | — | — | 1 | 0 | — | — |
 | 11.12 19:20 | Reels | ev arayan | [25 m² tiny house kaça çıkar?](https://www.instagram.com/reel/Dg0JMeGtuc6/) | — | — | — | — | — | 0 | 0 | — | — |
 | 11.12 19:00 | Karusel | ev arayan | [Bungalov mu, konteyner mi? 40 m²'de 416 bin fark.](https://www.instagram.com/p/Dg0G8YImibr/) | — | — | — | — | — | 0 | 0 | — | — |
 | 11.12 10:00 | Karusel | ev arayan | [En ucuz ev kaç TL'den başlıyor?](https://www.instagram.com/p/DgzJIeJD8Vp/) | — | — | — | — | — | 1 | 0 | — | — |
@@ -100,9 +101,6 @@ Hesap: @prefabrik.teklif · takipçi **2.866** · gönderi 225 · son 30 günün
 | 18.11 10:00 | Karusel | ev arayan | [Çelik konstrüksiyon ev almadan önce sorun.](https://www.instagram.com/p/Df3627dHO7u/) | — | — | — | — | — | 0 | 0 | — | — |
 | 17.11 19:20 | Reels | ev arayan | [Hobi bahçesine ev konur mu?](https://www.instagram.com/reel/Df2WHcBF3th/) | — | — | — | — | — | 0 | 0 | — | — |
 | 17.11 19:00 | Karusel | ev arayan | [İskânsız eve elektrik bağlanmaz.](https://www.instagram.com/p/Df2T2t5l4MY/) | — | — | — | — | — | 0 | 0 | — | — |
-| 17.11 10:00 | Karusel | ev arayan | [2 katlı prefabrik ev kaça çıkar?](https://www.instagram.com/p/Df1WDuHjXPV/) | — | — | — | — | — | 4 | 0 | — | — |
-| 16.11 19:20 | Reels | ev arayan | [Çelik ev mi, prefabrik mi?](https://www.instagram.com/reel/DfzxVulir71/) | — | — | — | — | — | 3 | 0 | — | — |
-| 16.11 19:00 | Tekli | ev arayan | [Her ay 150 binden fazla prefabrik ev araması.](https://www.instagram.com/p/DfzvBtkD3Rd/) | — | — | — | — | — | 0 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
