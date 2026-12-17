@@ -103,11 +103,17 @@
   ],
   "yayin": {
     "hesap": "17841474767654199",
-    "durum": "yayın bekliyor",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
     "medya": {
       "reels": [
         "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ddc36e31-722a-49a8-a2d2-28f25b0ba67a.mp4"
       ]
+    },
+    "yayinlanan": {
+      "reels-1": {
+        "id": "17913664458570723",
+        "zaman": "2026-12-17 19:01"
+      }
     }
   }
 }
