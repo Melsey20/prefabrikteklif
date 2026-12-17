@@ -8,29 +8,91 @@
       "sure": 16.0,
       "seslendirme": "Üç artı bir prefabrik ev kaça çıkar? Tahmin edin. Yetmiş altı modelde en ucuzu dört yüz doksan beş bin, ortancası dokuz yüz seksen bin lira. Ama anahtar teslim olan model yalnızca yüzde on dört. Tahmininiz neydi? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
-        {"t": 0, "baslik": "3+1 prefabrik ev<br><em>kaça çıkar?</em>", "altyazi": "3+1 prefabrik ev kaça çıkar? Tahmin edin."},
-        {"t": 3.2, "baslik": "En ucuzu 495 bin<br><em>ortancası 980 bin TL</em>", "altyazi": "76 modelde en ucuzu 495 bin, ortancası 980 bin TL."},
-        {"t": 8.6, "baslik": "Anahtar teslim olan<br><em>yalnız %14</em>", "altyazi": "Ama anahtar teslim olan model yalnız %14."},
-        {"t": 12.0, "baslik": "Tahmininiz<br><em>neydi?</em>", "altyazi": "Tahmininiz neydi? Yoruma yazın, bağlantı profilde."}
+        {
+          "t": 0,
+          "baslik": "3+1 prefabrik ev<br><em>kaça çıkar?</em>",
+          "altyazi": "3+1 prefabrik ev kaça çıkar? Tahmin edin."
+        },
+        {
+          "t": 3.2,
+          "baslik": "En ucuzu 495 bin<br><em>ortancası 980 bin TL</em>",
+          "altyazi": "76 modelde en ucuzu 495 bin, ortancası 980 bin TL."
+        },
+        {
+          "t": 8.6,
+          "baslik": "Anahtar teslim olan<br><em>yalnız %14</em>",
+          "altyazi": "Ama anahtar teslim olan model yalnız %14."
+        },
+        {
+          "t": 12.0,
+          "baslik": "Tahmininiz<br><em>neydi?</em>",
+          "altyazi": "Tahmininiz neydi? Yoruma yazın, bağlantı profilde."
+        }
       ],
       "ekran": {
         "sayfa": "/prefabrik-ev-fiyatlari/3-1/",
         "adimlar": [
-          {"t": 0, "kaydir": 0},
-          {"t": 0.2, "kaydir": "metin:Firma / model", "sure": 1.0},
-          {"t": 1.4, "vurgula": "metin:23 / 76"},
-          {"t": 3.2, "vurgula": "metin:23 / 76"},
-          {"t": 4.6, "vurgula": "strong:has-text('495 bin TL')"},
-          {"t": 6.4, "vurgula": "strong:has-text('980 bin TL')"},
-          {"t": 8.4, "vurgula": ""},
-          {"t": 8.6, "kaydir": "h2:has-text('Fiyatlara neler dahil?')", "sure": 1.0},
-          {"t": 9.8, "vurgula": "li:has-text('%14 Anahtar teslim')"},
-          {"t": 11.8, "vurgula": ""},
-          {"t": 12.0, "kaydir": "metin:Modeller ve fiyatlar", "sure": 1.4},
-          {"t": 13.8, "kaydir": "metin:69 m² 3+1 Kampanyalı Prefabrik", "sure": 1.2}
+          {
+            "t": 0,
+            "kaydir": 0
+          },
+          {
+            "t": 0.2,
+            "kaydir": "metin:Firma / model",
+            "sure": 1.0
+          },
+          {
+            "t": 1.4,
+            "vurgula": "metin:23 / 76"
+          },
+          {
+            "t": 3.2,
+            "vurgula": "metin:23 / 76"
+          },
+          {
+            "t": 4.6,
+            "vurgula": "strong:has-text('495 bin TL')"
+          },
+          {
+            "t": 6.4,
+            "vurgula": "strong:has-text('980 bin TL')"
+          },
+          {
+            "t": 8.4,
+            "vurgula": ""
+          },
+          {
+            "t": 8.6,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 1.0
+          },
+          {
+            "t": 9.8,
+            "vurgula": "li:has-text('%14 Anahtar teslim')"
+          },
+          {
+            "t": 11.8,
+            "vurgula": ""
+          },
+          {
+            "t": 12.0,
+            "kaydir": "metin:Modeller ve fiyatlar",
+            "sure": 1.4
+          },
+          {
+            "t": 13.8,
+            "kaydir": "metin:69 m² 3+1 Kampanyalı Prefabrik",
+            "sure": 1.2
+          }
         ]
       },
-      "aciklama": "3+1 prefabrik ev fiyatları 2026: kaça çıkar? Tahmin edin, cevap videoda 👇\n\nSitemizde 23 firmanın 76 adet 3+1 prefabrik ev modeli ucuzdan pahalıya listeli: en ucuzu 495 bin TL, ortanca fiyat 980 bin TL. Fiyatlı modellerin yalnızca %14'ü anahtar teslim; teklifte neyin dahil olduğunu yazılı sorun.\n\nPrefabrikTeklif 3+1 prefabrik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Tahmininiz neydi?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #prefabrikevmodelleri #3artı1ev"
+      "aciklama": "3+1 prefabrik ev fiyatları 2026: kaça çıkar? Tahmin edin, cevap videoda 👇\n\nSitemizde 23 firmanın 76 adet 3+1 prefabrik ev modeli ucuzdan pahalıya listeli: en ucuzu 495 bin TL, ortanca fiyat 980 bin TL. Fiyatlı modellerin yalnızca %14'ü anahtar teslim; teklifte neyin dahil olduğunu yazılı sorun.\n\nPrefabrikTeklif 3+1 prefabrik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Tahmininiz neydi?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #prefabrikevmodelleri #3artı1ev",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-17-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
