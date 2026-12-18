@@ -1,0 +1,56 @@
+{
+  "tarih": "2026-12-18",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [],
+  "reels": [
+    {
+      "sure": 16.5,
+      "seslendirme": "Tarlaya kaç metrekare ev yapılır? Tahmin edin. İzin için en az beş bin metrekare arazi ve resmi yol aranıyor. Haberlere göre bağ evi en fazla otuz metrekare olabiliyor. Tarlanız kaç metrekare? Yoruma yazın, bağlantı profilde.",
+      "sahneler": [
+        {
+          "t": 0,
+          "baslik": "Tarlaya kaç m² ev<br><em>yapılır? Tahmin edin.</em>",
+          "altyazi": "Tarlaya kaç m² ev yapılır? Tahmin edin."
+        },
+        {
+          "t": 3.4,
+          "baslik": "Şart: en az<br><em>5.000 m² ve resmi yol</em>",
+          "altyazi": "İzin için en az 5.000 m² arazi ve resmi yol aranıyor."
+        },
+        {
+          "t": 8.2,
+          "baslik": "Haberlere göre<br><em>en fazla 30 m²</em>",
+          "altyazi": "Haberlere göre bağ evi en fazla 30 m² olabiliyor."
+        },
+        {
+          "t": 12.2,
+          "baslik": "Tarlanız<br><em>kaç m²?</em>",
+          "altyazi": "Tarlanız kaç m²? Yoruma yazın, bağlantı profilde."
+        }
+      ],
+      "ekran": {
+        "sayfa": "/arazim-uygun-mu/",
+        "etiket": "prefabrikteklif.com.tr · Arazim uygun mu?",
+        "adimlar": [
+          {"t": 0, "kaydir": 0},
+          {"t": 0.3, "kaydir": "label.opt:has(input[value=tarla])", "sure": 0.9},
+          {"t": 1.4, "dokun": "label.opt:has(input[value=tarla])"},
+          {"t": 2.4, "dokun": "label.opt:has(input[value=sabit])"},
+          {"t": 3.4, "kaydir": "label.opt:has(input[value=buyuk])", "sure": 0.8},
+          {"t": 4.4, "dokun": "label.opt:has(input[value=buyuk])"},
+          {"t": 4.9, "vurgula": "label.opt:has(input[value=buyuk])"},
+          {"t": 6.3, "vurgula": "label.opt:has(input[value=var])"},
+          {"t": 6.5, "dokun": "label.opt:has(input[value=var])"},
+          {"t": 7.4, "vurgula": ""},
+          {"t": 7.5, "dokun": "#arazi button[type=submit]"},
+          {"t": 9.4, "vurgula": "#sonuc li:first-child"},
+          {"t": 12.0, "vurgula": ""},
+          {"t": 12.2, "kaydir": "#sonuc a.btn", "sure": 1.0},
+          {"t": 13.4, "vurgula": "#sonuc a.btn"}
+        ]
+      },
+      "aciklama": "Tarlaya ev yapılır mı, kaç m² olur? Tahmin edin, cevap videoda 👇\n\nArazim uygun mu? aracımızda 4 soruyu cevaplayın; arazinize hangi ev tipinin ve hangi izin yolunun uyduğunu görün. Haberlere göre bağ evi için en az 5 dönüm arazi ve en fazla 30 m² yapı şartı var; başvurudan önce il tarım ve orman müdürlüğünden teyit edin.\n\nPrefabrikTeklif prefabrik, tiny house ve bungalov fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Tarlanız kaç m²?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bağevi #tarlayaevyapılırmı #hobibahçesi #prefabrikev #tinyhouse"
+    }
+  ]
+}
