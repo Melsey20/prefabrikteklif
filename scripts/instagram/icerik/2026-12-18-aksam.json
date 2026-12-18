@@ -80,6 +80,11 @@
             "dokun": "#arazi button[type=submit]"
           },
           {
+            "t": 8.4,
+            "kaydir": "#sonuc li:first-child",
+            "sure": 0.8
+          },
+          {
             "t": 9.5,
             "vurgula": "#sonuc li:first-child"
           },
