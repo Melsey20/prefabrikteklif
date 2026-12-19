@@ -8,35 +8,112 @@
       "sure": 17.0,
       "seslendirme": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin. Talepler il, metrekare ve bütçesiyle, yalnız hizmet verdiğiniz illerden gelir. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi ev tipini üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
       "sahneler": [
-        {"t": 0, "baslik": "Çelik ev mi<br><em>üretiyorsunuz?</em>", "altyazi": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin."},
-        {"t": 3.4, "baslik": "İl, m², bütçe:<br><em>panelinize düşer</em>", "altyazi": "Talepler il, m² ve bütçesiyle, yalnız hizmet verdiğiniz illerden gelir."},
-        {"t": 8.4, "baslik": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>", "altyazi": "Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz."},
-        {"t": 12.0, "baslik": "Hangi ev tipini<br><em>üretiyorsunuz?</em>", "altyazi": "Hangi ev tipini üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."}
+        {
+          "t": 0,
+          "baslik": "Çelik ev mi<br><em>üretiyorsunuz?</em>",
+          "altyazi": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin."
+        },
+        {
+          "t": 3.4,
+          "baslik": "İl, m², bütçe:<br><em>panelinize düşer</em>",
+          "altyazi": "Talepler il, m² ve bütçesiyle, yalnız hizmet verdiğiniz illerden gelir."
+        },
+        {
+          "t": 8.4,
+          "baslik": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>",
+          "altyazi": "Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz."
+        },
+        {
+          "t": 12.0,
+          "baslik": "Hangi ev tipini<br><em>üretiyorsunuz?</em>",
+          "altyazi": "Hangi ev tipini üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
+        }
       ],
       "ekran": {
         "sayfa": "/firmalar-icin/",
         "etiket": "prefabrikteklif.com.tr · Firmalar için",
-        "gizle": ["metin:499 TL"],
+        "gizle": [
+          "metin:499 TL"
+        ],
         "adimlar": [
-          {"t": 0, "kaydir": 0},
-          {"t": 0.3, "kaydir": 120, "sure": 1.2},
-          {"t": 1.0, "vurgula": "h1"},
-          {"t": 3.4, "vurgula": "metin:ili, metrekaresi"},
-          {"t": 5.8, "vurgula": ""},
-          {"t": 5.9, "kaydir": "metin:Sadece ürettiğiniz tiplere", "sure": 1.0},
-          {"t": 7.0, "vurgula": "metin:Sadece ürettiğiniz tiplere"},
-          {"t": 8.3, "vurgula": ""},
-          {"t": 8.4, "kaydir": "metin:Vergi levhası kontrol edilmiş", "sure": 0.9},
-          {"t": 9.4, "vurgula": "metin:Vergi levhası kontrol edilmiş"},
-          {"t": 10.6, "vurgula": ""},
-          {"t": 10.7, "kaydir": "metin:İlk 50 firmaya 1 ay ücretsiz", "sure": 0.9},
-          {"t": 11.0, "vurgula": "metin:İlk 50 firmaya 1 ay ücretsiz"},
-          {"t": 12.0, "vurgula": ""},
-          {"t": 12.1, "kaydir": "a.btn-w", "sure": 0.8},
-          {"t": 13.0, "vurgula": "a.btn-w"}
+          {
+            "t": 0,
+            "kaydir": 0
+          },
+          {
+            "t": 0.3,
+            "kaydir": 120,
+            "sure": 1.2
+          },
+          {
+            "t": 1.0,
+            "vurgula": "h1"
+          },
+          {
+            "t": 3.4,
+            "vurgula": "metin:ili, metrekaresi"
+          },
+          {
+            "t": 5.8,
+            "vurgula": ""
+          },
+          {
+            "t": 5.9,
+            "kaydir": "metin:Sadece ürettiğiniz tiplere",
+            "sure": 1.0
+          },
+          {
+            "t": 7.0,
+            "vurgula": "metin:Sadece ürettiğiniz tiplere"
+          },
+          {
+            "t": 8.3,
+            "vurgula": ""
+          },
+          {
+            "t": 8.4,
+            "kaydir": "metin:Vergi levhası kontrol edilmiş",
+            "sure": 0.9
+          },
+          {
+            "t": 9.4,
+            "vurgula": "metin:Vergi levhası kontrol edilmiş"
+          },
+          {
+            "t": 10.6,
+            "vurgula": ""
+          },
+          {
+            "t": 10.7,
+            "kaydir": "metin:İlk 50 firmaya 1 ay ücretsiz",
+            "sure": 0.9
+          },
+          {
+            "t": 11.0,
+            "vurgula": "metin:İlk 50 firmaya 1 ay ücretsiz"
+          },
+          {
+            "t": 12.0,
+            "vurgula": ""
+          },
+          {
+            "t": 12.1,
+            "kaydir": "a.btn-w",
+            "sure": 0.8
+          },
+          {
+            "t": 13.0,
+            "vurgula": "a.btn-w"
+          }
         ]
       },
-      "aciklama": "Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalepler il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Vergi levhanız yeter, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi ev tipini üretiyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #çelikev #konteynerev #tinyhouse #prefabrikevüreticileri"
+      "aciklama": "Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalepler il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Vergi levhanız yeter, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi ev tipini üretiyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #çelikev #konteynerev #tinyhouse #prefabrikevüreticileri",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-19-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
