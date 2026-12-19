@@ -8,6 +8,7 @@
 //   "sure": 15.2
 // kaydir: piksel ya da "metin:…"/CSS seçici (öğe ekranın üst üçte birine gelir). vurgula: öğenin çevresine yeşil
 // çerçeve (sonraki vurgulamaya kadar). dokun: parmak izi halkası + tıklama (sayfa değişirse yenisi yüklenir).
+// ekran.gizle: ["metin:aylık 499 TL", "css-seçici"] — bu metni içeren en içteki öğe kayıtta gizlenir.
 // Ortam: EKRAN_URL (varsayılan https://www.prefabrikteklif.com.tr), FPS (varsayılan 30).
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -56,14 +57,22 @@ async function bul(p, hedef) {
 async function sayfaHazirla(p) {
   await p.waitForLoadState('networkidle').catch(() => {});
   await p.addStyleTag({ content: katman });
-  await p.evaluate(() => {
+  await p.evaluate((gizle) => {
     // çerez bandı, kampanya şeridi ve sabit alt düğmeler kayıtta görünmesin
     document.querySelectorAll('[data-consent]').forEach((b) => { const k = b.closest('div[class], section, aside'); (k?.parentElement || k)?.classList.add('igk-gizle'); });
     [...document.querySelectorAll('body *')].filter((e) => /ilk 50 firmaya/i.test(e.textContent || '') && e.children.length < 6 && e.getBoundingClientRect().top < 80)
       .forEach((e) => (e.closest('div,aside,section') || e).classList.add('igk-gizle'));
+    // ekran.gizle: kayıtta görünmemesi gereken metinler (ör. firma sayfasındaki üyelik ücreti — Yusuf Bey: ücret hiçbir yerde geçmez)
+    for (const g of gizle) {
+      if (g.startsWith('metin:')) {
+        const m = g.slice(6);
+        [...document.querySelectorAll('body *')].filter((e) => (e.textContent || '').includes(m) && ![...e.children].some((c) => (c.textContent || '').includes(m)))
+          .forEach((e) => e.classList.add('igk-gizle'));
+      } else document.querySelectorAll(g).forEach((e) => e.classList.add('igk-gizle'));
+    }
     for (const id of ['igk-ust', 'igk-alt', 'igk-parmak']) { const e = document.createElement('div'); e.id = id; document.body.appendChild(e); }
     const v = document.createElement('div'); v.id = 'igk-ver'; v.style.display = 'none'; document.body.appendChild(v);
-  });
+  }, (reels.ekran.gizle || []).map(String));
   await p.evaluate(() => document.fonts.ready);
 }
 
