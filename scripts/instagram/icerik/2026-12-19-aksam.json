@@ -5,7 +5,7 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 17.6,
+      "sure": 18.6,
       "seslendirme": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin. Talepler yalnız hizmet verdiğiniz illerden gelir. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi evi üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
       "sahneler": [
         {
@@ -14,17 +14,17 @@
           "altyazi": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin."
         },
         {
-          "t": 4.6,
+          "t": 4.52,
           "baslik": "Talepler yalnız<br><em>hizmet verdiğiniz illerden</em>",
           "altyazi": "Talepler yalnız hizmet verdiğiniz illerden gelir."
         },
         {
-          "t": 8.2,
+          "t": 7.98,
           "baslik": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>",
           "altyazi": "Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz."
         },
         {
-          "t": 12.8,
+          "t": 12.96,
           "baslik": "Hangi evi<br><em>üretiyorsunuz?</em>",
           "altyazi": "Hangi evi üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
         }
@@ -50,33 +50,33 @@
             "vurgula": "h1"
           },
           {
-            "t": 3.4,
+            "t": 2.54,
             "vurgula": "metin:ili, metrekaresi"
           },
           {
-            "t": 5.8,
+            "t": 4.4,
             "vurgula": ""
           },
           {
-            "t": 5.9,
+            "t": 4.52,
             "kaydir": "metin:Sadece ürettiğiniz tiplere",
             "sure": 1.0
           },
           {
-            "t": 7.0,
+            "t": 5.6,
             "vurgula": "metin:Sadece ürettiğiniz tiplere"
           },
           {
-            "t": 8.3,
+            "t": 7.8,
             "vurgula": ""
           },
           {
-            "t": 8.4,
+            "t": 7.98,
             "kaydir": "metin:Vergi levhası kontrol edilmiş",
-            "sure": 0.9
+            "sure": 0.8
           },
           {
-            "t": 9.4,
+            "t": 8.4,
             "vurgula": "metin:Vergi levhası kontrol edilmiş"
           },
           {
@@ -86,23 +86,23 @@
           {
             "t": 10.7,
             "kaydir": "metin:İlk 50 firmaya 1 ay ücretsiz",
-            "sure": 0.9
+            "sure": 0.8
           },
           {
             "t": 11.0,
             "vurgula": "metin:İlk 50 firmaya 1 ay ücretsiz"
           },
           {
-            "t": 12.0,
+            "t": 12.8,
             "vurgula": ""
           },
           {
-            "t": 12.1,
+            "t": 12.96,
             "kaydir": "a.btn-w",
             "sure": 0.8
           },
           {
-            "t": 13.0,
+            "t": 13.9,
             "vurgula": "a.btn-w"
           }
         ]
