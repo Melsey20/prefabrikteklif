@@ -5,8 +5,8 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 17.0,
-      "seslendirme": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin. Talepler il, metrekare ve bütçesiyle, yalnız hizmet verdiğiniz illerden gelir. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi ev tipini üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
+      "sure": 17.6,
+      "seslendirme": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin. Talepler yalnız hizmet verdiğiniz illerden gelir. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi evi üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
       "sahneler": [
         {
           "t": 0,
@@ -14,19 +14,19 @@
           "altyazi": "Çelik ev mi üretiyorsunuz? Müşteriler size gelsin."
         },
         {
-          "t": 3.4,
-          "baslik": "İl, m², bütçe:<br><em>panelinize düşer</em>",
-          "altyazi": "Talepler il, m² ve bütçesiyle, yalnız hizmet verdiğiniz illerden gelir."
+          "t": 4.6,
+          "baslik": "Talepler yalnız<br><em>hizmet verdiğiniz illerden</em>",
+          "altyazi": "Talepler yalnız hizmet verdiğiniz illerden gelir."
         },
         {
-          "t": 8.4,
+          "t": 8.2,
           "baslik": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>",
           "altyazi": "Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz."
         },
         {
-          "t": 12.0,
-          "baslik": "Hangi ev tipini<br><em>üretiyorsunuz?</em>",
-          "altyazi": "Hangi ev tipini üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
+          "t": 12.8,
+          "baslik": "Hangi evi<br><em>üretiyorsunuz?</em>",
+          "altyazi": "Hangi evi üretiyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
         }
       ],
       "ekran": {
@@ -107,13 +107,7 @@
           }
         ]
       },
-      "aciklama": "Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalepler il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Vergi levhanız yeter, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi ev tipini üretiyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #çelikev #konteynerev #tinyhouse #prefabrikevüreticileri",
-      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-19-aksam-1.mp3",
-      "ses": {
-        "kaynak": "elevenlabs",
-        "model": "eleven_multilingual_v2",
-        "voice_id": "IuRRIAcbQK5AQk1XevPj"
-      }
+      "aciklama": "Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalepler il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Vergi levhanız yeter, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi evi üretiyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #çelikev #konteynerev #tinyhouse #prefabrikevüreticileri"
     }
   ]
 }
