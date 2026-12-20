@@ -1,125 +1,131 @@
 {
- "tarih": "2026-12-20",
- "slot": "aksam",
- "saat": "19:00",
- "tasarimlar": [],
- "reels": [
-  {
-   "sure": 15.7,
-   "seslendirme": "Tiny house'ta kış geçer mi? Evet, ama önce yalıtım: taban, çatı ve pencere. Isıtmada en verimlisi inverter klima; soba kullanacaksanız karbonmonoksit dedektörü takın. Evi hangi ilde kullanacaksınız? Yoruma yazın, bağlantı profilde.",
-   "sahneler": [
+  "tarih": "2026-12-20",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [],
+  "reels": [
     {
-     "t": 0,
-     "baslik": "Tiny house'ta<br><em>kış geçer mi?</em>",
-     "altyazi": "Tiny house'ta kış geçer mi?"
-    },
-    {
-     "t": 3.0,
-     "baslik": "Evet, ama<br><em>önce yalıtım.</em>",
-     "altyazi": "Evet, ama önce yalıtım: taban, çatı ve pencere."
-    },
-    {
-     "t": 6.0,
-     "baslik": "Klima verimli,<br><em>sobaya CO dedektörü</em>",
-     "altyazi": "En verimlisi inverter klima; sobaya karbonmonoksit dedektörü."
-    },
-    {
-     "t": 11.3,
-     "baslik": "Evi hangi ilde<br><em>kullanacaksınız?</em>",
-     "altyazi": "Hangi ilde kullanacaksınız? Yoruma yazın, bağlantı profilde."
+      "sure": 15.7,
+      "seslendirme": "Tiny house'ta kış geçer mi? Evet, ama önce yalıtım: taban, çatı ve pencere. Isıtmada en verimlisi inverter klima; soba kullanacaksanız karbonmonoksit dedektörü takın. Evi hangi ilde kullanacaksınız? Yoruma yazın, bağlantı profilde.",
+      "sahneler": [
+        {
+          "t": 0,
+          "baslik": "Tiny house'ta<br><em>kış geçer mi?</em>",
+          "altyazi": "Tiny house'ta kış geçer mi?"
+        },
+        {
+          "t": 3.0,
+          "baslik": "Evet, ama<br><em>önce yalıtım.</em>",
+          "altyazi": "Evet, ama önce yalıtım: taban, çatı ve pencere."
+        },
+        {
+          "t": 6.0,
+          "baslik": "Klima verimli,<br><em>sobaya CO dedektörü</em>",
+          "altyazi": "En verimlisi inverter klima; sobaya karbonmonoksit dedektörü."
+        },
+        {
+          "t": 11.3,
+          "baslik": "Evi hangi ilde<br><em>kullanacaksınız?</em>",
+          "altyazi": "Hangi ilde kullanacaksınız? Yoruma yazın, bağlantı profilde."
+        }
+      ],
+      "ekran": {
+        "sayfa": "/rehber/tiny-house-kisin-nasil-isitilir/",
+        "etiket": "prefabrikteklif.com.tr · Tiny house kışın",
+        "adimlar": [
+          {
+            "t": 0,
+            "kaydir": 0
+          },
+          {
+            "t": 0.3,
+            "kaydir": "metin:Tiny house kışın en verimli şekilde",
+            "sure": 0.9
+          },
+          {
+            "t": 1.3,
+            "vurgula": "metin:Tiny house kışın en verimli şekilde"
+          },
+          {
+            "t": 2.9,
+            "vurgula": ""
+          },
+          {
+            "t": 3.0,
+            "kaydir": "metin:En sık ısı kaybı noktaları",
+            "sure": 0.6
+          },
+          {
+            "t": 3.6,
+            "vurgula": "metin:Şasi ile döşeme arasındaki"
+          },
+          {
+            "t": 4.6,
+            "vurgula": "metin:Tek camlı ya da iyi kapanmayan"
+          },
+          {
+            "t": 5.8,
+            "vurgula": ""
+          },
+          {
+            "t": 6.0,
+            "kaydir": "metin:Hangi ısıtma sistemi uygun?",
+            "sure": 0.7
+          },
+          {
+            "t": 6.8,
+            "vurgula": "metin:İnverter klima (ısı pompası)"
+          },
+          {
+            "t": 7.9,
+            "vurgula": ""
+          },
+          {
+            "t": 8.0,
+            "kaydir": "metin:Soba kullanılacaksa güvenlik",
+            "sure": 0.7
+          },
+          {
+            "t": 9.0,
+            "vurgula": "metin:pilini düzenli kontrol edin"
+          },
+          {
+            "t": 11.1,
+            "vurgula": ""
+          },
+          {
+            "t": 11.3,
+            "kaydir": "metin:Kışa hazırlık kontrol listesi",
+            "sure": 0.9
+          },
+          {
+            "t": 12.4,
+            "vurgula": "metin:Kışa hazırlık kontrol listesi"
+          }
+        ]
+      },
+      "aciklama": "Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniyede 👇\n\nÖnce yalıtım: taban, çatı ve pencereler. Isıtmada çoğu zaman en verimlisi inverter klima; soğuk bölgede yanına bacalı soba eklenir. Soba kullanacaksanız karbonmonoksit dedektörü takın. Rehberin tamamı sitemizde.\n\nPrefabrikTeklif tiny house, prefabrik ve bungalov fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Evi hangi ilde kullanacaksınız?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhouseturkiye #tinyhousefiyatları #tekerleklitinyhouse",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-20-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
-   ],
-   "ekran": {
-    "sayfa": "/rehber/tiny-house-kisin-nasil-isitilir/",
-    "etiket": "prefabrikteklif.com.tr · Tiny house kışın",
-    "adimlar": [
-     {
-      "t": 0,
-      "kaydir": 0
-     },
-     {
-      "t": 0.3,
-      "kaydir": "metin:Tiny house kışın en verimli şekilde",
-      "sure": 0.9
-     },
-     {
-      "t": 1.3,
-      "vurgula": "metin:Tiny house kışın en verimli şekilde"
-     },
-     {
-      "t": 2.9,
-      "vurgula": ""
-     },
-     {
-      "t": 3.0,
-      "kaydir": "metin:En sık ısı kaybı noktaları",
-      "sure": 0.6
-     },
-     {
-      "t": 3.6,
-      "vurgula": "metin:Şasi ile döşeme arasındaki"
-     },
-     {
-      "t": 4.6,
-      "vurgula": "metin:Tek camlı ya da iyi kapanmayan"
-     },
-     {
-      "t": 5.8,
-      "vurgula": ""
-     },
-     {
-      "t": 6.0,
-      "kaydir": "metin:Hangi ısıtma sistemi uygun?",
-      "sure": 0.7
-     },
-     {
-      "t": 6.8,
-      "vurgula": "metin:İnverter klima (ısı pompası)"
-     },
-     {
-      "t": 7.9,
-      "vurgula": ""
-     },
-     {
-      "t": 8.0,
-      "kaydir": "metin:Soba kullanılacaksa güvenlik",
-      "sure": 0.7
-     },
-     {
-      "t": 9.0,
-      "vurgula": "metin:pilini düzenli kontrol edin"
-     },
-     {
-      "t": 11.1,
-      "vurgula": ""
-     },
-     {
-      "t": 11.3,
-      "kaydir": "metin:Kışa hazırlık kontrol listesi",
-      "sure": 0.9
-     },
-     {
-      "t": 12.4,
-      "vurgula": "metin:Kışa hazırlık kontrol listesi"
-     }
-    ]
-   },
-   "aciklama": "Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniyede 👇\n\nÖnce yalıtım: taban, çatı ve pencereler. Isıtmada çoğu zaman en verimlisi inverter klima; soğuk bölgede yanına bacalı soba eklenir. Soba kullanacaksanız karbonmonoksit dedektörü takın. Rehberin tamamı sitemizde.\n\nPrefabrikTeklif tiny house, prefabrik ve bungalov fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Evi hangi ilde kullanacaksınız?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tinyhouseturkiye #tinyhousefiyatları #tekerleklitinyhouse",
-   "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-20-aksam-1.mp3",
-   "ses": {
-    "kaynak": "elevenlabs",
-    "model": "eleven_multilingual_v2",
-    "voice_id": "IuRRIAcbQK5AQk1XevPj"
-   }
+  ],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "reels": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c9a95629-1dcb-425f-aea2-490cd2b775b9.mp4"
+      ]
+    },
+    "yayinlanan": {
+      "reels-1": {
+        "id": "18127124264076351",
+        "zaman": "2026-12-20 19:01"
+      }
+    }
   }
- ],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "reels": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/c9a95629-1dcb-425f-aea2-490cd2b775b9.mp4"
-   ]
-  }
- }
 }
