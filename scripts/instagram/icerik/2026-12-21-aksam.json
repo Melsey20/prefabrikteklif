@@ -5,7 +5,7 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 17.0,
+      "sure": 17.5,
       "seslendirme": "Çelik ev fiyatına nakliye dahil mi? Fiyatlı seksen bir modele baktık; nakliye dahil yazan yalnızca bir model. Anahtar teslim olan ise yalnızca yedi. Gerisini teklifte yazılı sorun. Sizce nakliyeyi kim ödemeli? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
         {
@@ -19,12 +19,12 @@
           "altyazi": "Fiyatlı 81 modelde nakliye dahil yazan yalnız 1."
         },
         {
-          "t": 8.0,
+          "t": 7.84,
           "baslik": "Anahtar teslim olan<br><em>yalnız 7 model</em>",
           "altyazi": "Anahtar teslim olan yalnız 7. Gerisini teklifte yazılı sorun."
         },
         {
-          "t": 13.0,
+          "t": 12.76,
           "baslik": "Sizce nakliyeyi<br><em>kim ödemeli?</em>",
           "altyazi": "Sizce nakliyeyi kim ödemeli? Yoruma yazın, bağlantı profilde."
         }
@@ -50,9 +50,48 @@
             "vurgula": ""
           },
           {
-            "t": 3.0,
+            "t": 2.9,
             "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
-            "sure": 1.0
+            "sure": 0.9
+          },
+          {
+            "t": 3.85,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 0.3
+          },
+          {
+            "t": 4.2,
+            "vurgula": "metin:Listedeki 81 fiyatlı"
+          },
+          {
+            "t": 5.42,
+            "vurgula": "li:has-text('%1 Nakliye dahil')"
+          },
+          {
+            "t": 7.7,
+            "vurgula": ""
+          },
+          {
+            "t": 8.34,
+            "vurgula": "li:has-text('%9 Anahtar teslim')"
+          },
+          {
+            "t": 10.68,
+            "vurgula": "metin:Belirtilmeyen kalemler çoğunlukla"
+          },
+          {
+            "t": 12.6,
+            "vurgula": ""
+          },
+          {
+            "t": 12.76,
+            "kaydir": "metin:Modeller ve fiyatlar",
+            "sure": 1.4
+          },
+          {
+            "t": 14.6,
+            "kaydir": "metin:32m² 1+1 Prefabrik Çelik Ofis",
+            "sure": 1.2
           }
         ]
       },
