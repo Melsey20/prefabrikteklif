@@ -42,6 +42,6 @@ export async function katalogUygula(root: ParentNode = document) {
     const x = k[id]; if (!x) return;
     if (x.fiyat) { const p = el.querySelector('[data-fiyat-yazi]'); if (p) p.textContent = tl(x.fiyat) + (x.kdv === 'haric' ? ' + KDV' : ''); el.dataset.fiyat = String(x.fiyat); }
     const g = x.gorseller?.find(guvenli);
-    if (g) { const im = el.querySelector<HTMLImageElement>('[data-foto]'); if (im) { im.removeAttribute('srcset'); im.src = g; } el.querySelector('[data-tm]')?.remove(); }
+    if (g) { const im = el.querySelector<HTMLImageElement>('[data-foto]'); if (im) { im.removeAttribute('srcset'); im.src = g; im.alt = im.alt.replace(' (temsili görsel)', ''); } el.querySelector('[data-tm]')?.remove(); }
   });
 }
