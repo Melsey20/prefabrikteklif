@@ -233,7 +233,7 @@ test('özetten 7 gün sonra tek seferlik takip e-postası: seçimsiz, seçimli v
   zaman.ileri(15 * GUN); assert.equal(await teklifTakipleri(x.o), 0);
 });
 
-test('teklif gelmeyen talep: süre bir kez kendiliğinden 3 gün uzar, sonra özet gider', async () => {
+test('teklif gelmeyen talep: teklif gelene kadar süre 3 günde bir uzar, bilgi yalnızca ilk seferde gider, teklif gelince özet gider', async () => {
   const { db, call, mails } = kur();
   await call('POST', '/api/teklif', { body: TALEP });
   const id = db.dump('talepler/').filter(([k]) => k.split('/').length === 2)[0][0].split('/')[1];
@@ -250,10 +250,16 @@ test('teklif gelmeyen talep: süre bir kez kendiliğinden 3 gün uzar, sonra öz
   assert.equal(await teklifOzetleri(o), 0, 'süre dolmadan tekrar işlenmez');
   zaman.ileri(73 * 3600000);
   once = mails.length;
-  assert.equal(await teklifOzetleri(o), 1, 'ikinci kez dolunca özet gider');
+  assert.equal(await teklifOzetleri(o), 0, 'yine teklif yok: tekrar uzar');
   d = await veri();
-  assert.equal(d.durum, 'gonderildi'); assert.equal(d.otoUzatma, 1);
-  assert.ok(mails.slice(once).some((m) => m.to === TALEP.eposta && m.subject.startsWith('Teklif talebiniz hakkında')));
+  assert.equal(d.durum, 'acik'); assert.equal(d.otoUzatma, 2);
+  assert.equal(mails.slice(once).filter((m) => m.to === TALEP.eposta).length, 0, 'ikinci uzatmada müşteriye e-posta gitmez');
+  await db.collection('talepler').doc(id).collection('teklifler').doc('pramo').set({ firma: 'pramo', fiyat: 700000, kdvDahil: true, zaman: FieldValue.serverTimestamp() });
+  zaman.ileri(73 * 3600000);
+  assert.equal(await teklifOzetleri(o), 1, 'teklif gelince süre dolduğunda özet gider');
+  d = await veri();
+  assert.equal(d.durum, 'gonderildi');
+  assert.ok(mails.slice(once).some((m) => m.to === TALEP.eposta && m.subject.startsWith('1 teklif geldi')));
 });
 
 test('sessizce yeniden açılan talep: yeni teklif yoksa ikinci özet gitmez, yeni teklif varsa gider', async () => {

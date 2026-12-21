@@ -26,7 +26,7 @@ export const REKLAM_PAKET = { ana: { ad: 'Ana banner', fiyat: 25000 }, yan: { ad
 export const KONUM_SINIRI = { ana: 6, yan: 6, ara: 6, liste: 10 };
 // Üye olmayan (yalnızca listelenmiş) firmalara bir talepte en fazla kaç davet gider ve aynı firmaya en sık ne kadar arayla
 export const DAVET_SINIRI = 30;
-export const OTO_UZATMA_SINIRI = 1; // teklifsiz talebin süresi kendiliğinden kaç kez uzar
+export const OTO_UZATMA_SINIRI = Infinity; // teklifsiz talep, teklif gelene kadar 3 günde bir kendiliğinden uzar (Yusuf Bey, 21 Aralık 2026)
 export const OTO_UZATMA_SAAT = 72;
 export const TANITIM_UST = 150; // günlük tanıtım e-postası üst sınırı (alan adı ısındıkça kademeli artırılır) // üye firma azken talep başına davet edilen (üye olmayan) firma sayısı
 export const DAVET_ARALIK_SAAT = 72;
@@ -1936,12 +1936,12 @@ export async function teklifOzetleri({ db, mail, ayar, FieldValue, Timestamp, FI
   for (const doc of q.docs) {
     const d = doc.data();
     const tk = (await doc.ref.collection('teklifler').get()).docs.map((x) => x.data()).sort((a, b) => a.fiyat - b.fiyat);
-    // Hiç teklif gelmediyse özet yerine süre kendiliğinden 3 gün uzar (talep başına OTO_UZATMA_SINIRI kez); müşteriye kısa bilgi gider
+    // Hiç teklif gelmediyse özet yerine süre kendiliğinden 3 gün uzar (teklif gelene kadar); müşteriye yalnızca ilk uzatmada kısa bilgi gider
     if (!tk.length && !d.test && (d.otoUzatma || 0) < OTO_UZATMA_SINIRI) {
       const simdi = Timestamp.now().toMillis(); const yeni = simdi + OTO_UZATMA_SAAT * 3600000;
       await doc.ref.update({ sonTarih: Timestamp.fromMillis(yeni), otoUzatma: (d.otoUzatma || 0) + 1,
         sureUzatma: FieldValue.arrayUnion({ eski: d.sonTarih?.toMillis?.() || 0, yeni, zaman: simdi, oto: true }) });
-      if (d.eposta) {
+      if (d.eposta && !d.otoUzatma && !(d.sureUzatma || []).length) { // daha önce (elle ya da otomatik) uzatıldıysa müşteri zaten bilgilendirildi
         const yer = [d.il, d.ilce && d.ilce !== d.il && d.ilce !== 'Merkez' ? d.ilce : ''].filter(Boolean).join('/');
         const tipAd = (TIP_AD[d.tip] || d.tip || 'ev').toLocaleLowerCase('tr-TR');
         await Promise.allSettled([mail(d.eposta, 'Talebiniz: teklif süresi 3 gün uzatıldı', sablon('Talebiniz hâlâ açık',
