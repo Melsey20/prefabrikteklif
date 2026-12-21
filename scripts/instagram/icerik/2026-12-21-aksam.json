@@ -1,0 +1,62 @@
+{
+  "tarih": "2026-12-21",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [],
+  "reels": [
+    {
+      "sure": 17.0,
+      "seslendirme": "Çelik ev fiyatına nakliye dahil mi? Fiyatlı seksen bir modele baktık; nakliye dahil yazan yalnızca bir model. Anahtar teslim olan ise yalnızca yedi. Gerisini teklifte yazılı sorun. Sizce nakliyeyi kim ödemeli? Yoruma yazın, bağlantı profilde.",
+      "sahneler": [
+        {
+          "t": 0,
+          "baslik": "Çelik ev fiyatına<br><em>nakliye dahil mi?</em>",
+          "altyazi": "Çelik ev fiyatına nakliye dahil mi?"
+        },
+        {
+          "t": 3.0,
+          "baslik": "81 modelden<br><em>yalnız 1'inde dahil</em>",
+          "altyazi": "Fiyatlı 81 modelde nakliye dahil yazan yalnız 1."
+        },
+        {
+          "t": 8.0,
+          "baslik": "Anahtar teslim olan<br><em>yalnız 7 model</em>",
+          "altyazi": "Anahtar teslim olan yalnız 7. Gerisini teklifte yazılı sorun."
+        },
+        {
+          "t": 13.0,
+          "baslik": "Sizce nakliyeyi<br><em>kim ödemeli?</em>",
+          "altyazi": "Sizce nakliyeyi kim ödemeli? Yoruma yazın, bağlantı profilde."
+        }
+      ],
+      "ekran": {
+        "sayfa": "/celik-ev-fiyatlari/",
+        "adimlar": [
+          {
+            "t": 0,
+            "kaydir": 0
+          },
+          {
+            "t": 0.2,
+            "kaydir": "metin:Firma / model",
+            "sure": 1.0
+          },
+          {
+            "t": 1.3,
+            "vurgula": "strong:has-text('1,92 milyon TL')"
+          },
+          {
+            "t": 2.8,
+            "vurgula": ""
+          },
+          {
+            "t": 3.0,
+            "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+            "sure": 1.0
+          }
+        ]
+      },
+      "aciklama": "Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dahil yazan yalnızca 1 model çıktı 👇\n\nSitemizde fiyatı yazan 81 çelik ev modelinden yalnızca 1'inde nakliyenin, 7'sinde anahtar teslimin fiyata dahil olduğu yazıyor. Belirtilmeyen kalemler çoğunlukla dahil değildir; teklifte yazılı sorun.\n\nPrefabrikTeklif çelik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizce nakliyeyi kim ödemeli?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #hafifçelikev #prefabrikev"
+    }
+  ]
+}
