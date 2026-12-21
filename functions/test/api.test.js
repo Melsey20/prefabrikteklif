@@ -233,6 +233,29 @@ test('özetten 7 gün sonra tek seferlik takip e-postası: seçimsiz, seçimli v
   zaman.ileri(15 * GUN); assert.equal(await teklifTakipleri(x.o), 0);
 });
 
+test('teklif gelmeyen talep: süre bir kez kendiliğinden 3 gün uzar, sonra özet gider', async () => {
+  const { db, call, mails } = kur();
+  await call('POST', '/api/teklif', { body: TALEP });
+  const id = db.dump('talepler/').filter(([k]) => k.split('/').length === 2)[0][0].split('/')[1];
+  const o = { db, mail: async (to, s2, html) => mails.push({ to, subject: s2, html }), ayar: () => ({ site: 'https://x', admin: 'info@mitraajans.com' }), FieldValue, Timestamp, FIRMS };
+  const veri = async () => (await db.collection('talepler').doc(id).get()).data();
+  zaman.ileri(73 * 3600000);
+  let once = mails.length;
+  assert.equal(await teklifOzetleri(o), 0, 'özet gitmez, süre uzar');
+  let d = await veri();
+  assert.equal(d.durum, 'acik'); assert.equal(d.otoUzatma, 1);
+  assert.ok(d.sonTarih.toMillis() > zaman.simdi() + 71 * 3600000 && d.sonTarih.toMillis() <= zaman.simdi() + 72 * 3600000);
+  const bilgi = mails.slice(once).filter((m) => m.to === TALEP.eposta);
+  assert.equal(bilgi.length, 1); assert.ok(bilgi[0].subject.includes('3 gün uzatıldı') && bilgi[0].html.includes('henüz fiyat gelmedi'));
+  assert.equal(await teklifOzetleri(o), 0, 'süre dolmadan tekrar işlenmez');
+  zaman.ileri(73 * 3600000);
+  once = mails.length;
+  assert.equal(await teklifOzetleri(o), 1, 'ikinci kez dolunca özet gider');
+  d = await veri();
+  assert.equal(d.durum, 'gonderildi'); assert.equal(d.otoUzatma, 1);
+  assert.ok(mails.slice(once).some((m) => m.to === TALEP.eposta && m.subject.startsWith('Teklif talebiniz hakkında')));
+});
+
 test('sessizce yeniden açılan talep: yeni teklif yoksa ikinci özet gitmez, yeni teklif varsa gider', async () => {
   const { db, call, mails } = kur();
   await db.collection('firmalar').doc('kardesler').set({ aktif: true, eposta: 'satis@kardesler.com', panelEpostalari: ['satis@kardesler.com'], tipler: ['prefabrik'], iller: ['Malatya'], abonelik: { durum: 'aktif' } });
