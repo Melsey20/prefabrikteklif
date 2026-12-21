@@ -56,7 +56,13 @@
           }
         ]
       },
-      "aciklama": "Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dahil yazan yalnızca 1 model çıktı 👇\n\nSitemizde fiyatı yazan 81 çelik ev modelinden yalnızca 1'inde nakliyenin, 7'sinde anahtar teslimin fiyata dahil olduğu yazıyor. Belirtilmeyen kalemler çoğunlukla dahil değildir; teklifte yazılı sorun.\n\nPrefabrikTeklif çelik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizce nakliyeyi kim ödemeli?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #hafifçelikev #prefabrikev"
+      "aciklama": "Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dahil yazan yalnızca 1 model çıktı 👇\n\nSitemizde fiyatı yazan 81 çelik ev modelinden yalnızca 1'inde nakliyenin, 7'sinde anahtar teslimin fiyata dahil olduğu yazıyor. Belirtilmeyen kalemler çoğunlukla dahil değildir; teklifte yazılı sorun.\n\nPrefabrikTeklif çelik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizce nakliyeyi kim ödemeli?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #hafifçelikev #prefabrikev",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-21-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
