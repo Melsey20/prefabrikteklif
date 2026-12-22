@@ -1,0 +1,83 @@
+{
+  "tarih": "2026-12-22",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "2 milyon TL'ye kaç m² ev çıkar? Prefabrik ev fiyatlarıyla tipe göre kaba hesap: 198 m² de olur, 52 m² de 👇\n\n23 Kasım 2026 itibarıyla listemizdeki m² ortancalarıyla 2.000.000 TL yaklaşık 198 m² prefabrik ev, 113 m² çelik ev, 69 m² ahşap ev ya da 52 m² tiny house ediyor. Konteyner ev ve bungalovda listemizdeki en pahalı model bile 2 milyonun altında. Zemin betonu, nakliye, KDV ve bağlantı bedellerini ayrıca hesaplayın.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır, ihtiyacınızı yazdığınızda firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 2 milyonla hangi evi seçerdiniz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #çelikevfiyatları #prefabrikev #tinyhousefiyat #ahşapev",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: 2 milyon TL'ye kaç m² ev çıkar? Tipe göre 4 kat fark. İkinci kart: m² ortancasıyla kaba hesap, 23 Kasım 2026 itibarıyla listemizde: prefabrik ev yaklaşık 198 m², çelik ev 113 m², ahşap ev 69 m², tiny house 52 m²; konteyner evde ve bungalovda listedeki tüm modeller bütçe içinde (en pahalıları 1,45 ve 1,38 milyon TL). Üçüncü kart: ortanca model fiyatları: konteyner 260 bin, bungalov 455 bin, prefabrik 835 bin, tiny house 1,15 milyon, ahşap 1,6 milyon, çelik 1,92 milyon TL. Dördüncü kart: bütçeye ayrıca eklenecekler: zemin betonu, nakliye ve vinç, KDV, proje ve ruhsat, elektrik-su bağlantısı, iç bitiş. Son kart: 2 milyonla hangi evi seçerdiniz? Temsilî ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "2 milyon TL'ye<br><em>kaç m² ev çıkar?</em>",
+          "boy": 86,
+          "p": "198 m² de olur, 52 m² de. Kaydırın.",
+          "img": "prefabrik-c-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "2 milyon TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
+          "maddeler": [
+            ["Prefabrik ev", "Yaklaşık 198 m²"],
+            ["Çelik ev", "Yaklaşık 113 m²"],
+            ["Ahşap ev", "Yaklaşık 69 m²"],
+            ["Tiny house", "Yaklaşık 52 m²"],
+            ["Konteyner ev", "Tümü ≤ 1,45 milyon"],
+            ["Bungalov", "Tümü ≤ 1,38 milyon"]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Ortanca model <em>kaç TL?</em>",
+          "boy": 84,
+          "p": "Listemizdeki modellerin orta fiyatı; 2 milyon hepsinin üstünde.",
+          "maddeler": [
+            ["Konteyner ev", "≈ 260 bin TL"],
+            ["Bungalov", "≈ 455 bin TL"],
+            ["Prefabrik ev", "≈ 835 bin TL"],
+            ["Tiny house", "≈ 1,15 milyon TL"],
+            ["Ahşap ev", "≈ 1,6 milyon TL"],
+            ["Çelik ev", "≈ 1,92 milyon TL"]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Bütçeye <em>ayrıca ekleyin</em>",
+          "boy": 84,
+          "p": "Teklifte dahil mi, yazılı olarak sorun.",
+          "maddeler": [
+            "Zemin betonu",
+            "Nakliye ve vinç",
+            "KDV",
+            "Proje ve ruhsat",
+            "Elektrik-su bağlantısı",
+            "İç bitiş"
+          ],
+          "img": "montaj-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "2 milyonla<br><em>hangisini seçerdiniz?</em>",
+          "boy": 80,
+          "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+          "img": "celik-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
