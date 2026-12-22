@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 21.12.2026 15:58
+# Instagram istatistik raporu — 22.12.2026 15:41
 
-Hesap: @prefabrik.teklif · takipçi **3.153** · gönderi 230 · son 30 günün 83 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **3.210** · gönderi 231 · son 30 günün 81 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,6 +9,7 @@ Hesap: @prefabrik.teklif · takipçi **3.153** · gönderi 230 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 21.12 19:01 | Reels | ev arayan | [Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dah](https://www.instagram.com/reel/DhN229-i8S0/) | — | — | — | — | — | 0 | 0 | — | — |
 | 20.12 19:01 | Reels | ev arayan | [Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır,](https://www.instagram.com/reel/DhLSDzSTjLd/) | — | — | — | — | — | 0 | 0 | — | — |
 | 19.12 19:01 | Reels | firma | [Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gel](https://www.instagram.com/reel/DhItXGXIPed/) | — | — | — | — | — | 0 | 0 | — | — |
 | 18.12 19:00 | Reels | ev arayan | [Tarlaya ev yapılır mı, kaç m² olur? Tahmin edin, cevap video](https://www.instagram.com/reel/DhGId6LQqOy/) | — | — | — | — | — | 1 | 0 | — | — |
@@ -89,9 +90,6 @@ Hesap: @prefabrik.teklif · takipçi **3.153** · gönderi 230 · son 30 günün
 | 23.11 11:42 | Karusel | ev arayan | [En ucuz prefabrik ev kaç TL?](https://www.instagram.com/p/DgE-iLCl-m2/) | — | — | — | — | — | 1 | 0 | — | — |
 | 22.11 19:20 | Reels | ev arayan | [Prefabrik ev depreme dayanıklı mı?](https://www.instagram.com/reel/DgDOH5ZEVHs/) | — | — | — | — | — | 2 | 0 | — | — |
 | 22.11 19:00 | Karusel | ev arayan | [Çelik ev fiyatları m² kaç TL?](https://www.instagram.com/p/DgDL1q9CURE/) | — | — | — | — | — | 1 | 0 | — | — |
-| 22.11 10:00 | Karusel | ev arayan | [Prefabrik ev kaç günde kurulur?](https://www.instagram.com/p/DgCOClvjLuL/) | — | — | — | — | — | 2 | 0 | — | — |
-| 21.11 19:21 | Reels | ev arayan | [3+1 konteyner ev kaça çıkar?](https://www.instagram.com/reel/DgApZWslbis/) | — | — | — | — | — | 3 | 0 | — | — |
-| 21.11 19:00 | Tekli | firma | [Müşteri aramayın, talepler size gelsin.](https://www.instagram.com/p/DgAnAM3CfLV/) | — | — | — | — | — | 1 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
