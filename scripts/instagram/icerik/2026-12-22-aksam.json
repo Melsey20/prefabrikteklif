@@ -24,12 +24,30 @@
           "boy": 84,
           "p": "m² ortancasıyla kaba hesap; 23 Kasım 2026 itibarıyla listemizde.",
           "maddeler": [
-            ["Prefabrik ev", "Yaklaşık 198 m²"],
-            ["Çelik ev", "Yaklaşık 113 m²"],
-            ["Ahşap ev", "Yaklaşık 69 m²"],
-            ["Tiny house", "Yaklaşık 52 m²"],
-            ["Konteyner ev", "Tümü ≤ 1,45 milyon"],
-            ["Bungalov", "Tümü ≤ 1,38 milyon"]
+            [
+              "Prefabrik ev",
+              "Yaklaşık 198 m²"
+            ],
+            [
+              "Çelik ev",
+              "Yaklaşık 113 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 69 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 52 m²"
+            ],
+            [
+              "Konteyner ev",
+              "Tümü ≤ 1,45 milyon"
+            ],
+            [
+              "Bungalov",
+              "Tümü ≤ 1,38 milyon"
+            ]
           ]
         },
         {
@@ -39,12 +57,30 @@
           "boy": 84,
           "p": "Listemizdeki modellerin orta fiyatı; 2 milyon hepsinin üstünde.",
           "maddeler": [
-            ["Konteyner ev", "≈ 260 bin TL"],
-            ["Bungalov", "≈ 455 bin TL"],
-            ["Prefabrik ev", "≈ 835 bin TL"],
-            ["Tiny house", "≈ 1,15 milyon TL"],
-            ["Ahşap ev", "≈ 1,6 milyon TL"],
-            ["Çelik ev", "≈ 1,92 milyon TL"]
+            [
+              "Konteyner ev",
+              "≈ 260 bin TL"
+            ],
+            [
+              "Bungalov",
+              "≈ 455 bin TL"
+            ],
+            [
+              "Prefabrik ev",
+              "≈ 835 bin TL"
+            ],
+            [
+              "Tiny house",
+              "≈ 1,15 milyon TL"
+            ],
+            [
+              "Ahşap ev",
+              "≈ 1,6 milyon TL"
+            ],
+            [
+              "Çelik ev",
+              "≈ 1,92 milyon TL"
+            ]
           ]
         },
         {
@@ -79,5 +115,20 @@
       ]
     }
   ],
-  "reels": []
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayın bekliyor",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/aafce968-cbe1-4535-b154-4a9ad04e7027.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9297c000-d5f3-4c7b-962f-94eb8274707b.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/b021864c-7db7-4939-a2b5-1e40f8923b90.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/29c1562b-f0fe-46bb-a539-6c6b1ea391f0.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/7e4c463c-5f00-4577-a9ef-ad6c5016f24f.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/3a12cf60-d675-4455-a3fa-bc16cc3ec605.jpg",
+      "reels": []
+    }
+  }
 }
