@@ -2,91 +2,78 @@
  "tarih": "2026-12-23",
  "slot": "aksam",
  "saat": "19:00",
- "tasarimlar": [],
- "reels": [
+ "tasarimlar": [
   {
-   "sure": 16.5,
-   "seslendirme": "Bungalov ev yüz altmış iki bin mi, bir milyon üç yüz seksen bin mi? Yedi firmanın yirmi altı modeline baktık; ortancası dört yüz elli beş bin lira. Ama fiyatlı modellerin yüzde otuz altısı KDV hariç. Siz kaç metrekare düşünüyorsunuz? Yoruma yazın, bağlantı profilde.",
-   "sahneler": [
+   "ad": "A",
+   "aciklama": "Bungalov ev fiyatları 2026: 162 bin mi, 1,38 milyon mu? Kaç m² kaça çıkar, kopya kâğıdı 👇\n\n23 Kasım 2026 itibarıyla listemizde 7 firmanın 26 bungalov ve bağ evi modeli var: en ucuzu 162 bin TL, ortancası 455 bin TL, m² ortancası 19.333 TL. Bununla kaba hesap 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin TL. KDV, nakliye ve zeminin dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif bungalov fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² bungalov düşünüyorsunuz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #bağevi #prefabrikev",
+   "alt_text": "Kaydırmalı 5 kart. Kapak: Bungalov ev 162 bin mi, 1,38 milyon mu? Aynı kategoride 8 kattan fazla fark. İkinci kart: 23 Kasım 2026 itibarıyla listemizdeki 26 bungalov modelinde en düşük fiyat 162 bin TL, ortanca 455 bin TL, en yüksek 1,38 milyon TL, ortanca m² fiyatı 19.333 TL. Üçüncü kart: m² ortancasıyla kaba hesap: 20 m² yaklaşık 387 bin, 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin, 50 m² yaklaşık 967 bin TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve montaj, zemin ve temel, veranda ve teras, şömine ve jakuzi, iç mobilya. Son kart: Siz kaç m² düşünüyorsunuz? Temsilî bungalov fotoğrafları ve PrefabrikTeklif logosu.",
+   "kartlar": [
     {
-     "t": 0,
-     "baslik": "Bungalov ev<br><em>162 bin mi, 1,38 milyon mu?</em>",
-     "altyazi": "Bungalov ev: 162 bin mi, 1,38 milyon mu?"
+     "sablon": "kapak",
+     "etiket": "Kopya kâğıdı",
+     "h": "Bungalov ev<br><em>162 bin mi, 1,38 milyon mu?</em>",
+     "boy": 80,
+     "p": "Aynı kategoride 8 kattan fazla fark. Kaydırın.",
+     "img": "bungalov-960.webp"
     },
     {
-     "t": 4.4,
-     "baslik": "26 modelin ortancası<br><em>455 bin TL</em>",
-     "altyazi": "7 firmanın 26 modeli: ortancası 455 bin TL."
+     "sablon": "liste",
+     "koyu": true,
+     "etiket": "2 / 5",
+     "h": "Bungalov fiyatları <em>kısaca</em>",
+     "boy": 84,
+     "p": "23 Kasım 2026 itibarıyla listemizde; 7 firmanın 26 modeli.",
+     "maddeler": [
+      ["En düşük", "162 bin TL"],
+      ["Ortanca", "455 bin TL"],
+      ["En yüksek", "1,38 milyon TL"],
+      ["Ortanca m² fiyatı", "19.333 TL"]
+     ]
     },
     {
-     "t": 9.6,
-     "baslik": "Modellerin %36'sı<br><em>KDV hariç</em>",
-     "altyazi": "Fiyatlı modellerin %36'sı KDV hariç."
+     "sablon": "liste",
+     "etiket": "3 / 5",
+     "h": "Kaç m² <em>kaça çıkar?</em>",
+     "boy": 84,
+     "p": "Kaba hesap: m² × 19.333 TL (ortanca). Yaklaşık değerlerdir.",
+     "maddeler": [
+      ["20 m²", "≈ 387 bin TL"],
+      ["30 m²", "≈ 580 bin TL"],
+      ["40 m²", "≈ 773 bin TL"],
+      ["50 m²", "≈ 967 bin TL"]
+     ]
     },
     {
-     "t": 12.8,
-     "baslik": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
-     "altyazi": "Siz kaç m² düşünüyorsunuz? Yoruma yazın, bağlantı profilde."
+     "sablon": "kontrol",
+     "etiket": "4 / 5",
+     "h": "Teklifte <em>bunları sorun</em>",
+     "boy": 84,
+     "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
+     "maddeler": [
+      "KDV dahil mi?",
+      "Nakliye ve montaj",
+      "Zemin ve temel",
+      "Veranda ve teras",
+      "Şömine, jakuzi",
+      "İç mobilya"
+     ],
+     "img": "bungalov-b-960.webp"
+    },
+    {
+     "sablon": "cta",
+     "etiket": "5 / 5",
+     "h": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
+     "boy": 80,
+     "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+     "img": "bungalov-c-960.webp",
+     "cipler": [
+      "Ücretsiz",
+      "{firmaSayisi} firma",
+      "{modelSayisi} model"
+     ]
     }
-   ],
-   "ekran": {
-    "sayfa": "/bungalov-fiyatlari/",
-    "adimlar": [
-     {
-      "t": 0,
-      "kaydir": 0
-     },
-     {
-      "t": 0.2,
-      "kaydir": "metin:Firma / model",
-      "sure": 1.0
-     },
-     {
-      "t": 1.3,
-      "vurgula": "strong:has-text('162 bin TL')"
-     },
-     {
-      "t": 2.6,
-      "vurgula": "strong:has-text('1,38 milyon TL')"
-     },
-     {
-      "t": 4.4,
-      "vurgula": "metin:7 / 26"
-     },
-     {
-      "t": 7.4,
-      "vurgula": "strong:has-text('455 bin TL')"
-     },
-     {
-      "t": 9.4,
-      "vurgula": ""
-     },
-     {
-      "t": 9.6,
-      "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
-      "sure": 1.0
-     },
-     {
-      "t": 10.7,
-      "vurgula": "li:has-text('%36 KDV hariç')"
-     },
-     {
-      "t": 12.6,
-      "vurgula": ""
-     },
-     {
-      "t": 12.8,
-      "kaydir": "metin:Modeller ve fiyatlar",
-      "sure": 1.4
-     },
-     {
-      "t": 14.6,
-      "kaydir": "metin:Ahşap Bağ Evi 9022",
-      "sure": 1.2
-     }
-    ]
-   },
-   "aciklama": "Bungalov ev fiyatları 2026: 162 bin mi, 1,38 milyon mu? 26 modeli sıraladık 👇\n\nSitemizde 7 firmanın 26 bungalov ve bağ evi modeli ucuzdan pahalıya listeli: ortanca fiyat 455 bin TL. Fiyatlı modellerin %36'sında KDV hariç; teklifte yazılı sorun.\n\nPrefabrikTeklif bungalov fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² düşünüyorsunuz?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #bağevi #prefabrikev"
+   ]
   }
- ]
+ ],
+ "reels": []
 }
