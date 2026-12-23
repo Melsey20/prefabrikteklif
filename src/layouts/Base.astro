@@ -23,8 +23,9 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const kelimeKes = (t: string, n: number, son = '') => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - son.length)).replace(/[\s,:;–-]+$/, '') + son);
 const kisaBaslik = (t: string) => {
   let x = t;
-  if (x.length > 62) x = x.replace(/\s*\([^)]*\)/g, '');
   if (x.length > 62) x = x.replace(/\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+(20\d\d)/, ' $2');
+  // Önce ay düşer, anahtar kelime taşıyan parantez (ör. “(Tiny House)”) en son
+  if (x.length > 62) x = x.replace(/\s*\([^)]*\)/g, '');
   if (x.length > 62) x = x.replace(` | ${SITE.ad}`, '').replace(' | Prefabrik Teklif', '');
   return kelimeKes(x, 62);
 };
