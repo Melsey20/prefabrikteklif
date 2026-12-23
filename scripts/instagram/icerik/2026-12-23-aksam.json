@@ -1,118 +1,124 @@
 {
- "tarih": "2026-12-23",
- "slot": "aksam",
- "saat": "19:00",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Bungalov ev fiyatları 2026: 162 bin mi, 1,38 milyon mu? Kaç m² kaça çıkar, kopya kâğıdı 👇\n\n23 Kasım 2026 itibarıyla listemizde 7 firmanın 26 bungalov ve bağ evi modeli var: en ucuzu 162 bin TL, ortancası 455 bin TL, m² ortancası 19.333 TL. Bununla kaba hesap 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin TL. KDV, nakliye ve zeminin dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif bungalov fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² bungalov düşünüyorsunuz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #bağevi #prefabrikev",
-   "alt_text": "Kaydırmalı 5 kart. Kapak: Bungalov ev 162 bin mi, 1,38 milyon mu? Aynı kategoride 8 kattan fazla fark. İkinci kart: 23 Kasım 2026 itibarıyla listemizdeki 26 bungalov modelinde en düşük fiyat 162 bin TL, ortanca 455 bin TL, en yüksek 1,38 milyon TL, ortanca m² fiyatı 19.333 TL. Üçüncü kart: m² ortancasıyla kaba hesap: 20 m² yaklaşık 387 bin, 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin, 50 m² yaklaşık 967 bin TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve montaj, zemin ve temel, veranda ve teras, şömine ve jakuzi, iç mobilya. Son kart: Siz kaç m² düşünüyorsunuz? Temsilî bungalov ve iç mekân fotoğrafları ve PrefabrikTeklif logosu.",
-   "kartlar": [
+  "tarih": "2026-12-23",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kopya kâğıdı",
-     "h": "Bungalov ev<br><em>162 bin mi,<br>1,38 milyon mu?</em>",
-     "boy": 80,
-     "p": "Aynı kategoride 8 kattan fazla fark. Kaydırın.",
-     "img": "bungalov-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 5",
-     "h": "Bungalov fiyatları <em>kısaca</em>",
-     "boy": 84,
-     "p": "23 Kasım 2026 itibarıyla listemizde; 7 firmanın 26 modeli.",
-     "maddeler": [
-      [
-       "En düşük",
-       "162 bin TL"
-      ],
-      [
-       "Ortanca",
-       "455 bin TL"
-      ],
-      [
-       "En yüksek",
-       "1,38 milyon TL"
-      ],
-      [
-       "Ortanca m² fiyatı",
-       "19.333 TL"
+      "ad": "A",
+      "aciklama": "Bungalov ev fiyatları 2026: 162 bin mi, 1,38 milyon mu? Kaç m² kaça çıkar, kopya kâğıdı 👇\n\n23 Kasım 2026 itibarıyla listemizde 7 firmanın 26 bungalov ve bağ evi modeli var: en ucuzu 162 bin TL, ortancası 455 bin TL, m² ortancası 19.333 TL. Bununla kaba hesap 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin TL. KDV, nakliye ve zeminin dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif bungalov fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² bungalov düşünüyorsunuz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#bungalovev #bungalovevfiyatları #bağevi #prefabrikev",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: Bungalov ev 162 bin mi, 1,38 milyon mu? Aynı kategoride 8 kattan fazla fark. İkinci kart: 23 Kasım 2026 itibarıyla listemizdeki 26 bungalov modelinde en düşük fiyat 162 bin TL, ortanca 455 bin TL, en yüksek 1,38 milyon TL, ortanca m² fiyatı 19.333 TL. Üçüncü kart: m² ortancasıyla kaba hesap: 20 m² yaklaşık 387 bin, 30 m² yaklaşık 580 bin, 40 m² yaklaşık 773 bin, 50 m² yaklaşık 967 bin TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve montaj, zemin ve temel, veranda ve teras, şömine ve jakuzi, iç mobilya. Son kart: Siz kaç m² düşünüyorsunuz? Temsilî bungalov ve iç mekân fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "Bungalov ev<br><em>162 bin mi,<br>1,38 milyon mu?</em>",
+          "boy": 80,
+          "p": "Aynı kategoride 8 kattan fazla fark. Kaydırın.",
+          "img": "bungalov-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "Bungalov fiyatları <em>kısaca</em>",
+          "boy": 84,
+          "p": "23 Kasım 2026 itibarıyla listemizde; 7 firmanın 26 modeli.",
+          "maddeler": [
+            [
+              "En düşük",
+              "162 bin TL"
+            ],
+            [
+              "Ortanca",
+              "455 bin TL"
+            ],
+            [
+              "En yüksek",
+              "1,38 milyon TL"
+            ],
+            [
+              "Ortanca m² fiyatı",
+              "19.333 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Kaç m² <em>kaça çıkar?</em>",
+          "boy": 84,
+          "p": "Kaba hesap: m² × 19.333 TL (ortanca). Yaklaşık değerlerdir.",
+          "maddeler": [
+            [
+              "20 m²",
+              "≈ 387 bin TL"
+            ],
+            [
+              "30 m²",
+              "≈ 580 bin TL"
+            ],
+            [
+              "40 m²",
+              "≈ 773 bin TL"
+            ],
+            [
+              "50 m²",
+              "≈ 967 bin TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Teklifte <em>bunları sorun</em>",
+          "boy": 84,
+          "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
+          "maddeler": [
+            "KDV dahil mi?",
+            "Nakliye ve montaj",
+            "Zemin ve temel",
+            "Veranda ve teras",
+            "Şömine, jakuzi",
+            "İç mobilya"
+          ],
+          "img": "ic-mekan-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
+          "boy": 80,
+          "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+          "img": "bungalov-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "liste",
-     "etiket": "3 / 5",
-     "h": "Kaç m² <em>kaça çıkar?</em>",
-     "boy": 84,
-     "p": "Kaba hesap: m² × 19.333 TL (ortanca). Yaklaşık değerlerdir.",
-     "maddeler": [
-      [
-       "20 m²",
-       "≈ 387 bin TL"
-      ],
-      [
-       "30 m²",
-       "≈ 580 bin TL"
-      ],
-      [
-       "40 m²",
-       "≈ 773 bin TL"
-      ],
-      [
-       "50 m²",
-       "≈ 967 bin TL"
-      ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "4 / 5",
-     "h": "Teklifte <em>bunları sorun</em>",
-     "boy": 84,
-     "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
-     "maddeler": [
-      "KDV dahil mi?",
-      "Nakliye ve montaj",
-      "Zemin ve temel",
-      "Veranda ve teras",
-      "Şömine, jakuzi",
-      "İç mobilya"
-     ],
-     "img": "ic-mekan-960.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "5 / 5",
-     "h": "Siz kaç m²<br><em>düşünüyorsunuz?</em>",
-     "boy": 80,
-     "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
-     "img": "bungalov-c-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/0df56edc-83b0-43f0-aac1-e6075ff3a5f1.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6ee53cfc-7711-4b4f-9524-85f48b5e7a5c.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a0e90abe-7dbb-4301-805c-bc21acf99008.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/399e39dc-5c0d-46c7-8b73-f5e32f9a49c9.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/7558b33c-95f5-4cf7-90ce-5543ccb89b98.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/5d3a98cc-aa0e-496c-81cc-f95cb6bb9b0c.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18056898362820971",
+        "zaman": "2026-12-23 19:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/0df56edc-83b0-43f0-aac1-e6075ff3a5f1.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6ee53cfc-7711-4b4f-9524-85f48b5e7a5c.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a0e90abe-7dbb-4301-805c-bc21acf99008.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/399e39dc-5c0d-46c7-8b73-f5e32f9a49c9.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/7558b33c-95f5-4cf7-90ce-5543ccb89b98.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/5d3a98cc-aa0e-496c-81cc-f95cb6bb9b0c.jpg",
-   "reels": []
-  }
- }
 }
