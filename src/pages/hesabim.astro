@@ -173,7 +173,7 @@ import { SITE } from '../site.config';
         teklifler.length ? h('div', { class: 'hs-tkler' }, ...(t.teklifler.some((x: any) => x.kdvDahil) && t.teklifler.some((x: any) => !x.kdvDahil) ? [h('p', { class: 'small tk-uyari' }, 'Bazı teklifler KDV dahil, bazıları KDV hariç; fiyata dahil işler de farklı. Karşılaştırırken ikisine birlikte bakın.')] : []), ...teklifler.map((x: any, i: number) => teklifKart(x, i === 0 && t.teklifler.length > 1 && !(t.teklifler.some((y: any) => y.kdvDahil) && t.teklifler.some((y: any) => !y.kdvDahil)), t)))
           : h('p', { class: 'small muted', style: { margin: 0 } }, acik ? `Talebiniz firmalara iletildi. Fiyat veren firmalar burada ve e-postanızda görünecek; süre dolunca tüm teklifler tek tabloda gelir.` : 'Bu talebe sistem üzerinden fiyat girilmedi; ekibimiz sizinle iletişime geçecek.'),
         t.teklifler.length && !veri?.siparisler?.length ? surecKutu(t) : null,
-        (t.sorular || []).length ? h('div', { class: 'hs-sorular' }, h('b', { class: 'small' }, 'Fiyat vermeden önce size soru soran firmalar'), h('span', { class: 'xs muted' }, 'Yanıtlarsanız firma daha doğru fiyat verir. Adınız ve iletişim bilgileriniz fiyat verene kadar firmaya gizli kalır.'), ...t.sorular.map((x: any) => { const k = mesajKutu(x, t) as HTMLDetailsElement; k.open = true; (k.querySelector('summary') as HTMLElement).textContent = `${x.firma} soruyor (${x.mesajlar.length})`; return k; })) : null,
+        (t.sorular || []).length ? h('div', { class: 'hs-sorular' }, h('b', { class: 'small' }, 'Fiyat vermeden önce size soru soran firmalar'), h('span', { class: 'xs muted' }, 'Yanıtlarsanız firma daha doğru fiyat verir. Adınız ve iletişim bilgileriniz, siz bir teklifle ilgilendiğinizi söyleyene kadar gizli kalır.'), ...t.sorular.map((x: any) => { const k = mesajKutu(x, t) as HTMLDetailsElement; k.open = true; (k.querySelector('summary') as HTMLElement).textContent = `${x.firma} soruyor (${x.mesajlar.length})`; return k; })) : null,
         kisa && t.teklifler.length > 3 ? h('button', { class: 'btn btn-l btn-s', type: 'button', style: { alignSelf: 'flex-start' }, onclick: () => ac('talepler') }, `Tüm ${t.teklifler.length} teklifi gör`) : null);
     }
 
@@ -187,7 +187,7 @@ import { SITE } from '../site.config';
       if (T.length) { parcalar.push(h('h2', { class: 'hs-h2' }, 'Son talebiniz'), talepKart(T[0], true)); }
       else parcalar.push(h('div', { class: 'hs-bos box' },
         h('b', { style: { fontSize: '1.15rem' } }, 'Henüz teklif almadınız'),
-        h('p', { class: 'small muted', style: { margin: '4px 0 14px' } }, `Bir kez yazın; uygun firmalar ${SAAT} saat içinde fiyat versin. İletişim bilgileriniz yalnızca fiyat veren firmayla paylaşılır.`),
+        h('p', { class: 'small muted', style: { margin: '4px 0 14px' } }, `Bir kez yazın; uygun firmalar ${SAAT} saat içinde fiyat versin. Adınız ve telefonunuz, siz bir teklifle ilgilendiğinizi söyleyene kadar firmaya açılmaz.`),
         h('div', { class: 'hs-yol' },
           h('a', { href: '/evini-bul/' }, h('b', {}, '1. Evinizi bulun'), h('span', {}, 'Tip, m², oda ve bütçe ile uygun modeller')),
           h('a', { href: '/teklif-al/' }, h('b', {}, '2. Teklif alın'), h('span', {}, 'Talebiniz firmalara isimsiz gider')),

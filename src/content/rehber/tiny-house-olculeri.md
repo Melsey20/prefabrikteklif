@@ -1,6 +1,6 @@
 ---
 baslik: "Tiny house ölçüleri: kaç metrekare olmalı? Genişlik, uzunluk ve yükseklik sınırları"
-title: Tiny House Ölçüleri ve Kaç m² Olmalı? (2026)
+title: "Tiny House Ölçüleri 2026: En, Boy, Yükseklik ve Kaç m²?"
 aciklama: Tiny house kaç metrekare olur, en fazla kaç metre genişlikte olabilir? Yoldaki 2,55 m ve 4 m sınırları, asma kat, kişi sayısına göre ölçü ve m² fiyatları.
 kategori: Tiny house
 tarih: 2026-11-25

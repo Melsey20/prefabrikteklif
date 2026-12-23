@@ -1,16 +1,38 @@
 ---
-import Sayfa from '../components/Sayfa.astro';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import { SITE } from '../site.config';
-const wa = SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}` : '';
+const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'İletişim', url: `${SITE.url}/iletisim/`, inLanguage: 'tr-TR', about: { '@id': `${SITE.url}/#org` } }];
+const konular = [
+  { b: 'Ev arıyorum', s: 'Ölçünüzü, ilinizi ve bütçenizi yazın; firmalardan ücretsiz fiyat alın.', url: '/teklif-al/', a: 'Teklif al' },
+  { b: 'Teklifimi ya da sürecimi soracağım', s: 'Gelen teklifler, mesajlar ve süreç adımları hesabınızda.', url: '/hesabim/', a: 'Hesabıma git' },
+  { b: 'Firma sahibiyim', s: 'Firmanızı ekleyin, listelenen bilgilerinizi güncelleyin ya da düzeltme isteyin.', url: '/firmalar-icin/', a: 'Firmalar için' },
+  { b: 'Yanlış bilgi ya da şikâyet', s: 'Hatalı fiyatı veya bir firmayla yaşadığınız sorunu aşağıdaki formdan yazın.', url: '#bize-yazin', a: 'Mesaj yazın' },
+];
 ---
-<Sayfa title="İletişim" h1="İletişim" description={`${SITE.ad} iletişim: prefabrik, tiny house ve modüler ev teklifleri, firma üyeliği ve reklam için bize e-postayla ulaşın.`}>
-  {SITE.sirketUnvani && <p><strong>{SITE.sirketUnvani}</strong></p>}
-  {SITE.adres && <p>{SITE.adres}</p>}
-  <ul>
-    {SITE.eposta && <li>E-posta: <a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></li>}
-    {SITE.telefon && <li>Telefon: <a href={`tel:${SITE.telefon.replace(/\s/g, '')}`}>{SITE.telefon}</a></li>}
-    {wa && <li><a href={wa} rel="noopener">WhatsApp’tan yazın</a></li>}
-    {SITE.instagram && <li>Instagram: <a href={`https://instagram.com/${SITE.instagram}`} rel="noopener">@{SITE.instagram}</a></li>}
-  </ul>
-  <p>Teklif almak için <a href="/teklif-al/">teklif formunu</a>, firmanızı eklemek için <a href="/firma-kayit/">firma kayıt formunu</a> kullanın.</p>
-</Sayfa>
+<Base title="İletişim: Bize Yazın, 1 İş Gününde Dönelim" description={`${SITE.ad} iletişim: teklif, fiyat düzeltme, firma üyeliği, reklam ve şikâyetler için bize yazın. ${SITE.sirketUnvani}, ${SITE.adres}.`} jsonLd={ld}>
+  <div class="wrap narrow">
+    <Crumbs items={[{ ad: 'İletişim' }]} />
+    <article class="prose">
+      <h1>İletişim</h1>
+      <p>Ne için yazdığınızı seçin; sizi doğru yere götürelim. Mesajlara 1 iş günü içinde e-postayla dönüyoruz.</p>
+    </article>
+    <section class="soz-grid" aria-label="İletişim konuları">
+      {konular.map((x) => <a class="card" href={x.url} style="text-decoration:none;color:inherit"><b>{x.b}</b><span class="small muted">{x.s}</span><span class="small" style="color:var(--green);font-weight:800;margin-top:auto">{x.a} →</span></a>)}
+    </section>
+    <section class="box" style="margin-top:14px">
+      <h2 style="margin:0 0 10px;font-size:1.1rem">Künye</h2>
+      <dl class="kunye">
+        <dt>İşleten</dt><dd>{SITE.sirketUnvani} (<a href="/hakkimizda/">hakkımızda</a>)</dd>
+        <dt>Adres</dt><dd>{SITE.adres}</dd>
+        <dt>E-posta</dt><dd><a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></dd>
+        {SITE.telefon && <><dt>Telefon</dt><dd><a href={`tel:${SITE.telefon.replace(/\s/g, '')}`}>{SITE.telefon}</a></dd></>}
+        {SITE.instagram && <><dt>Instagram</dt><dd><a href={`https://www.instagram.com/${SITE.instagram}/`} rel="me noopener">@{SITE.instagram}</a></dd></>}
+      </dl>
+    </section>
+  </div>
+  <script>
+    // İletişim sayfasında mesaj formu açık gelir
+    const by = document.getElementById('bize-yazin') as HTMLDetailsElement | null; if (by) by.open = true;
+  </script>
+</Base>

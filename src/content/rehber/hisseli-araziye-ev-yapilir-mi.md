@@ -1,6 +1,6 @@
 ---
 baslik: Hisseli araziye ev yapılır mı? Prefabrik ev için muvafakat, ruhsat ve riskler
-title: Hisseli Araziye Ev Yapılır mı? Şartlar ve Riskler (2026)
+title: Hisseli Tarlaya veya Arsaya Prefabrik Ev Yapılır mı? (2026)
 aciklama: Hisseli tapulu arsa veya tarlaya prefabrik ev kurulur mu? Hissedar muvafakati, yapı ruhsatı, kullanım anlaşması, ortaklığın giderilmesi ve 2026 kuralları.
 kategori: Arsa ve zemin
 tarih: 2026-11-07

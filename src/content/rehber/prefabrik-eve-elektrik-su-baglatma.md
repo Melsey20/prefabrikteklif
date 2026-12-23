@@ -1,6 +1,6 @@
 ---
 baslik: Prefabrik eve elektrik ve su nasıl bağlatılır? İskân, abonelik ve şebeke dışı seçenekler
-title: Prefabrik Eve Elektrik ve Su Bağlatma Rehberi (2026)
+title: Prefabrik Eve Elektrik ve Su Bağlanır mı? Şartlar (2026)
 aciklama: Prefabrik, çelik ve konteyner eve elektrik, su ve doğal gaz aboneliği için gereken izinler, iskân şartı, tarım arazisi kuralları, kuyu ve güneş paneli.
 kategori: Arsa ve zemin
 tarih: 2026-11-16

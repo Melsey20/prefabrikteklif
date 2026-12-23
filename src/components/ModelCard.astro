@@ -24,7 +24,7 @@ const kat = katYazi(m);
     <ul class="tags" aria-label="Fiyat kapsamı">{tags.map((t) => <li class={t.c}>{t.ad}</li>)}</ul>
     {m.uyari && <p class="warn">{m.uyari}</p>}
     <div class="pr">
-      <span><strong data-fiyat-yazi>{fiyatYazi(m)}</strong>{m.m2Fiyat && <span class="m2">{sayi(m.m2Fiyat)} TL / m²</span>}</span>
+      <span><strong data-fiyat-yazi>{fiyatYazi(m).replace(/ \+ KDV$/, '').replace(/ TL$/, '\u00a0TL')}{/ \+ KDV$/.test(fiyatYazi(m)) && <span class="kdv"> + KDV</span>}</strong>{m.m2Fiyat && <span class="m2">{sayi(m.m2Fiyat)} TL / m²</span>}</span>
       <label class="cmp"><input type="checkbox" data-cmp={id} /> Karşılaştır</label>
     </div>
   </div>

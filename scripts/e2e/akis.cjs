@@ -34,7 +34,7 @@ async function giris(p, eposta, hedef) {
   // 1) Ana sayfa, menü, çerez
   let { ctx, p } = await yeniSayfa(1440);
   await p.goto(B + '/');
-  assert.equal(await p.locator('h1').first().textContent(), 'Hayalindeki evi 1 dakikada bul');
+  assert.equal(await p.locator('h1').first().textContent(), 'Hayalinizdeki evi 1 dakikada bulun');
   await p.click('#mm > button'); assert.ok(await p.locator('#mm-panel').isVisible()); await p.keyboard.press('Escape');
   await p.click('[data-consent="0"]'); assert.ok(await p.locator('#consent').isHidden());
   adim('Ana sayfa, mega menü, çerez bandı');
@@ -89,14 +89,14 @@ async function giris(p, eposta, hedef) {
   const fm = mails.find((m) => m.to === 'satis@kardesler.com');
   assert.ok(fm && !fm.html.includes('05321112233') && !fm.html.includes('Ali Veli'), 'firma e-postası isimsiz');
   adim('Teklif formu → firmaya isimsiz e-posta');
-  assert.ok(fm.html.includes('/firma-paneli/#talepler') && fm.html.includes('48 saat'), 'firma e-postası panele yönlendirir');
+  assert.ok(fm.html.includes('/firma-paneli/#talepler') && fm.html.includes('72 saat'), 'firma e-postası panele yönlendirir');
   const link = B + (await (await fetch(B + '/__davet?f=kardesler-celik-yapi')).json()).link;
   await p.goto(link); await p.waitForSelector('#f:not([hidden])');
   assert.ok(!(await p.content()).includes('05321112233'));
   await p.fill('#f input[name=fiyat]', '595000'); await p.check('#f input[value=nakliye]');
   await p.click('#f button[type=submit]'); await p.waitForSelector('#musteri:not([hidden])');
-  assert.ok((await p.locator('#musteri').textContent()).includes('05321112233'));
-  adim('Hızlı fiyat bağlantısıyla fiyat verildi → müşteri bilgisi açıldı');
+  assert.ok(!(await p.content()).includes('05321112233'), 'müşteri ilgilenene kadar telefon gizli');
+  adim('Hızlı fiyat bağlantısıyla fiyat verildi → müşteri bilgisi gizli kaldı');
   // Süreç yönetimi talebi
   await p.goto(B + '/teklif-al/?mod=surec&tip=prefabrik');
   await p.fill('input[name=ad]', 'Ali Veli'); await p.fill('input[name=telefon]', '05321112233'); await p.fill('input[name=eposta]', 'ali@ornek.com'); await p.selectOption('select[name=il]', 'Malatya');
@@ -105,7 +105,7 @@ async function giris(p, eposta, hedef) {
   adim('Süreç yönetimi talebi');
   // İkinci teklif talebi (firma panelinden fiyat + not verilecek)
   await p.goto(B + '/teklif-al/?tip=prefabrik&oda=3%2B1&m2=110&il=Malatya&firmalar=kardesler-celik-yapi');
-  await p.fill('input[name=ad]', 'Ali Veli'); await p.fill('input[name=telefon]', '05337778899'); await p.fill('input[name=eposta]', 'ali@ornek.com');
+  await p.selectOption('select[name=butce]', '500000-1000000'); await p.fill('input[name=ad]', 'Ali Veli'); await p.fill('input[name=telefon]', '05337778899'); await p.fill('input[name=eposta]', 'ali@ornek.com');
   await p.check('label[data-mfield=teklif] input[name=riza]');
   await Promise.all([p.waitForURL('**/teklif-alindi/**'), p.click('#gonder')]);
   await ctx.close();
@@ -113,6 +113,7 @@ async function giris(p, eposta, hedef) {
   // 4) Firma paneli
   ({ ctx, p } = await yeniSayfa(1280));
   await giris(p, 'satis@kardesler.com', '/firma-paneli/');
+  await p.waitForSelector('#fp-app:not([hidden])'); await p.waitForTimeout(800); assert.equal(await p.locator('.dlg').count(), 0, 'girişte onay verildiyse sözleşme penceresi yeniden çıkmaz');
   await p.waitForSelector('#fp-app:not([hidden])');
   await p.screenshot({ path: '/tmp/e2e-firma.png' });
   assert.ok((await p.locator('#p-urunler tbody tr').count()) >= 6);
@@ -136,20 +137,20 @@ async function giris(p, eposta, hedef) {
   await p.click('.dlg button[type=submit]'); await p.waitForSelector('.dlg', { state: 'detached' });
   await p.waitForSelector('#p-urunler .note-a');
   await p.click('[data-sekme="talepler"]'); await p.waitForSelector('#p-talepler .item');
-  assert.ok((await p.locator('#p-talepler').textContent()).includes('05321112233'), 'fiyat verilen talepte müşteri görünür');
+  assert.ok(!(await p.locator('#p-talepler').textContent()).includes('05321112233'), 'fiyat verilse de müşteri ilgilenene kadar gizli');
   // Teklif bekleyenler: üye firma panelden fiyat + not verir, müşteri bilgisi açılır
   assert.ok(!(await p.locator('#p-talepler').textContent()).includes('05337778899'), 'fiyat vermeden müşteri gizli');
   await p.locator('#p-talepler button', { hasText: 'Fiyat ver' }).first().click();
   await p.fill('.dlg input[name=fiyat]', '820000'); await p.check('.dlg input[name=dahil][value=montaj]');
   await p.fill('.dlg textarea[name=not]', 'Arsa eğimliyse zemin betonu +40.000 TL. Nakliye 300 km’ye kadar dahil.');
   await p.click('.dlg button[type=submit]'); await p.waitForSelector('.dlg .okmsg');
-  assert.ok((await p.locator('.dlg .okmsg').textContent()).includes('05337778899'), 'fiyat sonrası müşteri bilgisi');
+  assert.ok(!(await p.locator('.dlg .okmsg').textContent()).includes('05337778899'), 'fiyat sonrası müşteri bilgisi gizli');
   await p.keyboard.press('Escape'); await p.waitForSelector('.dlg', { state: 'detached' }).catch(() => {});
   await p.waitForFunction(() => (document.querySelector('#p-talepler')?.textContent || '').includes('820.000'));
   await p.click('[data-sekme="geri-bildirim"]');
   await p.selectOption('#gb-form select[name=tur]', 'hata'); await p.fill('#gb-form input[name=konu]', 'Fotoğraf yükleme'); await p.fill('#gb-form textarea[name=mesaj]', 'Telefondan fotoğraf eklemek istiyoruz.');
   await p.click('#gb-form button[type=submit]'); await p.waitForSelector('#p-gb .item');
-  adim('Firma paneli: Teklif bekleyenler’den fiyat + not verildi; ürün güncelleme ve fotoğraflı yeni ürün onaya gitti, talepte müşteri görünür, geri bildirim gönderildi');
+  adim('Firma paneli: Teklif bekleyenler’den fiyat + not verildi; ürün güncelleme ve fotoğraflı yeni ürün onaya gitti, müşteri ilgilenene kadar gizli, geri bildirim gönderildi');
   await ctx.close();
 
   // 5) Yönetim paneli

@@ -95,7 +95,7 @@ test('hesap onayı kaydedilir; telefonla girişte kullanıcı oluşur', async ()
   assert.equal((await call('POST', '/api/onay', { tok: 'tok-tel', body: { belgeler: ['kullanici', 'kvkk', 'gizlilik', 'uydurma'], tur: 'kayit' } })).statusCode, 200);
   const o = db.dump('onaylar/').map(([, v]) => v)[0];
   assert.deepEqual(o.belgeler.map((x) => x.kod), ['kullanici', 'kvkk', 'gizlilik']); assert.equal(o.telefon, '+905321112233');
-  assert.equal((await db.collection('kullanicilar').doc('p1').get()).data().onaylar.kullanici, '2026-11');
+  assert.equal((await db.collection('kullanicilar').doc('p1').get()).data().onaylar.kullanici, '2026-12');
   assert.equal((await call('POST', '/api/onay', { body: { belgeler: ['kvkk'] } })).statusCode, 401);
 });
 

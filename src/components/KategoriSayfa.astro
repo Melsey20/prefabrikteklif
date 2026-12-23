@@ -92,7 +92,7 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
       <aside class="sticky-side">
         <div class="box dk">
           <h2 style="margin-top:0;font-size:1.2rem">{SITE.teklifSaat} saatte teklif al</h2>
-          <p class="small">Bir kez yazın; kriterlerinize uyan firmalar fiyat versin. Bilgileriniz yalnızca fiyat veren firmayla paylaşılır. Ücretsiz.</p>
+          <p class="small">Bir kez yazın; kriterlerinize uyan firmalar fiyat versin. Adınız ve telefonunuz, siz bir teklifle ilgilendiğinizi söyleyene kadar firmaya açılmaz. Ücretsiz.</p>
           <a class="btn btn-w btn-block" href={`/teklif-al/?tip=${encodeURIComponent(tip)}`}>Teklif al</a>
           <a class="btn btn-block" style="margin-top:8px;border:1.5px solid #5c6f63;color:#fff" href={`/teklif-al/?mod=surec&tip=${encodeURIComponent(tip)}`}>Süreci siz yönetin</a>
         </div>

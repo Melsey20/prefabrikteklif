@@ -34,7 +34,10 @@ const ld = [{
 const ana = (katTip.length ? katTip[0] : f.tipler[0]) || 'prefabrik';
 // Firma hakkında ve piyasa bağlamı: ürettiği tiplerde Türkiye geneli fiyatlar, aynı ildeki diğer üreticiler
 const tipOzet = f.tipler.filter((t) => TIPLER[t]).map((t) => ({ t, ad: TIPLER[t].ad, slug: TIPLER[t].slug, s: istatistik(models.filter((m) => m.tip === t)) }));
-const ayniIl = f.il ? firms.filter((x) => x.il === f.il && x.slug !== f.slug).sort((a, b) => b.modelSayisi - a.modelSayisi).slice(0, 8) : [];
+// Halka: her firma kendinden sonraki 8 firmayı gösterir; böylece hiçbir firma sayfası bağlantısız kalmaz
+const halka = (l: typeof firms) => { const i = l.findIndex((x) => x.slug === f.slug); return Array.from({ length: Math.min(8, l.length - 1) }, (_, k) => l[(i + 1 + k) % l.length]); };
+const ayniIl = f.il ? halka(firms.filter((x) => x.il === f.il)) : [];
+const ayniTip = halka(firms.filter((x) => x.slug === f.slug || x.tipler.includes(ana))).filter((x) => !ayniIl.includes(x));
 const urunGrup = [...new Set(f.urunTipleri.map((u) => u.trim().toLocaleLowerCase('tr')).filter(Boolean))];
 const tipYazi = tipler.length > 1 ? `${tipler.slice(0, -1).join(', ')} ve ${tipler.at(-1)}` : tipler[0] || 'prefabrik yapı';
 ---
@@ -72,7 +75,7 @@ const tipYazi = tipler.length > 1 ? `${tipler.slice(0, -1).join(', ')} ve ${tipl
       <aside>
         <div class="box dk">
           <a class="btn btn-w btn-block" href={`/teklif-al/?firmalar=${f.slug}&tip=${encodeURIComponent(ana)}`}>Bu firmadan teklif al</a>
-          <p class="small" style="margin:10px 0 0">Bilgileriniz yalnızca fiyat vermeyi kabul ederse firmayla paylaşılır.</p>
+          <p class="small" style="margin:10px 0 0">Talebiniz isimsiz gider. Adınız ve telefonunuz, siz bir teklifle ilgilendiğinizi söyleyene kadar firmaya açılmaz.</p>
           <details class="soru-k" style="margin-top:12px">
             <summary class="btn btn-g btn-block" style="list-style:none;cursor:pointer">Firmaya soru sor</summary>
             <form class="form soru-f" data-firma={f.slug} novalidate style="gap:8px;margin-top:10px;background:#fff;color:var(--ink);border-radius:12px;padding:12px">
@@ -115,6 +118,12 @@ const tipYazi = tipler.length > 1 ? `${tipler.slice(0, -1).join(', ')} ve ${tipl
         <>
           <h3>{f.il} ilindeki diğer üreticiler</h3>
           <ul style="display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none">{ayniIl.map((x) => <li><a href={`/firma/${x.slug}/`}>{x.kisaAd}</a>{x.modelSayisi ? <span class="muted small"> · {x.modelSayisi} model</span> : null}</li>)}</ul>
+        </>
+      )}
+      {ayniTip.length > 0 && (
+        <>
+          <h3>Benzer ürün yapan firmalar</h3>
+          <ul style="display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none">{ayniTip.map((x) => <li><a href={`/firma/${x.slug}/`}>{x.kisaAd}</a>{x.il ? <span class="muted small"> · {x.il}</span> : null}</li>)}</ul>
         </>
       )}
     </section>

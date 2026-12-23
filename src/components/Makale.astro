@@ -11,7 +11,7 @@ const slug = Astro.props.slug || Astro.url.pathname.split('/').filter(Boolean).p
 const url = new URL(Astro.url.pathname, SITE.url).href;
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, inLanguage: 'tr-TR', image: new URL(`/img/${gorsel}-og.jpg`, SITE.url).href,
-  datePublished: tarih, dateModified: tarih, author: { '@type': 'Organization', name: `${SITE.ad} Rehber Ekibi`, url: SITE.url }, publisher: { '@id': `${SITE.url}/#org` },
+  datePublished: tarih, dateModified: tarih, author: { '@type': 'Organization', name: `${SITE.ad} Rehber Ekibi`, url: `${SITE.url}/hakkimizda/` }, publisher: { '@id': `${SITE.url}/#org` },
   mainEntityOfPage: url, articleSection: kategori,
 }];
 const ilgili = yazilar.filter((y) => y.slug !== slug).sort((a, b) => Number(b.kategori === kategori) - Number(a.kategori === kategori)).slice(0, 3);
@@ -22,7 +22,7 @@ const ilgili = yazilar.filter((y) => y.slug !== slug).sort((a, b) => Number(b.ka
     <article class="prose">
       <p class="xs" style="margin:0 0 6px;font-weight:800;color:var(--green);text-transform:uppercase">{kategori}</p>
       <h1>{h1}</h1>
-      <p class="small muted">Güncelleme: {tarihYazi(tarih)}{sure ? ` · ${sure} dk okuma` : ''} · {SITE.ad} Rehber Ekibi · Bu yazı genel bilgi verir, hukuki veya mali görüş değildir.</p>
+      <p class="small muted">Güncelleme: {tarihYazi(tarih)}{sure ? ` · ${sure} dk okuma` : ''} · <a href="/hakkimizda/">{SITE.ad} Rehber Ekibi</a> · Bu yazı genel bilgi verir, hukuki veya mali görüş değildir.</p>
       <img src={img(gorsel, 960)} srcset={`${img(gorsel, 480)} 480w, ${img(gorsel, 960)} 960w`} sizes="(max-width: 800px) 100vw, 740px" alt="" width="960" height="540" fetchpriority="high" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin:6px 0 18px" />
       <slot />
       {sss.length > 0 && <Faq items={sss} />}
@@ -35,7 +35,7 @@ const ilgili = yazilar.filter((y) => y.slug !== slug).sort((a, b) => Number(b.ka
     </article>
     <div class="box dk" style="margin-top:24px">
       <h2 style="margin-top:0;font-size:1.2rem">Firmalardan {SITE.teklifSaat} saatte teklif alın</h2>
-      <p class="small">Kriterlerinize uyan firmalar fiyat versin; teklifler tek tabloda gelsin. Bilgileriniz yalnızca fiyat veren firmayla paylaşılır.</p>
+      <p class="small">Kriterlerinize uyan firmalar fiyat versin; teklifler tek tabloda gelsin. Adınız ve telefonunuz, siz bir teklifle ilgilendiğinizi söyleyene kadar firmaya açılmaz.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-w" href="/teklif-al/">Ücretsiz teklif al</a><a class="btn" style="border:1.5px solid #5c6f63;color:#fff" href="/evini-bul/">Size uygun evi bulun</a></div>
     </div>
     {ilgili.length > 0 && (

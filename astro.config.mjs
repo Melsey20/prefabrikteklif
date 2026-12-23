@@ -7,7 +7,7 @@ const meta = JSON.parse(fs.readFileSync('./src/data/meta.json', 'utf8'));
 const yaziTarih = Object.fromEntries(fs.readdirSync('./src/content/rehber').filter((f) => f.endsWith('.md')).map((f) => [f.replace(/\.md$/, ''), (fs.readFileSync(`./src/content/rehber/${f}`, 'utf8').match(/^tarih:\s*"?(\d{4}-\d{2}-\d{2})/m) || [])[1]]));
 
 // Sayfa şablonları (başlık, fiyat analizi vb.) en son ne zaman içerik olarak değişti: şablonda kalıcı bir içerik değişikliği yapınca güncelleyin
-const SABLON_TARIH = '2026-12-10';
+const SABLON_TARIH = '2026-12-23';
 const enYeni = (...t) => t.filter(Boolean).sort().pop();
 
 export default defineConfig({
@@ -17,7 +17,7 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     sitemap({
-      filter: (page) => !/\/(teklif-alindi|teklif-ver|yorum-yaz|404|hesabim|firma-paneli|yonetim|giris|model|karsilastir|favorilerim)\//.test(page),
+      filter: (page) => !/\/(teklif-alindi|teklif-ver|yorum-yaz|404|hesabim|firma-paneli|yonetim|giris|model|karsilastir|favorilerim|bildirim-iptal|sifre-belirle)\//.test(page),
       changefreq: 'weekly',
       serialize(item) {
         const m = item.url.match(/\/rehber\/([^/]+)\/$/);

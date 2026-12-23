@@ -92,9 +92,10 @@ export async function sifreSifirla(e: string) { await sendPasswordResetEmail(awa
 export async function cikis() { await signOut(await auth()); try { localStorage.removeItem('pt_user'); Object.keys(localStorage).filter((k) => k.startsWith('pt_hesap_')).forEach((k) => localStorage.removeItem(k)); } catch { /* */ } }
 
 export interface Ben { uid: string; eposta: string; telefon?: string; dogrulandi: boolean; ad: string; rol: 'kullanici' | 'firma' | 'admin'; firma: string | null; onaylar?: Record<string, string> }
-// Yasal metin sürümü (functions/app.js SOZLESME ile aynı tutulur). Sürüm değişince kullanıcıdan yeniden onay istenir.
+// Kabul edilen en eski onay sürümü. Sunucu (functions/app.js SOZLESME) daha yeni sürüm kaydedebilir; bu tarihten eski ya da hiç onay yoksa yeniden sorulur.
+// Kullanıcının yükümlülüğünü artıran bir değişiklikte yükseltin (önce functions yayınlanmış olmalı).
 export const SOZLESME_SURUM = '2026-11';
-export const eksikOnaylar = (b: Ben) => (b.rol === 'firma' ? ['kullanici', 'kvkk', 'gizlilik', 'firma', 'abonelik'] : ['kullanici', 'kvkk', 'gizlilik']).filter((k) => b.onaylar?.[k] !== SOZLESME_SURUM);
+export const eksikOnaylar = (b: Ben) => (b.rol === 'firma' ? ['kullanici', 'kvkk', 'gizlilik', 'firma', 'abonelik'] : ['kullanici', 'kvkk', 'gizlilik']).filter((k) => (b.onaylar?.[k] || '') < SOZLESME_SURUM);
 export async function onayVer(belgeler: string[], tur = 'hesap', pazarlama = false) { await api('/api/onay', { belgeler: [...belgeler, ...(pazarlama ? ['pazarlama'] : [])], tur }); }
 // Girişten sonra: rolü al, favorileri hesapla birleştir
 export async function oturumAc(): Promise<Ben | null> {

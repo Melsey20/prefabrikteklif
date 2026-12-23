@@ -68,14 +68,14 @@ import Base from '../layouts/Base.astro';
                h('ol', { class: 'small', style: { margin: 0, paddingLeft: '18px', display: 'grid', gap: '4px' } },
                  h('li', {}, 'Firmanızı kaydedin (birkaç dakika sürer).'),
                  h('li', {}, 'Başvurunuz onaylanınca üyeliğiniz ödeme yapmadan açılır, “Üyeliğiniz aktif” e-postası gelir.'),
-                 h('li', {}, 'Bu talebe ve size uyan yeni taleplere panelinizden fiyat verirsiniz; fiyat verdiğinizde müşterinin adı, telefonu ve e-postası açılır.')),
+                 h('li', {}, 'Bu talebe ve size uyan yeni taleplere panelinizden fiyat verirsiniz; müşteri teklifinizle ilgilenirse adı, telefonu ve e-postası panelinizde açılır.')),
                h('a', { class: 'btn btn-p', href: d.kayitLink, style: { alignSelf: 'flex-start' } }, '1 ay ücretsiz başlayın')]
             : [h('b', {}, 'Bu talebe fiyat vermek için firma üyeliği gerekiyor'),
                h('ol', { class: 'small', style: { margin: 0, paddingLeft: '18px', display: 'grid', gap: '4px' } },
                  h('li', {}, 'Firmanızı kaydedin (birkaç dakika sürer).'),
                  h('li', {}, 'Kaydınız onaylanınca üyelik ödeme bağlantısı e-postanıza gelir.'),
                  h('li', {}, 'Ödemeniz onaylanınca “Üyeliğiniz aktif” e-postası gelir; bu talebe ve size uyan yeni taleplere panelinizden fiyat verirsiniz.')),
-               h('span', { class: 'xs muted' }, 'Müşterinin adı ve iletişim bilgileri, fiyat verdiğinizde açılır.'),
+               h('span', { class: 'xs muted' }, 'Müşterinin adı ve iletişim bilgileri, teklifinizle ilgilendiğini bildirince açılır.'),
                h('a', { class: 'btn btn-p', href: d.kayitLink, style: { alignSelf: 'flex-start' } }, 'Firmamı kaydet')]));
           u.hidden = false; return;
         }

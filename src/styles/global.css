@@ -932,3 +932,31 @@ body:has(.app) .by-dis { display: none; }
 .mk-kon .mj-kutu > summary { display: none; }
 .mk-kon .mj-kutu { border: 0; padding: 0; margin-top: 4px; }
 .mk-uyari { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #eaf5ee; border: 1.5px solid #b9dcc7; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
+
+/* ---------- Güven alanları (ana sayfa, hakkımızda, iletişim) ---------- */
+.soz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.soz-grid .card b { font-size: 1.02rem; letter-spacing: -0.01em; }
+.soz-grid a.card:hover { border-color: var(--green); }
+.guven { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 26px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 24px 26px; margin: 0; }
+.guven > div { display: flex; flex-direction: column; gap: 4px; }
+.guven b { font-size: 1.02rem; letter-spacing: -0.01em; }
+.guven span { font-size: .88rem; color: var(--muted); line-height: 1.45; }
+.guven-alt { margin: 10px 0 0; font-size: .88rem; }
+.kunye { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0; }
+.kunye dt { color: var(--muted); font-size: .9rem; }
+.kunye dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 960px) { .guven { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .soz-grid, .guven { grid-template-columns: 1fr; } .guven { padding: 18px; border-radius: 18px; } .kunye { grid-template-columns: 1fr; gap: 2px; } .kunye dd { margin-bottom: 8px; } }
+/* Fiyatta "+ KDV" ayrı satıra düşmesin */
+.mcard .pr strong .kdv { display: block; margin-top: 3px; font-size: .68em; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+/* Teklif formu: telefonda seçenekler iki sütun (sayfa kısalır) */
+@media (max-width: 560px) {
+  .form .two.sec2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form .two.sec2 .opt { padding: 0 10px; gap: 8px; font-size: .9rem; line-height: 1.2; min-height: 48px; }
+  .form .two.sec2 .opt input { width: 18px; height: 18px; flex: none; }
+  .band .btns .btn { white-space: nowrap; padding-inline: 14px; }
+  /* Çerez kutusu telefonda kısa kalsın: teklif düğmesini ve formu örtmesin */
+  .consent { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; gap: 8px; font-size: .78rem; line-height: 1.35; border-radius: 14px; }
+  .consent .b .btn { min-height: 40px; }
+  body.has-mbar .consent { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}

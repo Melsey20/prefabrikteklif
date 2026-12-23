@@ -277,6 +277,12 @@ for tip in TIP:
     }
 
 AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+# Toplu tarama sonucu (data/raw/kontrol_tarama.json): fiyatı firmanın sayfasında aynen bulunan modellerin kontrol tarihi
+_kt = os.path.join(ROOT, 'data', 'raw', 'kontrol_tarama.json')
+if os.path.exists(_kt):
+    _t = json.load(open(_kt, encoding='utf-8')); _ids = set(_t['modeller'])
+    for m in models:
+        if f"{m['firma']}/{m['slug']}" in _ids and _t['tarih'] > m['kontrol']: m['kontrol'] = _t['tarih']
 # Site genelindeki "fiyatlar X'de kontrol edildi" yazısı: modellerin en az %10'unu kapsayan en son toplu kontrol.
 # Tek bir firmanın güncellenmesi (ör. firma düzeltme isteği) tüm fiyatlar o gün kontrol edilmiş gibi gösterilmez.
 from collections import Counter

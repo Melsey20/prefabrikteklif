@@ -5,7 +5,7 @@ import { SITE } from '../site.config';
 import { TIPLER, TIP_SIRA, ILLER, firms } from '../lib/data';
 const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
 ---
-<Base title={`Ücretsiz Teklif Al: ${SITE.teklifSaat} Saatte Firmalardan Fiyat`} description={`Bir kez yazın; prefabrik, çelik, tiny house ve konteyner ev firmaları ${SITE.teklifSaat} saat içinde fiyat versin. Talebiniz isimsiz gider; bilgileriniz yalnızca fiyat veren firmayla paylaşılır. Ücretsiz.`}>
+<Base title={`Ücretsiz Teklif Al: ${SITE.teklifSaat} Saatte Firmalardan Fiyat`} description={`Bir kez yazın; prefabrik, çelik, tiny house ve konteyner ev firmaları ${SITE.teklifSaat} saat içinde fiyat versin. Talebiniz isimsiz gider; telefonunuz siz isteyene kadar gizli kalır. Ücretsiz.`}>
   <div class="wrap narrow">
     <Crumbs items={[{ ad: 'Teklif al' }]} />
     <p class="box" id="test-bant" hidden style="border-color:#c08a00;background:#fff6dd;margin:0 0 12px"><b>Test modu:</b> Bu talep yalnızca yönetici e-postalarımızla (prefabrikteklif@gmail.com vb.) kayıtlı, üyeliği aktif test firmalarına gider; gerçek firmalara hiçbir e-posta gitmez. Yönetici olarak giriş yapmış olmanız gerekir.</p>
@@ -13,9 +13,9 @@ const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
     <h1 id="t-h1" data-t={`${SITE.teklifSaat} saatte firmalardan teklif alın`}>{SITE.teklifSaat} saatte firmalardan teklif alın</h1>
     <div class="seg" role="tablist" aria-label="Talep türü" style="margin:6px 0 18px">
       <button type="button" role="tab" aria-selected="true" data-mod="teklif">{SITE.teklifSaat} saatte teklif</button>
-      <button type="button" role="tab" aria-selected="false" data-mod="surec">Süreci siz yönetin</button>
+      <button type="button" role="tab" aria-selected="false" data-mod="surec">Süreci biz yönetelim</button>
     </div>
-    <p class="muted" data-mtxt="teklif">Bir kez doldurun. Kriterlerinize uyan firmalar {SITE.teklifSaat} saat içinde fiyat verir; teklifler aynı kapsam başlıklarıyla tek tabloda size gelir. Ücretsiz.</p>
+    <p class="muted" data-mtxt="teklif">Bir kez doldurun. Talebiniz kriterlerinize uyan firmalara isimsiz gider; {SITE.teklifSaat} saatlik süre sonunda gelen teklifler tek tabloda size ulaşır. Ücretsiz ve bağlayıcı değil.</p>
     <p class="muted" data-mtxt="surec" hidden>Evi seçmenize yardım edelim, firmayı birlikte belirleyelim; sözleşmeden teslime kadar üretim, nakliye ve montajı adınıza yerinde takip edelim. Siz firmayla uğraşmazsınız. Ön görüşme ücretsizdir; süreç yönetimi için yalnızca ev bedelinin <b>%{SITE.komisyon}</b>’i kadar hizmet bedeli alırız, gizli ücret yoktur.</p>
 
     <form class="form" id="teklif" novalidate data-ga="teklif_gonder">
@@ -25,14 +25,14 @@ const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
         <h2 style="margin:0;font-size:1.1rem">Aradığınız ev</h2>
         <fieldset>
           <legend class="sr-only">Ev tipi</legend>
-          <div class="two">
+          <div class="two sec2">
             {TIP_SIRA.map((k, i) => <label class="opt"><input type="radio" name="tip" value={k} checked={k === 'prefabrik'} required /> {TIPLER[k].ad}</label>)}
             <label class="opt"><input type="radio" name="tip" value="agir-celik" required /> Ağır çelik yapı</label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Ne için kullanılacak?</legend>
-          <div class="two">
+          <div class="two sec2">
             <label class="opt"><input type="radio" name="amac" value="konut" checked /> Konut (ev)</label>
             <label class="opt"><input type="radio" name="amac" value="isyeri" /> İşyeri / ofis / dükkan</label>
             <label class="opt"><input type="radio" name="amac" value="fabrika" /> Fabrika / depo / atölye</label>
@@ -58,7 +58,7 @@ const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
         </div>
         <fieldset>
           <legend>Evin kurulacağı yer</legend>
-          <div class="two">
+          <div class="two sec2">
             <label class="opt"><input type="radio" name="arazi" value="imarli" checked /> İmarlı arsa</label>
             <label class="opt"><input type="radio" name="arazi" value="koy" /> Köy yerleşik alanı</label>
             <label class="opt"><input type="radio" name="arazi" value="tarla" /> Tarla / tarım arazisi</label>
@@ -101,7 +101,7 @@ const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
           <label class="f">E-posta<input type="email" name="eposta" autocomplete="email" required maxlength="120" /></label>
         </div>
         <div class="hp" aria-hidden="true"><label>Web sitesi<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <label class="chk" data-mfield="teklif"><input type="checkbox" name="riza" /> <span>Talep bilgilerimin firmalara <b>isimsiz</b> gönderilmesini; ad, telefon ve e-postamın yalnızca <b>fiyat vermeyi kabul eden firmalarla</b> paylaşılmasını kabul ediyor, bu aktarım için <a href="/kvkk-aydinlatma-metni/#acik-riza" target="_blank">açık rıza</a> veriyorum. <a href="/kullanici-sozlesmesi/" target="_blank">Kullanıcı sözleşmesini</a> ve <a href="/kvkk-aydinlatma-metni/" target="_blank">aydınlatma metnini</a> okudum, kabul ediyorum.</span></label>
+        <label class="chk" data-mfield="teklif"><input type="checkbox" name="riza" /> <span>Talep bilgilerimin firmalara <b>isimsiz</b> gönderilmesini; ad, telefon ve e-postamın yalnızca <b>teklifiyle ilgilendiğimi bildirdiğim firmalarla</b> paylaşılmasını kabul ediyor, bu aktarım için <a href="/kvkk-aydinlatma-metni/#acik-riza" target="_blank">açık rıza</a> veriyorum. <a href="/kullanici-sozlesmesi/" target="_blank">Kullanıcı sözleşmesini</a> ve <a href="/kvkk-aydinlatma-metni/" target="_blank">aydınlatma metnini</a> okudum, kabul ediyorum.</span></label>
         <label class="chk" data-mfield="surec" hidden><input type="checkbox" name="rizaSurec" /> <span>Bilgilerimin süreci yürütmek için {SITE.ad} ekibi ve birlikte seçeceğimiz firma ile paylaşılmasına <a href="/kvkk-aydinlatma-metni/#acik-riza" target="_blank">açık rıza</a> veriyorum. <a href="/surec-yonetimi-hizmet-sozlesmesi/" target="_blank">Hizmet sözleşmesi ve ön bilgilendirmeyi</a>, <a href="/kullanici-sozlesmesi/" target="_blank">kullanıcı sözleşmesini</a> ve <a href="/kvkk-aydinlatma-metni/" target="_blank">aydınlatma metnini</a> okudum, kabul ediyorum.</span></label>
         <label class="chk"><input type="checkbox" name="pazarlama" /> <span>Fiyat düşüşü ve yeni modellerden e-postayla haberdar olmak istiyorum (isteğe bağlı).</span></label>
         <p class="err" id="hata" role="alert" hidden></p>
@@ -110,11 +110,11 @@ const firmaAd = Object.fromEntries(firms.map((f) => [f.slug, f.kisaAd]));
     </form>
 
     <section class="box mint" style="margin-top:16px" data-mfield="teklif">
-      <h2 style="margin:0 0 12px;font-size:1.1rem;color:var(--green-d)">Bilgileriniz nasıl korunuyor?</h2>
+      <h2 style="margin:0 0 12px;font-size:1.1rem;color:var(--green-d)">Sizi neler bekliyor?</h2>
       <ol class="numlist">
         <li><span><b>Talebiniz isimsiz gider.</b> Firmalar yalnızca evin özelliklerini ve ili görür.</span></li>
-        <li><span><b>Firma fiyat vermeyi kabul eder.</b> Fiyatını giren firmaya adınız, telefonunuz ve e-postanız açılır.</span></li>
-        <li><span><b>{SITE.teklifSaat} saat sonra karşılaştırma.</b> Gelen teklifleri tek tabloda e-postanıza ve hesabınıza göndeririz.</span></li>
+        <li><span><b>{SITE.teklifSaat} saatlik teklif süresi.</b> Gelen teklifleri tek tabloda e-postanıza ve hesabınıza göndeririz. Hiç teklif gelmezse süre kendiliğinden 3 gün uzar, size haber veririz.</span></li>
+        <li><span><b>Kimin arayacağına siz karar verirsiniz.</b> Bir teklifte “İlgileniyorum” diyene kadar adınız, telefonunuz ve e-postanız firmaya açılmaz.</span></li>
       </ol>
     </section>
     <section class="box dk" style="margin-top:16px" data-mfield="surec" hidden>

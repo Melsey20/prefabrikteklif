@@ -29,7 +29,7 @@ const sss = [
             {liste.map((f) => <li data-firma={f.slug}><a href={`/firma/${f.slug}/`}><b>{f.kisaAd}</b></a> <span class="st-b g xs" data-uye-rozet={f.slug} hidden></span>{f.il ? <span class="small muted"> · {f.il}</span> : null}</li>)}
           </ul>
         ) : <p class="small muted">Liste hazırlanıyor.</p>}
-        <p class="small muted">Talebiniz bu firmalara ve çelik yapı üreten {celikFirma} firmaya daha iletilir. Bilgileriniz yalnızca fiyat veren firmayla paylaşılır.</p>
+        <p class="small muted">Talebiniz bu firmalara ve çelik yapı üreten {celikFirma} firmaya daha iletilir. Adınız ve telefonunuz, siz bir teklifle ilgilendiğinizi söyleyene kadar firmaya açılmaz.</p>
         <h2>Hangi yapılar için?</h2>
         <ul>
           <li>Fabrika ve üretim binaları, atölyeler</li>

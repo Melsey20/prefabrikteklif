@@ -1,6 +1,6 @@
 ---
 baslik: Prefabrik eve DASK yapılır mı? Zorunlu deprem sigortası ve konut sigortası rehberi
-title: Prefabrik Eve DASK Yapılır mı? Deprem Sigortası (2026)
+title: Prefabrik ve Ruhsatsız Eve DASK Yapılır mı? (2026)
 aciklama: Prefabrik, çelik ve konteyner eve zorunlu deprem sigortası (DASK) yapılır mı? Tapu ve ruhsat şartı, yapı tarzı seçimi, tiny house ve konut sigortası farkı.
 kategori: Ruhsat ve mevzuat
 tarih: 2026-11-19

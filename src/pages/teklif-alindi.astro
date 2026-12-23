@@ -9,10 +9,11 @@ import SurecKutu from '../components/SurecKutu.astro';
       <span style="width:56px;height:56px;border-radius:18px;background:var(--green);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
       <h1 style="margin:0;font-size:1.7rem">Talebiniz alındı</h1>
       <div data-m="teklif">
-        <p id="n">Talebiniz kriterlerinize uyan firmalara isimsiz olarak iletildi. Firmalar {SITE.teklifSaat} saat içinde fiyat verecek; gelen teklifler tek tabloda e-postanıza gelecek.</p>
+        <p id="n">Talebiniz kriterlerinize uyan firmalara isimsiz olarak iletildi. Firmaların fiyat vermesi için {SITE.teklifSaat} saatlik süre başladı; gelen teklifler tek tabloda e-postanıza gelecek.</p>
         <ol class="numlist">
-          <li><span>Fiyat vermeyi kabul eden firma, iletişim bilgilerinizi görür ve sizi arayabilir.</span></li>
-          <li><span>{SITE.teklifSaat} saat dolunca karşılaştırma tablosu e-postanıza gelir.</span></li>
+          <li><span>Firmalar fiyat verir; adınız ve telefonunuz bu aşamada gizlidir.</span></li>
+          <li><span>Süre dolunca karşılaştırma tablosu e-postanıza gelir. Beğendiğiniz teklifte “İlgileniyorum” derseniz yalnızca o firma sizi arayabilir.</span></li>
+          <li><span>Hiç teklif gelmezse talebiniz kapanmaz: süre kendiliğinden 3 gün uzar ve size haber veririz.</span></li>
         </ol>
       </div>
       <div data-m="surec" hidden>

@@ -3,17 +3,18 @@ import Sayfa from '../components/Sayfa.astro';
 import { SITE } from '../site.config';
 import { meta } from '../lib/data';
 ---
-<Sayfa title="Nasıl Çalışır?" h1="Nasıl çalışır?" description={`${SITE.ad} ile prefabrik ve modüler ev fiyatlarını nasıl kıyaslar, birden çok firmadan nasıl teklif alırsınız?`}>
-  <h2>Kullanıcılar için</h2>
+<Sayfa title="Nasıl Çalışır? Fiyat Karşılaştırma ve Teklif Alma" h1="Nasıl çalışır?" description={`${SITE.ad} ile prefabrik ve modüler ev fiyatlarını nasıl karşılaştırır, telefonunuzu paylaşmadan firmalardan nasıl teklif alırsınız? Adım adım anlatım.`}>
+  <h2>Ev arayanlar için</h2>
   <ol>
-    <li><strong>Kıyasla.</strong> {meta.firmaSayisi} üreticinin {meta.modelSayisi} modelini ev tipi, oda sayısı ve m²’ye göre süz. Her fiyatın yanında KDV, nakliye, montaj ve zemin betonunun dahil olup olmadığı ve kaynağı yazar.</li>
-    <li><strong>Teklif iste.</strong> Arazi, bütçe ve istediğin kapsamı bir kez yaz. Talep, kriterlerine uyan tüm kayıtlı firmalara <strong>isimsiz</strong> gider.</li>
-    <li><strong>{SITE.teklifSaat} saat içinde tek tablo.</strong> Fiyat vermeyi kabul eden firma iletişim bilgilerini görür. Süre dolunca tüm teklifler aynı kapsam başlıklarıyla tek tabloda e-postana ve hesabına gelir.</li>
-    <li><strong>İstersen süreci bize bırak.</strong> “Süreci siz yönetin” dersen firmayı birlikte seçer, sözleşmeden teslime kadar keşif, üretim, nakliye ve montajı adına takip ederiz. Hizmet bedelimiz yalnızca ev bedelinin <strong>%{SITE.komisyon}</strong>’idir; baştan yazılı bildirilir, gizli ücret yoktur.</li>
-    <li><strong>Yorum yaz.</strong> Bir firmayla sözleşme yaparsan, belgeni yükleyip doğrulanmış yorum yazabilirsin.</li>
+    <li><strong>Karşılaştırın.</strong> {meta.firmaSayisi} üreticinin {meta.modelSayisi} modelini ev tipi, oda sayısı ve m²’ye göre süzün. Her fiyatın yanında KDV, nakliye, montaj ve zemin betonunun dahil olup olmadığı ve kaynağı yazar.</li>
+    <li><strong>Teklif isteyin.</strong> Arsanızı, bütçenizi ve istediğiniz kapsamı bir kez yazın. Talebiniz, kriterlerinize uyan firmalara <strong>isimsiz</strong> gider.</li>
+    <li><strong>Teklifleri tek tabloda görün.</strong> Firmaların fiyat vermesi için {SITE.teklifSaat} saatlik süre başlar. Süre dolunca gelen teklifler aynı kapsam başlıklarıyla e-postanıza ve hesabınıza ulaşır. Hiç teklif gelmezse süre kendiliğinden 3 gün uzar.</li>
+    <li><strong>Kimin arayacağına siz karar verin.</strong> Beğendiğiniz teklifte “İlgileniyorum” dediğinizde yalnızca o firma telefonunuzu görür.</li>
+    <li><strong>İsterseniz süreci bize bırakın.</strong> Firmayı birlikte seçer, sözleşmeden teslime kadar keşif, üretim, nakliye ve montajı adınıza takip ederiz. Hizmet bedelimiz ev bedelinin <strong>%{SITE.komisyon}</strong>’idir; tutarı baştan yazılı bildiririz.</li>
+    <li><strong>Yorum yazın.</strong> Bir firmayla sözleşme yaparsanız belgenizi yükleyip “belgeyle doğrulandı” işaretli yorum yazabilirsiniz.</li>
   </ol>
-  <p>Fiyat kıyaslama ve teklif alma kullanıcılar için ücretsizdir; yalnızca “süreci siz yönetin” hizmetinde %{SITE.komisyon} hizmet bedeli alınır. Satışı ve sözleşmeyi üretici firma yapar; {SITE.ad} aracı hizmet sağlayıcıdır. Lütfen hizmet aldığınız firmayı siz de teyit edin.</p>
+  <p>Karşılaştırma ve teklif alma ücretsizdir. Satışı ve sözleşmeyi üretici firma yapar; {SITE.ad} aracı hizmet sağlayıcıdır. Sözleşmeden önce <a href="/rehber/prefabrik-ev-alirken-dikkat-edilmesi-gerekenler/">12 maddelik kontrol listesini</a> uygulamanızı öneririz.</p>
+  <p><a class="btn btn-p" href="/teklif-al/">Ücretsiz teklif al</a></p>
   <h2>Firmalar için</h2>
-  <p>Fiyatlar başlangıçta firmaların kendi sitelerinden alınır (“listelenmiş”) ve her ayın 1’inde yeniden kontrol edilir. Vergi levhasıyla doğrulanıp <a href="/firma-kayit/">kayıt olan</a> “üye firmalar” (aylık {SITE.abonelik} TL üyelik{SITE.kampanya.aktif ? `; açılış kampanyası kapsamında ilk ${SITE.kampanya.kontenjan} firmaya 1 ay ücretsiz` : ''}) <a href="/firma-paneli/">firma panelinden</a> ürün, fiyat ve fotoğraflarını kendisi günceller (değişiklikler onaydan sonra yayına girer), uygun talepleri alır ve bize geri bildirim gönderir. Belgeleri kontrol edilen ve fabrikası ziyaret edilen firmalar “doğrulanmış üretici” rozeti alır. Referansı olmayan firmayı kaydetmiyoruz; müşteriyi mağdur eden firmanın kaydı silinir (<a href="/firma-uyelik-sozlesmesi/">üyelik sözleşmesi</a>).</p>
-  <p><a class="btn btn-p" href="/teklif-al/">Teklif al</a></p>
+  <p>Fiyatlar başlangıçta firmaların kendi sitelerinden alınır (“listelenmiş”) ve her ay yeniden taranır. Vergi levhasıyla <a href="/firma-kayit/">kayıt olan</a> üye firmalar (aylık {SITE.abonelik} TL{SITE.kampanya.aktif ? `; açılış kampanyası kapsamında ilk ${SITE.kampanya.kontenjan} firmaya 1 ay ücretsiz` : ''}) <a href="/firma-paneli/">panelinden</a> ürün, fiyat ve fotoğraflarını günceller, uygun taleplere fiyat verir ve ilgilenen müşterinin iletişim bilgilerini görür. Değişiklikler onaydan sonra yayına girer. Faaliyet belgesi ve referans isteğe bağlıdır; gerektiğinde ek belge isteriz. Müşteriyi mağdur eden firmanın kaydı silinir (<a href="/firma-uyelik-sozlesmesi/">üyelik sözleşmesi</a>).</p>
 </Sayfa>

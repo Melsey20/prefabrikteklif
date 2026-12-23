@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../site.config';
+import { meta, sayi } from '../lib/data';
+const ld = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `${SITE.ad} hakkında`, url: `${SITE.url}/hakkimizda/`, inLanguage: 'tr-TR', about: { '@id': `${SITE.url}/#org` }, mainEntity: { '@id': `${SITE.url}/#org` } }];
+const sozler = [
+  { b: 'Fiyatın kaynağı yazar', s: 'Her modelin sayfasında fiyatın alındığı firma sayfası ve kontrol tarihi bulunur. Belirtilmeyen kalemi (KDV, nakliye, temel) “belirtilmemiş” diye açıkça yazarız.' },
+  { b: 'Telefonunuz sizde kalır', s: 'Talebiniz firmalara isimsiz gider. Bir teklifte “İlgileniyorum” diyene kadar adınız, telefonunuz ve e-postanız firmaya açılmaz.' },
+  { b: 'Sıra satın alınamaz', s: 'Fiyat listeleri fiyata göre dizilir. Reklam alanları “Reklam” etiketi taşır.' },
+  { b: 'Yorumlar kontrol edilir', s: 'Yorumlar yayından önce incelenir; belge gönderenlerde “belgeyle doğrulandı” yazar. Olumsuz yorumu kurallara uygunsa kaldırmayız.' },
+];
+const sss = [
+  { s: 'PrefabrikTeklif ev satıyor mu?', c: 'Hayır. Ev üretmiyor ve satmıyoruz; fiyatları karşılaştırmanızı ve firmalardan teklif almanızı sağlıyoruz. Satış sözleşmesini üretici firmayla yaparsınız.' },
+  { s: 'Listelenen her firma sizinle anlaşmalı mı?', c: 'Hayır. Çoğu firma, kendi sitesinde herkese açık yayınladığı fiyatlarla listelenir ve sayfasında “firma henüz doğrulanmadı” yazar. Vergi levhası kontrol edilip üyeliği açılan firmalarda “Üye firma” rozeti görünür.' },
+  { s: 'Yanlış bir fiyat gördüm, ne yapmalıyım?', c: 'Sayfanın altındaki “Bize yazın” bölümünden model ve firma adını yazın. Firmanın kendi sayfasından kontrol edip düzeltiriz.' },
+];
+---
+<Base title="Hakkımızda: PrefabrikTeklif Kimdir, Nasıl Çalışır?" description={`${SITE.ad}, ${meta.firmaSayisi} prefabrik ve modüler ev üreticisinin fiyatlarını karşılaştıran platformdur. Kim olduğumuzu, fiyatları nasıl topladığımızı ve nasıl kazandığımızı okuyun.`} jsonLd={ld}>
+  <div class="wrap narrow">
+    <Crumbs items={[{ ad: 'Hakkımızda' }]} />
+    <article class="prose">
+      <h1>Hakkımızda</h1>
+      <p>Prefabrik ev almak isteyen biri onlarca firmanın sitesini tek tek gezmek, her birinde KDV’yi, nakliyeyi ve temeli ayrıca sormak zorunda kalıyor. {SITE.ad} bunu tek sayfada toplamak için kuruldu: {meta.firmaSayisi} üreticinin {meta.modelSayisi} modelini, fiyata neyin dahil olduğuyla birlikte yan yana gösteriyoruz.</p>
+      <p>Siteyi Malatya’daki <a href="https://mitragrup.com.tr/" rel="noopener">{SITE.sirketUnvani}</a> geliştiriyor ve işletiyor.</p>
+    </article>
+    <section class="soz-grid" aria-label="Çalışma ilkelerimiz">
+      {sozler.map((x) => <div class="card"><b>{x.b}</b><span class="small muted">{x.s}</span></div>)}
+    </section>
+    <article class="prose">
+      <h2>Fiyatları nasıl topluyoruz?</h2>
+      <p>Fiyatları firmaların kendi sitelerinden alıyoruz ve her ay yeniden tarıyoruz. Son toplu kontrol {meta.sonKontrolYazi} tarihinde yapıldı; şu an {sayi(meta.fiyatliModel)} modelin fiyatı yayında. Üye firmalar fiyatlarını kendi panellerinden güncelleyebilir, değişiklikler incelendikten sonra yayına girer. İlan fiyatı kesin fiyat değildir: arsanızın yeri, zemin ve istediğiniz kapsam sonucu değiştirir.</p>
+      <h2>Nasıl para kazanıyoruz?</h2>
+      <p>Fiyat karşılaştırmak ve teklif almak ücretsizdir. Gelirimiz üç yerden gelir:</p>
+      <ul>
+        <li><strong>Firma üyeliği:</strong> taleplere fiyat vermek isteyen firmalar aylık {SITE.abonelik} TL öder. Satıştan komisyon almayız.</li>
+        <li><strong>Reklam:</strong> ana sayfadaki işaretli reklam alanları.</li>
+        <li><strong>Süreç yönetimi:</strong> firma seçiminden teslime kadar takibi bize bırakırsanız ev bedelinin %{SITE.komisyon}’i kadar hizmet bedeli alırız; tutarı sözleşmeden önce yazılı bildiririz.</li>
+      </ul>
+      <h2>Rehber yazılarını nasıl hazırlıyoruz?</h2>
+      <p><a href="/rehber/">Rehberdeki</a> ruhsat, vergi ve sigorta bilgilerini kanun, yönetmelik ve resmî kurum sayfalarına dayandırıyor, kullandığımız kaynakları yazının sonunda listeliyoruz. Fiyat rakamları kendi listemizden hesaplanır. Yazılar genel bilgi verir; kendi arsanız için belediyenize danışın.</p>
+      <h2>Neyi garanti etmiyoruz?</h2>
+      <p>Üretim, teslim ve garanti, anlaştığınız firmanın sorumluluğundadır. Üye firmaların vergi levhasını kontrol etmemiz, işlerini garanti ettiğimiz anlamına gelmez. Sözleşmeden önce <a href="/rehber/prefabrik-ev-alirken-dikkat-edilmesi-gerekenler/">12 maddelik kontrol listemizi</a> uygulamanızı ve mümkünse firmanın teslim ettiği bir evi görmenizi öneririz.</p>
+    </article>
+    <Faq items={sss} />
+    <div class="box dk" style="margin-top:24px">
+      <h2 style="margin-top:0;font-size:1.2rem">Bir sorunuz mu var?</h2>
+      <p class="small">{SITE.sirketUnvani} · {SITE.adres}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-w" href="/iletisim/">Bize ulaşın</a><a class="btn" style="border:1.5px solid #5c6f63;color:#fff" href="/teklif-al/">Ücretsiz teklif al</a></div>
+    </div>
+  </div>
+</Base>

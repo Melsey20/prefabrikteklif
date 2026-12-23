@@ -8,7 +8,10 @@ import { yazilar } from '../lib/rehber';
 
 const tipler = TIP_SIRA.filter((k) => TIPLER[k]).map((k) => ({ k, ...TIPLER[k], min: meta.istatistik[k]?.min, n: meta.istatistik[k]?.model }));
 const fiyatli = (m: (typeof models)[number]) => m.fiyatTuru === 'model' && m.fiyat && !m.uyari;
-const ikiArti = sirala(models.filter((m) => m.oda === '2+1' && fiyatli(m))).filter((m, i, a) => a.findIndex((x) => x.firma === m.firma) === i).slice(0, SITE.anasayfaModel);
+// Her firmadan en uygun 2+1; aynı ev tipi üst üste gelmesin diye tipler dönüşümlü dizilir
+const ikiArtiHepsi = sirala(models.filter((m) => m.oda === '2+1' && fiyatli(m))).filter((m, i, a) => a.findIndex((x) => x.firma === m.firma) === i);
+const ikiArtiTip = ['prefabrik', 'konteyner', 'celik', 'tiny house', 'bungalov', 'ahsap'].map((t) => ikiArtiHepsi.filter((m) => m.tip === t)).filter((l) => l.length);
+const ikiArti = Array.from({ length: SITE.anasayfaModel }, (_, i) => ikiArtiTip.map((l) => l[i])).flat().filter(Boolean).slice(0, SITE.anasayfaModel);
 const tiny = sirala(models.filter((m) => m.tip === 'tiny house' && fiyatli(m))).filter((m, i, a) => a.findIndex((x) => x.firma === m.firma) === i).slice(0, SITE.anasayfaModel);
 const son = yazilar.slice(0, 3);
 const aramalar = [
@@ -25,10 +28,11 @@ const aramalar = [
 const sss = [
   { s: 'PrefabrikTeklif nedir?', c: `Türkiye’deki ${meta.firmaSayisi} prefabrik ev, tiny house, çelik ev, konteyner ev, ahşap ev ve bungalov üreticisinin ${meta.modelSayisi} modelini, firmaların kendi sitelerinde yayınladığı fiyatlarla karşılaştıran, kullanıcılar için ücretsiz bir platformdur. Fiyatlar her ay kontrol edilir; son kontrol ${meta.sonKontrolYazi}.` },
   { s: 'Prefabrik ev fiyatları ne kadar?', c: `${meta.sonKontrolYazi} itibarıyla listemizdeki prefabrik evler ${kisaTl(meta.istatistik.prefabrik?.min)}’den başlıyor; ortanca fiyat ${kisaTl(meta.istatistik.prefabrik?.medyan)}. Fiyata KDV, nakliye, montaj ve zemin betonunun dahil olup olmadığı firmadan firmaya değişir; her modelin sayfasında ayrıca yazar.` },
-  { s: 'Teklif almak ücretli mi?', c: `Hayır. Bir kez formu doldurursunuz, kriterlerinize uyan firmalar ${SITE.teklifSaat} saat içinde fiyat verir ve teklifler tek tabloda size gelir. Firmalar talebinizi isimsiz görür; adınız ve telefonunuz yalnızca fiyat vermeyi kabul eden firmayla paylaşılır.` },
+  { s: 'Teklif almak ücretli mi?', c: `Hayır. Bir kez formu doldurursunuz, kriterlerinize uyan firmalar ${SITE.teklifSaat} saat içinde fiyat verir ve teklifler tek tabloda size gelir. Firmalar talebinizi isimsiz görür; adınız ve telefonunuz siz “ilgileniyorum” diyene kadar gizli kalır.` },
+  { s: 'Hiç teklif gelmezse ne olur?', c: 'Talebiniz kapanmaz. Süre kendiliğinden 3 gün uzar ve size e-postayla haber veririz. Firmaların teklif vermesi zorunlu olmadığı için teklif sayısını garanti etmiyoruz; isterseniz ölçü, bütçe ya da konumu güncelleyebilir veya süreci bize bırakabilirsiniz. Bunun için bir ücret ödemezsiniz.' },
   { s: '“Süreci siz yönetin” ne demek, ücreti ne?', c: `Evi seçtikten sonra firmayla siz uğraşmayın diye: firmayı birlikte seçer, sözleşmeyi hazırlar, keşiften teslime kadar üretim, nakliye ve montajı adınıza takip ederiz. Her adımı hesabınızdan görürsünüz. Hizmet bedelimiz yalnızca ev bedelinin %${SITE.komisyon}’idir; tutar baştan yazılı olarak bildirilir, gizli ücret yoktur. Ön görüşme ve teklif toplama ücretsizdir.` },
   { s: 'Sitedeki firmalar nasıl seçiliyor?', c: 'Fiyatlar firmaların kendi sitelerinden alınır ve her fiyatın kaynağı yazar. Üye firmaları vergi levhasıyla doğruluyor, gerektiğinde ek belge ve referans istiyoruz; müşteriyi mağdur eden firmanın kaydını siliyoruz. Yine de sözleşme imzalamadan önce firmayı kendiniz de teyit etmenizi öneririz.' },
-  { s: 'Firmalar sıralamada üst sıraya çıkmak için ödeme yapıyor mu?', c: 'Hayır. Listeler fiyata göre sıralanır. Reklam alanları ayrıca “Reklam” olarak işaretlenir.' },
+  { s: 'Firmalar sıralamada üst sıraya çıkmak için ödeme yapıyor mu?', c: 'Hayır. Fiyat listeleri fiyata göre sıralanır ve bu sıra satın alınamaz. Yalnızca firmalar sayfasında, belgesi kontrol edilmiş üye firmalar “Üye firma” rozetiyle önce gösterilir. Reklam alanları “Reklam” olarak işaretlenir.' },
 ];
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: 'Prefabrik Teklif', alternateName: ['PrefabrikTeklif', 'prefabrikteklif.com.tr'], url: SITE.url, inLanguage: 'tr-TR', publisher: { '@id': `${SITE.url}/#org` },
@@ -36,7 +40,7 @@ const ld = [
 ];
 const yollar = [
   { b: 'Fiyatları karşılaştır', s: 'Aynı m²’de 5 evi yan yana koyun; KDV, nakliye ve teslim farkını görün.', url: '/evini-bul/', ic: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
-  { b: `${SITE.teklifSaat} saatte teklif al`, s: 'Talebiniz isimsiz gider; fiyat veren firma bilgilerinizi ancak o zaman görür.', url: '/teklif-al/', ic: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { b: `${SITE.teklifSaat} saatte teklif al`, s: 'Talebiniz isimsiz gider; telefonunuz siz “ilgileniyorum” diyene kadar gizli kalır.', url: '/teklif-al/', ic: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
   { b: 'Süreci biz yönetelim', s: `Sadece %${SITE.komisyon} hizmet bedeliyle: firmayı birlikte seçer, sözleşmeden teslime kadar her adımı şeffafça takip ederiz.`, url: '/teklif-al/?mod=surec', ic: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', dk: true },
 ];
 ---
@@ -49,8 +53,8 @@ const yollar = [
             <img class="bg" src="/img/hero-960.webp" srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w, /img/hero-1344.webp 1344w" sizes="(max-width: 980px) 100vw, 900px" alt="Kırsalda modern tek katlı prefabrik ev" width="1344" height="752" fetchpriority="high" />
             <div class="shade"></div>
             <div class="txt">
-              <h1>Hayalindeki evi 1 dakikada bul</h1>
-              <p>{meta.firmaSayisi} firmanın {meta.modelSayisi} modeli tek yerde. Güncel fiyatları karşılaştır, {SITE.teklifSaat} saatte teklif al ya da tüm süreci bize bırak.</p>
+              <h1>Hayalinizdeki evi 1 dakikada bulun</h1>
+              <p>{meta.firmaSayisi} firmanın {meta.modelSayisi} modeli tek yerde. Güncel fiyatları karşılaştırın, {SITE.teklifSaat} saatte teklif alın ya da tüm süreci bize bırakın.</p>
             </div>
           </div>
           <div class="slide" aria-roledescription="slide" aria-label="2 / 3">
@@ -58,8 +62,8 @@ const yollar = [
             <div class="shade"></div>
             <div class="txt">
               <span class="tag">Ücretsiz</span>
-              <h2>{SITE.teklifSaat} saatte firmalardan fiyat al</h2>
-              <p>Talebin isimsiz gider. Fiyat veren firma bilgilerini ancak o zaman görür. <a href="/teklif-al/" style="color:#fff;font-weight:800">Teklif al →</a></p>
+              <h2>{SITE.teklifSaat} saatte firmalardan fiyat alın</h2>
+              <p>Talebiniz isimsiz gider. Telefonunuz siz “ilgileniyorum” diyene kadar gizli kalır. <a href="/teklif-al/" style="color:#fff;font-weight:800">Teklif al →</a></p>
             </div>
           </div>
           <a class="slide" href="/teklif-al/?mod=surec" aria-roledescription="slide" style="text-decoration:none">
@@ -109,12 +113,12 @@ const yollar = [
       <div class="side-slider fotolu mob-yok" data-slider data-sure="5000" aria-roledescription="carousel" aria-label="Reklamlar">
         <div class="slides" data-yan-slot>
           <a class="side-ad foto" href="/arazim-uygun-mu/" aria-roledescription="slide">
-            <img src="/img/bungalov-b-960.webp" srcset="/img/bungalov-b-480.webp 480w, /img/bungalov-b-960.webp 960w" sizes="(max-width: 980px) 40vw, 300px" alt="" width="960" height="537" loading="lazy" decoding="async" />
+            <img src="/img/bungalov-b-960.webp" srcset="/img/bungalov-b-480.webp 480w, /img/bungalov-b-960.webp 960w" sizes="(max-width: 980px) 40vw, 300px" alt="" width="960" height="537" decoding="async" />
             <span style="display:flex;flex-direction:column;gap:10px"><span class="tag">Ücretsiz araç</span><b>Arazim prefabrik eve uygun mu?</b><span>Tarla, bağ, köy ya da imarlı arsa: 1 dakikada öğrenin.</span><span class="btn btn-w btn-s" style="align-self:flex-start">Hemen öğren</span></span>
           </a>
           <a class="side-ad foto" href="/teklif-al/" aria-roledescription="slide">
             <img src="/img/montaj-960.webp" srcset="/img/montaj-480.webp 480w, /img/montaj-960.webp 960w" sizes="(max-width: 980px) 40vw, 300px" alt="" width="960" height="537" loading="lazy" decoding="async" />
-            <span style="display:flex;flex-direction:column;gap:10px"><span class="tag">72 saatte teklif</span><b>Tek form, tüm firmalardan fiyat</b><span>Bilgileriniz yalnızca fiyat veren firmayla paylaşılır.</span><span class="btn btn-w btn-s" style="align-self:flex-start">Teklif al</span></span>
+            <span style="display:flex;flex-direction:column;gap:10px"><span class="tag">72 saatte teklif</span><b>Tek form, tüm firmalardan fiyat</b><span>Telefonunuz siz isteyene kadar gizli kalır.</span><span class="btn btn-w btn-s" style="align-self:flex-start">Teklif al</span></span>
           </a>
           <a class="side-ad foto" href="/firma-kayit/" aria-roledescription="slide">
             <img src="/img/celik-b-960.webp" srcset="/img/celik-b-480.webp 480w, /img/celik-b-960.webp 960w" sizes="(max-width: 980px) 40vw, 300px" alt="" width="960" height="537" loading="lazy" decoding="async" />
@@ -171,13 +175,24 @@ const yollar = [
       </div>
     </section>
 
+    <section class="sec">
+      <div class="sec-h"><div><h2>Neden güvenebilirsiniz?</h2></div><a class="more" href="/hakkimizda/">Biz kimiz?</a></div>
+      <div class="guven">
+        <div><b>Fiyatın kaynağı yazar</b><span>Her modelde firmanın kendi sayfasına bağlantı ve kontrol tarihi var.</span></div>
+        <div><b>Telefonunuz gizli</b><span>Bir teklifte “İlgileniyorum” diyene kadar hiçbir firma sizi arayamaz.</span></div>
+        <div><b>Sıra satın alınamaz</b><span>Fiyat listeleri fiyata göre dizilir; reklamlar etiketlidir.</span></div>
+        <div><b>Size ücretsiz</b><span>Karşılaştırmak ve teklif almak ücretsiz; teklifler sizi bağlamaz.</span></div>
+      </div>
+      <p class="guven-alt"><a href="/rehber/prefabrik-ev-alirken-dikkat-edilmesi-gerekenler/">Firma seçerken bakılacak 12 madde</a> · <a href="/siralama-nasil-yapilir/">Sıralama nasıl yapılır?</a></p>
+    </section>
+
     <section class="sec" data-one-cikan hidden>
       <div class="sec-h"><div><h2>Öne çıkan evler</h2><p>Firmaların öne çıkardığı modeller. <a href="/reklam-ver/">Reklam</a> olarak işaretlidir.</p></div></div>
       <div class="hscroll c4" data-one-cikan-liste></div>
     </section>
 
     <section class="sec" data-katalog>
-      <div class="sec-h"><div><h2>Uygun fiyatlı 2+1 evler</h2><p>Her firmanın en uygun 2+1 modeli, ucuzdan pahalıya.</p></div><a class="more" href="/prefabrik-ev-fiyatlari/2-1/">Tümünü gör</a></div>
+      <div class="sec-h"><div><h2>Uygun fiyatlı 2+1 evler</h2><p>Her ev tipinden en uygun fiyatlı 2+1 modeller.</p></div><a class="more" href="/prefabrik-ev-fiyatlari/2-1/">Tümünü gör</a></div>
       <div class="hscroll c4">{ikiArti.map((m) => <ModelCard m={m} />)}</div>
     </section>
 
@@ -185,7 +200,7 @@ const yollar = [
       <a class="ara-banner" href="/teklif-al/" data-ara-ev>
         <img class="bg" src="/img/hero-960.webp" srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w, /img/hero-1344.webp 1344w" sizes="(max-width: 1200px) 100vw, 1200px" alt="" width="1344" height="752" loading="lazy" decoding="async" />
         <span class="shade"></span>
-        <span class="txt"><h2>Tek form doldurun, firmalar size fiyat versin</h2><p>Talebiniz uygun firmalara isimsiz gider; {SITE.teklifSaat} saat içinde teklifler tek tabloda gelir. Ücretsiz.</p><span class="btn btn-w">Ücretsiz teklif al</span></span>
+        <span class="txt"><h2>Tek form doldurun, firmalar size fiyat versin</h2><p>Talebiniz uygun firmalara isimsiz gider; gelen teklifleri tek tabloda görürsünüz. Ücretsiz.</p><span class="btn btn-w">Ücretsiz teklif al</span></span>
       </a>
       <div class="ara-alt"><a href="/reklam-ver/">Bu alanda reklam verin</a></div>
     </section>
@@ -197,7 +212,7 @@ const yollar = [
           <h2>Nasıl çalışır?</h2>
           <div class="step"><i>1</i><span><b>Evinizi tarif edin</b><span>Tip, m², oda sayısı, arsa durumu ve bütçe. 1 dakika.</span></span></div>
           <div class="step"><i>2</i><span><b>Uyan evleri karşılaştırın</b><span>Güncel fiyatlar, teslim şekli ve KDV durumu tek ekranda.</span></span></div>
-          <div class="step"><i>3</i><span><b>Teklif alın ya da bize bırakın</b><span>{SITE.teklifSaat} saatte firmalardan fiyat gelir; isterseniz tüm süreci biz yönetiriz.</span></span></div>
+          <div class="step"><i>3</i><span><b>Teklif alın ya da bize bırakın</b><span>Gelen fiyatları tek tabloda görün; isterseniz tüm süreci biz yönetelim.</span></span></div>
           <a class="btn btn-p" href="/evini-bul/" style="align-self:flex-start">Evimi bul</a>
         </div>
       </div>
@@ -226,7 +241,7 @@ const yollar = [
 
     <section class="sec">
       <div class="band">
-        <div><h2>Prefabrik firması mısınız?</h2><p>Ev arayan müşterilerin talepleri ili, metrekaresi, bütçesi ve arsa durumuyla panelinize gelsin; fiyat verdiğinizde müşterinin telefonu açılsın. Komisyon yok.{SITE.kampanya.aktif ? ` Açılış kampanyası: ilk ${SITE.kampanya.kontenjan} firmaya 1 ay ücretsiz, kart bilgisi istemeden.` : ` Aylık ${SITE.abonelik} TL.`}</p></div>
+        <div><h2>Prefabrik firması mısınız?</h2><p>Ev arayan müşterilerin talepleri ili, metrekaresi, bütçesi ve arsa durumuyla panelinize gelsin; fiyatınızla ilgilenen müşterinin telefonu panelinizde açılsın. Komisyon yok.{SITE.kampanya.aktif ? ` Açılış kampanyası: ilk ${SITE.kampanya.kontenjan} firmaya 1 ay ücretsiz, kart bilgisi istemeden.` : ` Aylık ${SITE.abonelik} TL.`}</p></div>
         <div class="btns"><a class="btn btn-w" href="/firmalar-icin/">Ücretsiz dene</a><a class="btn btn-o2" href="/firma-paneli/">Firma girişi</a></div>
       </div>
     </section>
