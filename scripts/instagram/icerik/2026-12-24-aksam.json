@@ -1,135 +1,141 @@
 {
- "tarih": "2026-12-24",
- "slot": "aksam",
- "saat": "19:00",
- "not": "Perşembe: Drive ham video klasöründe video yok → ekran kaydı Reels'i planlandı (500 bin TL'ye 2+1 konteyner ev, /konteyner-ev-fiyatlari/2-1/), ama ElevenLabs kotası bitti (seslendirme 24 Aralık 05:58'de quota_exceeded: 10.000 kredinin 28'i kaldı) → kural gereği Reels yerine karusel. Rakamlar src/data/meta.json (23 Aralık 2026), 30 m² × m2Medyan kaba hesap.",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve prefabrik ev fiyatları kopya kâğıdı 👇\n\n23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 30 m² konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Yaklaşık değerlerdir; KDV, nakliye ve iç donanımın dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif 164 firmanın fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 30 m²'de siz hangisini seçerdiniz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #tinyhouse #prefabrikevfiyatları #konteynerevfiyatları #prefabrikev",
-   "alt_text": "Kaydırmalı 5 kart. Kapak: Aynı 30 m² ev 268 bin mi, 1,16 milyon mu? Ev tipine göre 4 kattan fazla fark. İkinci kart: 30 m² kaba hesap, 23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla: konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Üçüncü kart: ortanca m² fiyatları: konteyner 8.929, prefabrik 10.153, çelik 17.705, bungalov 19.333, ahşap 29.000, tiny house 38.750 TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve vinç, zemin ve temel, WC-duş ve mutfak, elektrik-su tesisatı, montaj. Son kart: 30 m²'de siz hangisini seçerdiniz? Temsilî tiny house, konteyner ev ve prefabrik ev fotoğrafları ve PrefabrikTeklif logosu.",
-   "kartlar": [
+  "tarih": "2026-12-24",
+  "slot": "aksam",
+  "saat": "19:00",
+  "not": "Perşembe: Drive ham video klasöründe video yok → ekran kaydı Reels'i planlandı (500 bin TL'ye 2+1 konteyner ev, /konteyner-ev-fiyatlari/2-1/), ama ElevenLabs kotası bitti (seslendirme 24 Aralık 05:58'de quota_exceeded: 10.000 kredinin 28'i kaldı) → kural gereği Reels yerine karusel. Rakamlar src/data/meta.json (23 Aralık 2026), 30 m² × m2Medyan kaba hesap.",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kopya kâğıdı",
-     "h": "Aynı 30 m² ev:<br><em>268 bin mi,<br>1,16 milyon mu?</em>",
-     "boy": 80,
-     "p": "Ev tipine göre 4 kattan fazla fark. Kaydırın.",
-     "img": "tiny-house-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 5",
-     "h": "30 m² <em>kaça çıkar?</em>",
-     "boy": 84,
-     "p": "Kaba hesap: 30 m² × ortanca m² fiyatı; 23 Aralık 2026 itibarıyla listemizde.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "≈ 268 bin TL"
-      ],
-      [
-       "Prefabrik ev",
-       "≈ 305 bin TL"
-      ],
-      [
-       "Çelik ev",
-       "≈ 531 bin TL"
-      ],
-      [
-       "Bungalov",
-       "≈ 580 bin TL"
-      ],
-      [
-       "Ahşap ev",
-       "≈ 870 bin TL"
-      ],
-      [
-       "Tiny house",
-       "≈ 1,16 milyon TL"
+      "ad": "A",
+      "aciklama": "Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve prefabrik ev fiyatları kopya kâğıdı 👇\n\n23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 30 m² konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Yaklaşık değerlerdir; KDV, nakliye ve iç donanımın dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif 164 firmanın fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 30 m²'de siz hangisini seçerdiniz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #tinyhouse #prefabrikevfiyatları #konteynerevfiyatları #prefabrikev",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: Aynı 30 m² ev 268 bin mi, 1,16 milyon mu? Ev tipine göre 4 kattan fazla fark. İkinci kart: 30 m² kaba hesap, 23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla: konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Üçüncü kart: ortanca m² fiyatları: konteyner 8.929, prefabrik 10.153, çelik 17.705, bungalov 19.333, ahşap 29.000, tiny house 38.750 TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve vinç, zemin ve temel, WC-duş ve mutfak, elektrik-su tesisatı, montaj. Son kart: 30 m²'de siz hangisini seçerdiniz? Temsilî tiny house, konteyner ev ve prefabrik ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "Aynı 30 m² ev:<br><em>268 bin mi,<br>1,16 milyon mu?</em>",
+          "boy": 80,
+          "p": "Ev tipine göre 4 kattan fazla fark. Kaydırın.",
+          "img": "tiny-house-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "30 m² <em>kaça çıkar?</em>",
+          "boy": 84,
+          "p": "Kaba hesap: 30 m² × ortanca m² fiyatı; 23 Aralık 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "≈ 268 bin TL"
+            ],
+            [
+              "Prefabrik ev",
+              "≈ 305 bin TL"
+            ],
+            [
+              "Çelik ev",
+              "≈ 531 bin TL"
+            ],
+            [
+              "Bungalov",
+              "≈ 580 bin TL"
+            ],
+            [
+              "Ahşap ev",
+              "≈ 870 bin TL"
+            ],
+            [
+              "Tiny house",
+              "≈ 1,16 milyon TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Ortanca <em>m² fiyatı</em>",
+          "boy": 84,
+          "p": "Listemizdeki fiyatlı modellerin orta değeri; hesabın kaynağı.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "8.929 TL"
+            ],
+            [
+              "Prefabrik ev",
+              "10.153 TL"
+            ],
+            [
+              "Çelik ev",
+              "17.705 TL"
+            ],
+            [
+              "Bungalov",
+              "19.333 TL"
+            ],
+            [
+              "Ahşap ev",
+              "29.000 TL"
+            ],
+            [
+              "Tiny house",
+              "38.750 TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Teklifte <em>bunları sorun</em>",
+          "boy": 84,
+          "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
+          "maddeler": [
+            "KDV dahil mi?",
+            "Nakliye ve vinç",
+            "Zemin ve temel",
+            "WC-duş ve mutfak",
+            "Elektrik-su tesisatı",
+            "Montaj"
+          ],
+          "img": "konteyner-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "30 m²'de siz<br><em>hangisini seçerdiniz?</em>",
+          "boy": 80,
+          "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+          "img": "hero-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "liste",
-     "etiket": "3 / 5",
-     "h": "Ortanca <em>m² fiyatı</em>",
-     "boy": 84,
-     "p": "Listemizdeki fiyatlı modellerin orta değeri; hesabın kaynağı.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "8.929 TL"
-      ],
-      [
-       "Prefabrik ev",
-       "10.153 TL"
-      ],
-      [
-       "Çelik ev",
-       "17.705 TL"
-      ],
-      [
-       "Bungalov",
-       "19.333 TL"
-      ],
-      [
-       "Ahşap ev",
-       "29.000 TL"
-      ],
-      [
-       "Tiny house",
-       "38.750 TL"
-      ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "4 / 5",
-     "h": "Teklifte <em>bunları sorun</em>",
-     "boy": 84,
-     "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
-     "maddeler": [
-      "KDV dahil mi?",
-      "Nakliye ve vinç",
-      "Zemin ve temel",
-      "WC-duş ve mutfak",
-      "Elektrik-su tesisatı",
-      "Montaj"
-     ],
-     "img": "konteyner-960.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "5 / 5",
-     "h": "30 m²'de siz<br><em>hangisini seçerdiniz?</em>",
-     "boy": 80,
-     "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
-     "img": "hero-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/5f178b90-606d-487c-aef4-0077c2f510af.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9053afaf-7375-44d8-8891-3d183ca52cb1.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ad07eb3f-004f-466a-b4d9-b5b318ccf77a.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/f2d7eed7-6252-4926-a928-6fca78a72f2d.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9fe898f0-da3d-4f91-a411-ba42944a1e5e.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/d0bc8f90-783a-4f58-aa9a-ae9a450099d7.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "17925474081466049",
+        "zaman": "2026-12-24 19:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/5f178b90-606d-487c-aef4-0077c2f510af.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9053afaf-7375-44d8-8891-3d183ca52cb1.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ad07eb3f-004f-466a-b4d9-b5b318ccf77a.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/f2d7eed7-6252-4926-a928-6fca78a72f2d.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/9fe898f0-da3d-4f91-a411-ba42944a1e5e.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/d0bc8f90-783a-4f58-aa9a-ae9a450099d7.jpg",
-   "reels": []
-  }
- }
 }
