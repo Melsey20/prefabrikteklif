@@ -2,100 +2,119 @@
  "tarih": "2026-12-24",
  "slot": "aksam",
  "saat": "19:00",
- "not": "Perşembe: Drive ham video klasöründe video yok (arama boş döndü) → ekran kaydı Reels'i. Rakamlar 24 Aralık'ta /konteyner-ev-fiyatlari/2-1/ sayfasında görünenler (fiyatlar 23 Aralık 2026'da kontrol edilmiş).",
- "tasarimlar": [],
- "reels": [
+ "not": "Perşembe: Drive ham video klasöründe video yok → ekran kaydı Reels'i planlandı (500 bin TL'ye 2+1 konteyner ev, /konteyner-ev-fiyatlari/2-1/), ama ElevenLabs kotası bitti (seslendirme 24 Aralık 05:58'de quota_exceeded: 10.000 kredinin 28'i kaldı) → kural gereği Reels yerine karusel. Rakamlar src/data/meta.json (23 Aralık 2026), 30 m² × m2Medyan kaba hesap.",
+ "tasarimlar": [
   {
-   "sure": 16.5,
-   "seslendirme": "Beş yüz bin liraya iki artı bir konteyner ev olur mu? Olur: on dört modelin en ucuzu iki yüz kırk bin, ortancası dört yüz yirmi beş bin lira. Ama yüzde otuz altısının fiyatı KDV hariç. Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde.",
-   "sahneler": [
+   "ad": "A",
+   "aciklama": "Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve prefabrik ev fiyatları kopya kâğıdı 👇\n\n23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla kaba hesap: 30 m² konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Yaklaşık değerlerdir; KDV, nakliye ve iç donanımın dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif 164 firmanın fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 30 m²'de siz hangisini seçerdiniz?\n📌 Kaydedin, teklif isterken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #tinyhouse #prefabrikevfiyatları #konteynerevfiyatları #prefabrikev",
+   "alt_text": "Kaydırmalı 5 kart. Kapak: Aynı 30 m² ev 268 bin mi, 1,16 milyon mu? Ev tipine göre 4 kattan fazla fark. İkinci kart: 30 m² kaba hesap, 23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla: konteyner ev yaklaşık 268 bin, prefabrik ev 305 bin, çelik ev 531 bin, bungalov 580 bin, ahşap ev 870 bin, tiny house 1,16 milyon TL. Üçüncü kart: ortanca m² fiyatları: konteyner 8.929, prefabrik 10.153, çelik 17.705, bungalov 19.333, ahşap 29.000, tiny house 38.750 TL. Dördüncü kart: teklifte sorulacaklar: KDV dahil mi, nakliye ve vinç, zemin ve temel, WC-duş ve mutfak, elektrik-su tesisatı, montaj. Son kart: 30 m²'de siz hangisini seçerdiniz? Temsilî tiny house ve konteyner ev fotoğrafları ve PrefabrikTeklif logosu.",
+   "kartlar": [
     {
-     "t": 0,
-     "baslik": "500 bin TL'ye 2+1<br><em>konteyner ev olur mu?</em>",
-     "altyazi": "500 bin TL'ye 2+1 konteyner ev olur mu?"
+     "sablon": "kapak",
+     "etiket": "Kopya kâğıdı",
+     "h": "Aynı 30 m² ev:<br><em>268 bin mi,<br>1,16 milyon mu?</em>",
+     "boy": 80,
+     "p": "Ev tipine göre 4 kattan fazla fark. Kaydırın.",
+     "img": "tiny-house-b-960.webp"
     },
     {
-     "t": 3.6,
-     "baslik": "En ucuzu 240 bin<br><em>ortancası 425 bin TL</em>",
-     "altyazi": "Olur: 14 modelin en ucuzu 240 bin, ortancası 425 bin TL."
+     "sablon": "liste",
+     "koyu": true,
+     "etiket": "2 / 5",
+     "h": "30 m² <em>kaça çıkar?</em>",
+     "boy": 84,
+     "p": "Kaba hesap: 30 m² × ortanca m² fiyatı; 23 Aralık 2026 itibarıyla listemizde.",
+     "maddeler": [
+      [
+       "Konteyner ev",
+       "≈ 268 bin TL"
+      ],
+      [
+       "Prefabrik ev",
+       "≈ 305 bin TL"
+      ],
+      [
+       "Çelik ev",
+       "≈ 531 bin TL"
+      ],
+      [
+       "Bungalov",
+       "≈ 580 bin TL"
+      ],
+      [
+       "Ahşap ev",
+       "≈ 870 bin TL"
+      ],
+      [
+       "Tiny house",
+       "≈ 1,16 milyon TL"
+      ]
+     ]
     },
     {
-     "t": 9.6,
-     "baslik": "Ama %36'sı<br><em>KDV hariç</em>",
-     "altyazi": "Ama %36'sının fiyatı KDV hariç."
+     "sablon": "liste",
+     "etiket": "3 / 5",
+     "h": "Ortanca <em>m² fiyatı</em>",
+     "boy": 84,
+     "p": "Listemizdeki fiyatlı modellerin orta değeri; hesabın kaynağı.",
+     "maddeler": [
+      [
+       "Konteyner ev",
+       "8.929 TL"
+      ],
+      [
+       "Prefabrik ev",
+       "10.153 TL"
+      ],
+      [
+       "Çelik ev",
+       "17.705 TL"
+      ],
+      [
+       "Bungalov",
+       "19.333 TL"
+      ],
+      [
+       "Ahşap ev",
+       "29.000 TL"
+      ],
+      [
+       "Tiny house",
+       "38.750 TL"
+      ]
+     ]
     },
     {
-     "t": 12.8,
-     "baslik": "Bütçeniz<br><em>ne kadar?</em>",
-     "altyazi": "Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde."
+     "sablon": "kontrol",
+     "etiket": "4 / 5",
+     "h": "Teklifte <em>bunları sorun</em>",
+     "boy": 84,
+     "p": "Yazmayan kalem çoğunlukla fiyata dahil değildir.",
+     "maddeler": [
+      "KDV dahil mi?",
+      "Nakliye ve vinç",
+      "Zemin ve temel",
+      "WC-duş ve mutfak",
+      "Elektrik-su tesisatı",
+      "Montaj"
+     ],
+     "img": "konteyner-960.webp"
+    },
+    {
+     "sablon": "cta",
+     "etiket": "5 / 5",
+     "h": "30 m²'de siz<br><em>hangisini seçerdiniz?</em>",
+     "boy": 80,
+     "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+     "img": "tiny-house-c-960.webp",
+     "cipler": [
+      "Ücretsiz",
+      "{firmaSayisi} firma",
+      "{modelSayisi} model"
+     ]
     }
-   ],
-   "ekran": {
-    "sayfa": "/konteyner-ev-fiyatlari/2-1/",
-    "serbestRakamlar": [
-     "500"
-    ],
-    "adimlar": [
-     {
-      "t": 0,
-      "kaydir": 0
-     },
-     {
-      "t": 0.3,
-      "vurgula": "h1"
-     },
-     {
-      "t": 1.8,
-      "kaydir": "metin:Firma / model",
-      "sure": 1.0
-     },
-     {
-      "t": 4.0,
-      "vurgula": "metin:5 / 14"
-     },
-     {
-      "t": 5.6,
-      "vurgula": "strong:has-text('240 bin TL')"
-     },
-     {
-      "t": 7.6,
-      "vurgula": "strong:has-text('425 bin TL')"
-     },
-     {
-      "t": 9.4,
-      "vurgula": ""
-     },
-     {
-      "t": 9.6,
-      "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
-      "sure": 0.9
-     },
-     {
-      "t": 10.6,
-      "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
-      "sure": 0.3
-     },
-     {
-      "t": 11.0,
-      "vurgula": "li:has-text('%36 KDV hariç')"
-     },
-     {
-      "t": 12.6,
-      "vurgula": ""
-     },
-     {
-      "t": 12.8,
-      "kaydir": "metin:Modeller ve fiyatlar",
-      "sure": 1.4
-     },
-     {
-      "t": 14.6,
-      "kaydir": "metin:2+1 Konteyner Ev 42 m²",
-      "sure": 1.2
-     }
-    ]
-   },
-   "aciklama": "500 bin TL'ye 2+1 konteyner ev olur mu? Konteyner ev fiyatları 2026 👇\n\nSitemizde 5 firmanın 14 adet 2+1 konteyner ev modeli ucuzdan pahalıya listeli: en ucuzu 240 bin TL, ortanca fiyat 425 bin TL. Fiyatlı modellerin %36'sında fiyat KDV hariç yazıyor; teklifte neyin dahil olduğunu yazılı sorun.\n\nPrefabrikTeklif konteyner ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #konteynerevfiyatları #2artı1ev #prefabrikev"
+   ]
   }
- ]
+ ],
+ "reels": []
 }
