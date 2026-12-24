@@ -1,0 +1,101 @@
+{
+ "tarih": "2026-12-24",
+ "slot": "aksam",
+ "saat": "19:00",
+ "not": "Perşembe: Drive ham video klasöründe video yok (arama boş döndü) → ekran kaydı Reels'i. Rakamlar 24 Aralık'ta /konteyner-ev-fiyatlari/2-1/ sayfasında görünenler (fiyatlar 23 Aralık 2026'da kontrol edilmiş).",
+ "tasarimlar": [],
+ "reels": [
+  {
+   "sure": 16.5,
+   "seslendirme": "Beş yüz bin liraya iki artı bir konteyner ev olur mu? Olur: on dört modelin en ucuzu iki yüz kırk bin, ortancası dört yüz yirmi beş bin lira. Ama yüzde otuz altısının fiyatı KDV hariç. Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde.",
+   "sahneler": [
+    {
+     "t": 0,
+     "baslik": "500 bin TL'ye 2+1<br><em>konteyner ev olur mu?</em>",
+     "altyazi": "500 bin TL'ye 2+1 konteyner ev olur mu?"
+    },
+    {
+     "t": 3.6,
+     "baslik": "En ucuzu 240 bin<br><em>ortancası 425 bin TL</em>",
+     "altyazi": "Olur: 14 modelin en ucuzu 240 bin, ortancası 425 bin TL."
+    },
+    {
+     "t": 9.6,
+     "baslik": "Ama %36'sı<br><em>KDV hariç</em>",
+     "altyazi": "Ama %36'sının fiyatı KDV hariç."
+    },
+    {
+     "t": 12.8,
+     "baslik": "Bütçeniz<br><em>ne kadar?</em>",
+     "altyazi": "Bütçeniz ne kadar? Yoruma yazın, bağlantı profilde."
+    }
+   ],
+   "ekran": {
+    "sayfa": "/konteyner-ev-fiyatlari/2-1/",
+    "serbestRakamlar": [
+     "500"
+    ],
+    "adimlar": [
+     {
+      "t": 0,
+      "kaydir": 0
+     },
+     {
+      "t": 0.3,
+      "vurgula": "h1"
+     },
+     {
+      "t": 1.8,
+      "kaydir": "metin:Firma / model",
+      "sure": 1.0
+     },
+     {
+      "t": 4.0,
+      "vurgula": "metin:5 / 14"
+     },
+     {
+      "t": 5.6,
+      "vurgula": "strong:has-text('240 bin TL')"
+     },
+     {
+      "t": 7.6,
+      "vurgula": "strong:has-text('425 bin TL')"
+     },
+     {
+      "t": 9.4,
+      "vurgula": ""
+     },
+     {
+      "t": 9.6,
+      "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+      "sure": 0.9
+     },
+     {
+      "t": 10.6,
+      "kaydir": "h2:has-text('Fiyatlara neler dahil?')",
+      "sure": 0.3
+     },
+     {
+      "t": 11.0,
+      "vurgula": "li:has-text('%36 KDV hariç')"
+     },
+     {
+      "t": 12.6,
+      "vurgula": ""
+     },
+     {
+      "t": 12.8,
+      "kaydir": "metin:Modeller ve fiyatlar",
+      "sure": 1.4
+     },
+     {
+      "t": 14.6,
+      "kaydir": "metin:2+1 Konteyner Ev 42 m²",
+      "sure": 1.2
+     }
+    ]
+   },
+   "aciklama": "500 bin TL'ye 2+1 konteyner ev olur mu? Konteyner ev fiyatları 2026 👇\n\nSitemizde 5 firmanın 14 adet 2+1 konteyner ev modeli ucuzdan pahalıya listeli: en ucuzu 240 bin TL, ortanca fiyat 425 bin TL. Fiyatlı modellerin %36'sında fiyat KDV hariç yazıyor; teklifte neyin dahil olduğunu yazılı sorun.\n\nPrefabrikTeklif konteyner ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Bütçeniz ne kadar?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#konteynerev #konteynerevfiyatları #2artı1ev #prefabrikev"
+  }
+ ]
+}
