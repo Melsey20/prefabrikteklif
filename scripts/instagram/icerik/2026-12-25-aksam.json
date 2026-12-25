@@ -1,106 +1,112 @@
 {
- "tarih": "2026-12-25",
- "slot": "aksam",
- "saat": "19:00",
- "not": "Cuma: ekran kaydı Reels'i planlandı (Tiny house'u B ehliyetle çekebilir misiniz?, /rehber/tiny-house-hangi-ehliyetle-cekilir/), ama ElevenLabs kotası hâlâ dolu (seslendirme 25 Aralık 05:55 quota_exceeded: 10.000 kredinin 28'i kaldı, 55 gerekiyordu) → kural gereği Reels yerine karusel. Bilgiler src/content/rehber/tiny-house-hangi-ehliyetle-cekilir.md'den.",
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "Tiny house hangi ehliyetle çekilir? B ehliyet çoğu zaman yetmez, kopya kâğıdı 👇\n\nB sınıfı ehliyet azami yüklü ağırlığı 750 kg'a kadar olan römorkları kapsar; tekerlekli tiny house'ların çoğu için BE gerekir, 3.500 kg üzerinde BE de yetmez. Ağırlığı ilandan değil, römorkun uygunluk belgesinden (COC) öğrenin. Bu yazı genel bilgidir; kendi durumunuzu sürücü kursuna ve üreticiye teyit ettirin.\n\nPrefabrikTeklif tiny house fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizin ehliyetiniz B mi, BE mi?\n📌 Kaydedin, tiny house alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #tinyhouseturkiye #tinyhousefiyatları",
-   "alt_text": "Kaydırmalı 5 kart. Kapak: Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır. İkinci kart: römorkun azami yüklü ağırlığına göre ehliyet: 750 kg'a kadar B yeterli, 750 ile 3.500 kg arası BE gerekir, 3.500 kg üzeri BE yetmez, profesyonel taşıma gerekir; B ve BE için asgari yaş 18. Üçüncü kart: aracınız da çekebilmeli: ruhsattaki römork çekme kapasitesi, onaylı çeki demiri, römork freni, stop ve sinyal soketi, ek ayna. Dördüncü kart: ehliyetiniz yoksa firma teslimatı, çekici ya da lowbed, dar arsada vinç. Son kart: Sizin ehliyetiniz B mi, BE mi? Temsilî tiny house ve montaj fotoğrafları ve PrefabrikTeklif logosu.",
-   "kartlar": [
+  "tarih": "2026-12-25",
+  "slot": "aksam",
+  "saat": "19:00",
+  "not": "Cuma: ekran kaydı Reels'i planlandı (Tiny house'u B ehliyetle çekebilir misiniz?, /rehber/tiny-house-hangi-ehliyetle-cekilir/), ama ElevenLabs kotası hâlâ dolu (seslendirme 25 Aralık 05:55 quota_exceeded: 10.000 kredinin 28'i kaldı, 55 gerekiyordu) → kural gereği Reels yerine karusel. Bilgiler src/content/rehber/tiny-house-hangi-ehliyetle-cekilir.md'den.",
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kopya kâğıdı",
-     "h": "Tiny house'u<br><em>B ehliyetle<br>çekebilir misiniz?</em>",
-     "boy": 80,
-     "p": "Çoğu zaman hayır. Ağırlığa göre ehliyet tablosu: kaydırın.",
-     "img": "tiny-house-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 5",
-     "h": "Ağırlığa göre <em>ehliyet</em>",
-     "boy": 84,
-     "p": "Ölçü: römorkun azami yüklü ağırlığı (evin boş ağırlığı değil).",
-     "maddeler": [
-      [
-       "750 kg'a kadar",
-       "B yeterli"
-      ],
-      [
-       "750 – 3.500 kg",
-       "BE gerekir"
-      ],
-      [
-       "3.500 kg üzeri",
-       "BE yetmez"
-      ],
-      [
-       "B ve BE için yaş",
-       "18"
+      "ad": "A",
+      "aciklama": "Tiny house hangi ehliyetle çekilir? B ehliyet çoğu zaman yetmez, kopya kâğıdı 👇\n\nB sınıfı ehliyet azami yüklü ağırlığı 750 kg'a kadar olan römorkları kapsar; tekerlekli tiny house'ların çoğu için BE gerekir, 3.500 kg üzerinde BE de yetmez. Ağırlığı ilandan değil, römorkun uygunluk belgesinden (COC) öğrenin. Bu yazı genel bilgidir; kendi durumunuzu sürücü kursuna ve üreticiye teyit ettirin.\n\nPrefabrikTeklif tiny house fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizin ehliyetiniz B mi, BE mi?\n📌 Kaydedin, tiny house alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #tinyhouseturkiye #tinyhousefiyatları",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır. İkinci kart: römorkun azami yüklü ağırlığına göre ehliyet: 750 kg'a kadar B yeterli, 750 ile 3.500 kg arası BE gerekir, 3.500 kg üzeri BE yetmez, profesyonel taşıma gerekir; B ve BE için asgari yaş 18. Üçüncü kart: aracınız da çekebilmeli: ruhsattaki römork çekme kapasitesi, onaylı çeki demiri, römork freni, stop ve sinyal soketi, ek ayna. Dördüncü kart: ehliyetiniz yoksa firma teslimatı, çekici ya da lowbed, dar arsada vinç. Son kart: Sizin ehliyetiniz B mi, BE mi? Temsilî tiny house ve montaj fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kopya kâğıdı",
+          "h": "Tiny house'u<br><em>B ehliyetle<br>çekebilir misiniz?</em>",
+          "boy": 80,
+          "p": "Çoğu zaman hayır. Ağırlığa göre ehliyet tablosu: kaydırın.",
+          "img": "tiny-house-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "Ağırlığa göre <em>ehliyet</em>",
+          "boy": 84,
+          "p": "Ölçü: römorkun azami yüklü ağırlığı (evin boş ağırlığı değil).",
+          "maddeler": [
+            [
+              "750 kg'a kadar",
+              "B yeterli"
+            ],
+            [
+              "750 – 3.500 kg",
+              "BE gerekir"
+            ],
+            [
+              "3.500 kg üzeri",
+              "BE yetmez"
+            ],
+            [
+              "B ve BE için yaş",
+              "18"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 5",
+          "h": "Aracınız da <em>çekebilmeli</em>",
+          "boy": 84,
+          "p": "Ehliyetin uygun olması tek başına yetmez.",
+          "maddeler": [
+            "Ruhsattaki römork kapasitesi",
+            "Onaylı çeki demiri",
+            "Römork freni",
+            "Stop-sinyal soketi",
+            "Ek ayna"
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "koyu": true,
+          "etiket": "4 / 5",
+          "h": "Ehliyet yoksa <em>nasıl taşınır?</em>",
+          "boy": 84,
+          "p": "Ev çoğu zaman bir kez arsaya gelir; BE şart değildir.",
+          "maddeler": [
+            "Firma teslimatı",
+            "Çekici ya da lowbed",
+            "Dar arsada vinç",
+            "Teslimat fiyata dahil mi?"
+          ]
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Sizin ehliyetiniz<br><em>B mi, BE mi?</em>",
+          "boy": 80,
+          "p": "Tiny house fiyatlarını karşılaştırın; teklifler 72 saatte gelsin.",
+          "img": "montaj-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "3 / 5",
-     "h": "Aracınız da <em>çekebilmeli</em>",
-     "boy": 84,
-     "p": "Ehliyetin uygun olması tek başına yetmez.",
-     "maddeler": [
-      "Ruhsattaki römork kapasitesi",
-      "Onaylı çeki demiri",
-      "Römork freni",
-      "Stop-sinyal soketi",
-      "Ek ayna"
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "koyu": true,
-     "etiket": "4 / 5",
-     "h": "Ehliyet yoksa <em>nasıl taşınır?</em>",
-     "boy": 84,
-     "p": "Ev çoğu zaman bir kez arsaya gelir; BE şart değildir.",
-     "maddeler": [
-      "Firma teslimatı",
-      "Çekici ya da lowbed",
-      "Dar arsada vinç",
-      "Teslimat fiyata dahil mi?"
-     ]
-    },
-    {
-     "sablon": "cta",
-     "etiket": "5 / 5",
-     "h": "Sizin ehliyetiniz<br><em>B mi, BE mi?</em>",
-     "boy": 80,
-     "p": "Tiny house fiyatlarını karşılaştırın; teklifler 72 saatte gelsin.",
-     "img": "montaj-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "reels": [],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/8b3379c7-5e31-47b1-876a-afe598909fbd.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/2928b6cf-74d0-411a-a565-c6f830143047.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/77fbedaf-66ce-4dc3-81ea-24c7599fc1f1.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/fad729e8-8bd6-469f-a37b-61e498f3cfa3.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/152d0288-24a8-43a9-8f46-009784d1a155.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6242f99b-7acb-4741-8f0c-3f88e4ae8c0e.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18125468960065299",
+        "zaman": "2026-12-25 19:00"
+      }
+    }
   }
- ],
- "reels": [],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/8b3379c7-5e31-47b1-876a-afe598909fbd.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/2928b6cf-74d0-411a-a565-c6f830143047.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/77fbedaf-66ce-4dc3-81ea-24c7599fc1f1.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/fad729e8-8bd6-469f-a37b-61e498f3cfa3.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/152d0288-24a8-43a9-8f46-009784d1a155.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6242f99b-7acb-4741-8f0c-3f88e4ae8c0e.jpg",
-   "reels": []
-  }
- }
 }
