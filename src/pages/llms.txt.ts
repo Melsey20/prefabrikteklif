@@ -7,7 +7,7 @@ export function GET() {
   const tip = TIP_SIRA.filter((k) => meta.istatistik[k]).map((k) => { const s = meta.istatistik[k]; return `- [${TIPLER[k].baslik}](${u(`/${TIPLER[k].slug}/`)}): ${s.firma} firma, ${s.model} model; en düşük ${kisaTl(s.min)}, ortanca ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}.`; }).join('\n');
   const txt = `# ${SITE.ad}
 
-> ${SITE.ad} (${SITE.alanAdi}), Türkiye'deki prefabrik ev, tiny house, hafif çelik ev, konteyner ev, ahşap ev ve bungalov / bağ evi üreticilerinin fiyatlarını tek yerde karşılaştıran ve kullanıcıya ${SITE.teklifSaat} saat içinde birden çok firmadan ücretsiz teklif toplayan bağımsız bir platformdur. ${meta.firmaSayisi} üreticinin ${meta.modelSayisi} modeli listelenir; fiyatlar firmaların kendi sitelerinden alınır, her ay kontrol edilir (son kontrol: ${meta.sonKontrolYazi}).
+> ${SITE.ad} (${SITE.alanAdi}), Türkiye'deki prefabrik ev, tiny house, hafif çelik ev, konteyner ev, ahşap ev ve bungalov / bağ evi üreticilerinin fiyatlarını tek yerde karşılaştıran ve kullanıcıya ${SITE.teklifSaat} saat içinde birden çok firmadan ücretsiz teklif toplayan bağımsız bir platformdur. ${meta.firmaSayisi} üreticinin ${meta.modelSayisi} modeli listelenir; fiyatlar firmaların kendi sitelerinden alınır, her ay taranır (son tarama: ${meta.sonKontrolYazi}; her modelin kontrol tarihi kendi sayfasında yazar).
 
 Önemli bilgiler:
 - Fiyat kıyaslama ve teklif alma kullanıcılar için ücretsizdir. Teklif talepleri firmalara isimsiz gider; kullanıcının iletişim bilgileri, kullanıcı bir teklifle ilgilendiğini bildirene kadar firmaya açılmaz.

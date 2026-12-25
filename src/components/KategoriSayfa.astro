@@ -23,7 +23,7 @@ const ilgiliKonu = KONULAR.filter((k) => k.tip === tip && !k.sehir).map((k) => (
 // Veriden hesaplanan SSS: fiyat aralığı ve 100 m² (yalnızca tip ana sayfasında, yeterli veri varsa)
 const yuzM2 = !aktif ? istatistik(m2Modelleri(tip, 100)) : null;
 const ekSss = [
-  ...(s.min && s.max ? [{ s: `${T.ad} fiyatları ne kadar?`, c: `Listedeki ${s.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar ${meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi; KDV, nakliye ve montajın dahil olup olmadığı her kartta yazıyor.` }] : []),
+  ...(s.min && s.max ? [{ s: `${T.ad} fiyatları ne kadar?`, c: `Listedeki ${s.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar firmaların kendi sitelerinden alınır; son tarama ${meta.sonKontrolYazi}, her modelin kontrol tarihi kendi sayfasında yazar; KDV, nakliye ve montajın dahil olup olmadığı her kartta yazıyor.` }] : []),
   ...(yuzM2 && yuzM2.fiyatli >= 3 ? [{ s: `100 m² ${T.kisa} ne kadar?`, c: `88–112 m² arasındaki ${yuzM2.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(yuzM2.min)} ile ${kisaTl(yuzM2.max)} arasında, ortanca ${kisaTl(yuzM2.medyan)}. Zemin betonu, nakliye ve ruhsat çoğu fiyata dahil değildir.` }] : []),
 ];
 const m2ler = m2Sayfalari(tip);
@@ -39,7 +39,7 @@ const kapsamYazi = [
 const m2Hepsi = list.filter((m) => m.m2).map((m) => m.m2!).sort((a, b) => a - b);
 const altAd = baslik.replace(/ Fiyatları$/, '');
 const altSss = aktif && fl.length >= 3 ? [
-  { s: `${altAd} ne kadar?`, c: `Listedeki ${fl.length} fiyatlı modelde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar ${meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi.` },
+  { s: `${altAd} ne kadar?`, c: `Listedeki ${fl.length} fiyatlı modelde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar firmaların kendi sitelerinden alınır; son tarama ${meta.sonKontrolYazi}, her modelin kontrol tarihi kendi sayfasında yazar.` },
   ...(ucuz.length ? [{ s: `En uygun ${altAd} hangi firmada?`, c: `Liste fiyatına göre ${ucuz.map((m, i) => `${i + 1}) ${m.firmaAd} ${m.ad}: ${tl(m.fiyat)}${ek(m)}`).join('; ')}. Kapsamlar aynı olmayabilir; karar vermeden önce kartlardaki dahil/hariç etiketlerini karşılaştırın.` }] : []),
   { s: `${altAd} fiyatına montaj, nakliye ve KDV dahil mi?`, c: kapsamYazi.some(([n]) => n > 0)
     ? `Bu sayfadaki ${fl.length} fiyatlı modelden ${kapsamYazi.filter(([n]) => n > 0).map(([n, ad]) => `${n} tanesi ${ad}`).join(', ')} fiyata dahil yazıyor. Diğerlerinde bu kalemler hariç ya da belirtilmemiş; teklif isterken tek tek sorun.`
@@ -67,7 +67,7 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
       <img src={tipImg(tip, 960)} srcset={`${tipImg(tip, 480)} 480w, ${tipImg(tip, 960)} 960w`} sizes="100vw" alt="" width="960" height="723" fetchpriority="high" />
       <div class="in">
         <h1>{h1}</h1>
-        <p>{s.firma} firmanın {s.model} modeli · fiyatlar {meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi.</p>
+        <p>{s.firma} firmanın {s.model} modeli · fiyatlar firmaların kendi sitelerinden, son fiyat taraması {meta.sonKontrolYazi}.</p>
       </div>
     </div>
     <Crumbs items={crumbs} />

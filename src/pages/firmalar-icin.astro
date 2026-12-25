@@ -11,7 +11,7 @@ const sss = [
   { s: 'İlk ay gerçekten ücretsiz mi, kart bilgisi istiyor musunuz?', c: `Evet. Açılış kampanyasında ilk ${SITE.kampanya.kontenjan} firmanın üyeliği 1 ay ücretsiz açılır; kart bilgisi istemiyoruz. Ay sonunda devam etmek isterseniz aylık ${SITE.abonelik} TL ödersiniz; istemezseniz hiçbir şey ödemezsiniz, üyeliğiniz kendiliğinden kapanır.` },
   { s: 'Satışlarımdan komisyon alıyor musunuz?', c: 'Hayır. Satış sizinle müşteri arasında olur; aylık üyelik dışında hiçbir pay almıyoruz.' },
   { s: 'Hangi talepler bana gelir?', c: 'Yalnızca ürettiğiniz yapı tiplerine (prefabrik, çelik, konteyner, tiny house, ahşap, bungalov, ağır çelik) ve hizmet verdiğiniz illere uyan talepler. Hizmet bölgenizi ve tiplerinizi panelden istediğiniz an değiştirirsiniz.' },
-  { s: 'Müşterinin iletişim bilgilerini ne zaman görürüm?', c: 'Talep panelinize ili, ilçesi, ev tipi, metrekaresi, oda sayısı, bütçesi, arsa durumu ve notuyla gelir. Fiyatınızı girdiğiniz anda müşterinin adı, telefonu ve e-postası açılır. Fiyat vermeden önce müşteriye panelden soru da sorabilirsiniz.' },
+  { s: 'Müşterinin iletişim bilgilerini ne zaman görürüm?', c: 'Talep panelinize ili, ilçesi, ev tipi, metrekaresi, oda sayısı, bütçesi, arsa durumu ve notuyla gelir. Fiyatınızı girersiniz; müşteri “İlgileniyorum” dediğinde adı, telefonu ve e-postası açılır. Fiyat vermeden önce müşteriye panelden soru da sorabilirsiniz.' },
   { s: 'Kayıt için ne gerekiyor?', c: 'Firma ve yetkili bilgileri, ürettiğiniz yapı tipleri ve vergi levhanızın fotoğrafı. Telefondan birkaç dakikada tamamlanır; başvurunuzu en geç 1 iş günü içinde onaylarız ve e-postanıza şifre belirleme bağlantısı gelir.' },
   { s: 'Firmam sitede zaten listeleniyor, ne değişir?', c: 'Listelenen firmalara teklif talebi gelmez; fiyatlar bilgi amaçlı sitenizden alınır. Üye olduğunuzda sayfanızı kendiniz yönetir, fiyat ve fotoğraflarınızı güncel tutar, size uyan talepleri alır ve “Üye firma” rozeti kazanırsınız.' },
 ];
@@ -22,7 +22,7 @@ const sss = [
     <section class="fi-hero">
       {k && <span class="fi-rozet">Açılış kampanyası · ilk {SITE.kampanya.kontenjan} firmaya</span>}
       <h1>{k ? 'İlk ay ücretsiz: ev arayan müşteriler size gelsin' : 'Ev arayan müşteriler size gelsin'}</h1>
-      <p>Prefabrik, çelik, konteyner ev, tiny house ve ağır çelik yapı üretiyorsanız; size uyan müşteri talepleri ili, metrekaresi, bütçesi ve arsa durumuyla panelinize düşsün. Fiyatınızı verin, müşterinin telefonu açılsın. <b>Komisyon yok.</b></p>
+      <p>Prefabrik, çelik, konteyner ev, tiny house ve ağır çelik yapı üretiyorsanız; size uyan müşteri talepleri ili, metrekaresi, bütçesi ve arsa durumuyla panelinize düşsün. Fiyatınızı verin; müşteri teklifinizle ilgilendiğinde telefonu açılsın. <b>Komisyon yok.</b></p>
       <div class="fi-btn">
         <a class="btn btn-p" href="/firma-kayit/" data-ga="firmalar_icin_kayit">{k ? 'Ücretsiz üye ol' : 'Üye ol'}</a>
         <a class="btn btn-g" href="/firma-paneli/">Firma girişi</a>
@@ -35,7 +35,7 @@ const sss = [
       <ol class="fi-adim">
         <li><b>Telefondan kaydolun</b><span>Firma bilgileri, ürettiğiniz yapı tipleri, hizmet verdiğiniz iller ve vergi levhanızın fotoğrafı. Birkaç dakika.</span></li>
         <li><b>Onaylayalım, panelinize girin</b><span>En geç 1 iş günü içinde onaylarız; e-postanıza gelen bağlantıyla şifrenizi belirleyip panele girersiniz.</span></li>
-        <li><b>Talepler gelsin, fiyat verin</b><span>Size uyan talepler hem panelinize hem e-postanıza gelir. Fiyatınızı girdiğiniz anda müşterinin iletişim bilgileri açılır.</span></li>
+        <li><b>Talepler gelsin, fiyat verin</b><span>Size uyan talepler hem panelinize hem e-postanıza gelir. Müşteri teklifinizle ilgilendiğinde iletişim bilgileri açılır.</span></li>
       </ol>
     </section>
 

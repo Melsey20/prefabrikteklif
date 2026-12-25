@@ -111,7 +111,7 @@ const tipYazi = tipler.length > 1 ? `${tipler.slice(0, -1).join(', ')} ve ${tipl
             <thead><tr><th>Ev tipi</th><th>Listelenen model</th><th>En düşük</th><th>Ortanca fiyat</th><th></th></tr></thead>
             <tbody>{tipOzet.map((x) => <tr><td>{x.ad}</td><td>{x.s.model} model, {x.s.firma} firma</td><td>{x.s.min ? kisaTl(x.s.min) : '-'}</td><td>{x.s.medyan ? kisaTl(x.s.medyan) : '-'}</td><td><a href={`/${x.slug}/`}>Tüm {x.ad.toLocaleLowerCase('tr')} fiyatları</a></td></tr>)}</tbody>
           </table></div>
-          <p class="xs muted">Fiyatlar firmaların kendi sitelerinde yayınladığı ilan fiyatlarıdır, {meta.sonKontrolYazi} tarihinde kontrol edildi.</p>
+          <p class="xs muted">Fiyatlar firmaların kendi sitelerinde yayınladığı ilan fiyatlarıdır; son fiyat taraması {meta.sonKontrolYazi}.</p>
         </>
       )}
       {ayniIl.length > 0 && (

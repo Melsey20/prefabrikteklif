@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../site.config';
-import { meta, tl, sayi, tipUrl } from '../lib/data';
-import { tipler, genel, buyukluk, odalar, kdv, donem, fiyatli } from '../lib/endeks';
+import { meta, tl, sayi, tipUrl, tarihYazi } from '../lib/data';
+import { tipler, genel, buyukluk, odalar, kdv, donem, fiyatli, buAy, ilkKontrol } from '../lib/endeks';
 const pf = tipler.find((t) => t.tip === 'prefabrik')!;
 const ucuz = tipler[0]; const pahali = tipler.at(-1)!;
 const kdvYuzde = Math.round((kdv.belirsiz / fiyatli.length) * 100);
@@ -19,25 +19,25 @@ const bulgular = [
   `Prefabrik evlerde fiyatların yarısı ${tl(pf.q1)} ile ${tl(pf.q3)} arasında.`,
 ];
 const sss = [
-  { s: 'Endeks nasıl hesaplanıyor?', c: `${meta.firmaSayisi} üreticinin internet sitelerinde yayımladığı model fiyatları her ayın başında kontrol edilir. Yalnızca belirli bir modele ait toplam fiyatlar kullanılır (yalnızca m² fiyatı verenler hariç). Ortanca (medyan) değer, uç fiyatların ortalamayı bozmaması için tercih edilir.` },
+  { s: 'Endeks nasıl hesaplanıyor?', c: `Listemizdeki ${meta.firmaSayisi} üreticinin siteleri her ay taranır; fiyat yayımlayan ${genel.firma} üreticinin model fiyatları endekse girer. Yalnızca belirli bir modele ait toplam fiyatlar kullanılır; yalnızca m² fiyatı verenler ve güncelliği şüpheli fiyatlar hariçtir. Ortanca (medyan) değer, uç fiyatların ortalamayı bozmaması için tercih edilir.` },
   { s: 'Fiyatlara neler dahil?', c: 'Firmaya göre değişir. Çoğu fiyat bina ve montajı kapsar; zemin betonu, nakliye, ruhsat ve altyapı bağlantıları çoğunlukla ayrıdır. Bu nedenle endeks, anahtar teslim toplam maliyetin altında bir değeri gösterir.' },
   { s: 'Verileri haberimde kullanabilir miyim?', c: `Evet. “${alinti}” kaynağını ve bu sayfanın bağlantısını vererek tablo ve rakamları kullanabilirsiniz. Ham veri CSV olarak indirilebilir. Sorular için: ${SITE.eposta}` },
-  { s: 'Endeks ne sıklıkla güncelleniyor?', c: 'Her ay. Fiyatlar ayın 1’inde firma sitelerinden yeniden kontrol edilir ve sayfa güncellenir.' },
+  { s: 'Endeks ne sıklıkla güncelleniyor?', c: 'Her ay. Fiyatlar ayın 1’inde firma sitelerinden yeniden taranır ve sayfa güncellenir; o ay okunamayan fiyatlarda önceki kontrolün rakamı kalır.' },
 ];
 const ld = [{
-  '@context': 'https://schema.org', '@type': 'Dataset', name: baslik, description: `Türkiye’deki ${meta.firmaSayisi} prefabrik, çelik, konteyner, ahşap ev ve tiny house üreticisinin ${fiyatli.length} model fiyatından derlenen aylık fiyat endeksi.`,
+  '@context': 'https://schema.org', '@type': 'Dataset', name: baslik, description: `Türkiye’deki ${genel.firma} prefabrik, çelik, konteyner, ahşap ev ve tiny house üreticisinin ${fiyatli.length} model fiyatından derlenen aylık fiyat endeksi.`,
   url: `${SITE.url}/prefabrik-ev-fiyat-endeksi/`, creator: { '@id': `${SITE.url}/#org` }, license: 'https://creativecommons.org/licenses/by/4.0/deed.tr', isAccessibleForFree: true,
   temporalCoverage: meta.sonKontrol.slice(0, 7), spatialCoverage: { '@type': 'Place', name: 'Türkiye' }, inLanguage: 'tr-TR', dateModified: meta.sonKontrol,
   variableMeasured: ['Ortanca fiyat (TL)', 'Ortanca m² fiyatı (TL)', 'Alt ve üst çeyrek fiyat'],
   distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/prefabrik-ev-fiyat-endeksi.csv` }],
 }];
 ---
-<Base title={`${baslik}: Türkiye Ortanca Fiyatlar`} description={`${donem} prefabrik ev fiyat endeksi: ortanca prefabrik ev fiyatı ${tl(pf.med)}, m² fiyatı ${sayi(pf.m2)} TL. ${meta.firmaSayisi} üreticinin ${fiyatli.length} model fiyatından tiplere, metrekareye ve oda sayısına göre analiz.`} jsonLd={ld}>
+<Base title={`${baslik}: Türkiye Ortanca Fiyatlar`} description={`${donem} prefabrik ev fiyat endeksi: ortanca prefabrik ev fiyatı ${tl(pf.med)}, m² fiyatı ${sayi(pf.m2)} TL. ${genel.firma} üreticinin ${fiyatli.length} model fiyatından tiplere, metrekareye ve oda sayısına göre analiz.`} jsonLd={ld}>
   <div class="wrap">
     <Crumbs items={[{ ad: 'Rehber', url: '/rehber/' }, { ad: 'Fiyat endeksi' }]} />
     <p class="xs" style="margin:10px 0 0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)">Aylık rapor · {donem}</p>
     <h1 style="margin-top:6px">{baslik}</h1>
-    <p class="muted" style="max-width:820px">{meta.firmaSayisi} üreticinin {fiyatli.length} model fiyatı, {meta.sonKontrolYazi} tarihinde firmaların kendi sitelerinden kontrol edildi. Rakamlar ortanca (medyan) değerdir.</p>
+    <p class="muted" style="max-width:820px">{genel.firma} üreticinin kendi sitesinde yayınladığı {fiyatli.length} model fiyatı. {buAy} fiyat {donem} içinde, kalanı en erken {tarihYazi(ilkKontrol)} tarihinde kontrol edildi. Rakamlar ortanca (medyan) değerdir.</p>
 
     <div class="endeks-kartlar">
       <div class="card"><span>Prefabrik ev ortanca fiyat</span><b>{tl(pf.med)}</b><small>{pf.n} model</small></div>

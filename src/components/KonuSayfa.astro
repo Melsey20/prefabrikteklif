@@ -40,7 +40,7 @@ const ayniTip = k.sehir ? [] : [{ ad: TIPLER[k.tip].baslik, url: tipUrl(k.tip) }
       <img src={tipImg(k.tip, 960)} srcset={`${tipImg(k.tip, 480)} 480w, ${tipImg(k.tip, 960)} 960w`} sizes="100vw" alt="" width="960" height="723" fetchpriority="high" />
       <div class="in">
         <h1>{h1}</h1>
-        <p>{s.firma} firmanın {s.model} modeli · fiyatlar {meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi.</p>
+        <p>{s.firma} firmanın {s.model} modeli · fiyatlar firmaların kendi sitelerinden, son fiyat taraması {meta.sonKontrolYazi}.</p>
       </div>
     </div>
     <Crumbs items={[{ ad: k.baslik }]} />

@@ -2,7 +2,10 @@
 import { models, meta, TIPLER, type Model } from './data';
 
 const q = (a: number[], p: number) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const i = (s.length - 1) * p; const lo = Math.floor(i); return Math.round(s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo)); };
-export const fiyatli = models.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
+// Güncelliği şüpheli (uyarılı) fiyatlar endekse alınmaz
+export const fiyatli = models.filter((m) => m.fiyatTuru === 'model' && m.fiyat && !m.uyari);
+export const buAy = fiyatli.filter((m) => (m.kontrol || '').slice(0, 7) === meta.sonKontrol.slice(0, 7)).length;
+export const ilkKontrol = fiyatli.map((m) => m.kontrol || meta.sonKontrol).sort()[0];
 const ozet = (l: Model[]) => {
   const f = l.map((m) => m.fiyat!); const m2 = l.filter((m) => m.m2Fiyat).map((m) => m.m2Fiyat!);
   return { n: l.length, firma: new Set(l.map((m) => m.firma)).size, min: q(f, 0), q1: q(f, 0.25), med: q(f, 0.5), q3: q(f, 0.75), max: q(f, 1), m2: q(m2, 0.5) };
