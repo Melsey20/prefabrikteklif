@@ -1,0 +1,88 @@
+{
+ "tarih": "2026-12-25",
+ "slot": "aksam",
+ "saat": "19:00",
+ "tasarimlar": [],
+ "reels": [
+  {
+   "sure": 15.5,
+   "seslendirme": "Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır. B ehliyet yedi yüz elli kiloya kadar römork çeker. Tiny house'ların çoğuna BE gerekir; üç bin beş yüz kiloyu geçerse o da yetmez. Sizin ehliyetiniz hangisi? Yoruma yazın, bağlantı profilde.",
+   "sahneler": [
+    {
+     "t": 0,
+     "baslik": "Tiny house'u B ehliyetle<br><em>çekebilir misiniz?</em>",
+     "altyazi": "Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır."
+    },
+    {
+     "t": 3.4,
+     "baslik": "B ehliyet: en fazla<br><em>750 kg römork</em>",
+     "altyazi": "B ehliyet 750 kg'a kadar römork çeker."
+    },
+    {
+     "t": 6.6,
+     "baslik": "Çoğuna BE gerekir<br><em>3.500 kg üstüne yetmez</em>",
+     "altyazi": "Çoğuna BE gerekir; 3.500 kg'ı geçerse o da yetmez."
+    },
+    {
+     "t": 11.6,
+     "baslik": "Sizin ehliyetiniz<br><em>hangisi?</em>",
+     "altyazi": "Sizin ehliyetiniz hangisi? Yoruma yazın, bağlantı profilde."
+    }
+   ],
+   "ekran": {
+    "sayfa": "/rehber/tiny-house-hangi-ehliyetle-cekilir/",
+    "etiket": "prefabrikteklif.com.tr · Tiny house ehliyet",
+    "adimlar": [
+     {
+      "t": 0,
+      "kaydir": 0
+     },
+     {
+      "t": 0.4,
+      "kaydir": "metin:Tekerlekli bir tiny house’u kendiniz",
+      "sure": 1.2
+     },
+     {
+      "t": 1.8,
+      "vurgula": "metin:Tekerlekli bir tiny house’u kendiniz"
+     },
+     {
+      "t": 3.2,
+      "vurgula": ""
+     },
+     {
+      "t": 3.3,
+      "kaydir": "metin:Hangi ağırlık için hangi ehliyet gerekir?",
+      "sure": 1.0
+     },
+     {
+      "t": 4.6,
+      "vurgula": "metin:750 kg’a kadar (hafif römork)"
+     },
+     {
+      "t": 6.5,
+      "vurgula": ""
+     },
+     {
+      "t": 6.6,
+      "vurgula": "metin:Tekerlekli tiny house’ların çoğu bu aralıkta"
+     },
+     {
+      "t": 8.8,
+      "vurgula": "metin:3.500 kg üzeri"
+     },
+     {
+      "t": 11.4,
+      "vurgula": ""
+     },
+     {
+      "t": 11.6,
+      "kaydir": "metin:Ehliyet yetiyor ama aracım çekebilir mi?",
+      "sure": 1.4
+     }
+    ]
+   },
+   "aciklama": "Tiny house hangi ehliyetle çekilir? B ehliyet çoğu zaman yetmez 👇\n\nB sınıfı ehliyet azami yüklü ağırlığı 750 kg'a kadar olan römorkları kapsar. Tekerlekli tiny house'ların çoğu için BE gerekir; 3.500 kg'ın üzerinde BE de yetmez, profesyonel taşıma gerekir. Ağırlığı ilandan değil, römorkun uygunluk belgesinden (COC) öğrenin.\n\nPrefabrikTeklif tiny house, prefabrik ve bungalov fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizin ehliyetiniz B mi, BE mi?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #tinyhousefiyatları #tinyhouseturkiye"
+  }
+ ]
+}
