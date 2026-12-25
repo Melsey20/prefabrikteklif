@@ -7,7 +7,7 @@
   {
    "ad": "A",
    "aciklama": "Tiny house hangi ehliyetle çekilir? B ehliyet çoğu zaman yetmez, kopya kâğıdı 👇\n\nB sınıfı ehliyet azami yüklü ağırlığı 750 kg'a kadar olan römorkları kapsar; tekerlekli tiny house'ların çoğu için BE gerekir, 3.500 kg üzerinde BE de yetmez. Ağırlığı ilandan değil, römorkun uygunluk belgesinden (COC) öğrenin. Bu yazı genel bilgidir; kendi durumunuzu sürücü kursuna ve üreticiye teyit ettirin.\n\nPrefabrikTeklif tiny house fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizin ehliyetiniz B mi, BE mi?\n📌 Kaydedin, tiny house alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#tinyhouse #tekerleklitinyhouse #tinyhouseturkiye #tinyhousefiyatları",
-   "alt_text": "Kaydırmalı 5 kart. Kapak: Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır. İkinci kart: römorkun azami yüklü ağırlığına göre ehliyet: 750 kg'a kadar B yeterli, 750 ile 3.500 kg arası BE gerekir, 3.500 kg üzeri BE yetmez, profesyonel taşıma gerekir; B ve BE için asgari yaş 18. Üçüncü kart: aracınız da çekebilmeli: ruhsattaki römork çekme kapasitesi, onaylı çeki demiri, römork freni, stop ve sinyal soketi, ek ayna. Dördüncü kart: ehliyetiniz yoksa firma teslimatı, çekici ya da lowbed, dar arsada vinç. Son kart: Sizin ehliyetiniz B mi, BE mi? Temsilî tiny house fotoğrafları ve PrefabrikTeklif logosu.",
+   "alt_text": "Kaydırmalı 5 kart. Kapak: Tiny house'u B ehliyetle çekebilir misiniz? Çoğu zaman hayır. İkinci kart: römorkun azami yüklü ağırlığına göre ehliyet: 750 kg'a kadar B yeterli, 750 ile 3.500 kg arası BE gerekir, 3.500 kg üzeri BE yetmez, profesyonel taşıma gerekir; B ve BE için asgari yaş 18. Üçüncü kart: aracınız da çekebilmeli: ruhsattaki römork çekme kapasitesi, onaylı çeki demiri, römork freni, stop ve sinyal soketi, ek ayna. Dördüncü kart: ehliyetiniz yoksa firma teslimatı, çekici ya da lowbed, dar arsada vinç. Son kart: Sizin ehliyetiniz B mi, BE mi? Temsilî tiny house ve montaj fotoğrafları ve PrefabrikTeklif logosu.",
    "kartlar": [
     {
      "sablon": "kapak",
@@ -55,8 +55,7 @@
       "Römork freni",
       "Stop-sinyal soketi",
       "Ek ayna"
-     ],
-     "img": "tiny-house-c-960.webp"
+     ]
     },
     {
      "sablon": "kontrol",
@@ -78,7 +77,7 @@
      "h": "Sizin ehliyetiniz<br><em>B mi, BE mi?</em>",
      "boy": 80,
      "p": "Tiny house fiyatlarını karşılaştırın; teklifler 72 saatte gelsin.",
-     "img": "tiny-house-b-960.webp",
+     "img": "montaj-960.webp",
      "cipler": [
       "Ücretsiz",
       "{firmaSayisi} firma",
