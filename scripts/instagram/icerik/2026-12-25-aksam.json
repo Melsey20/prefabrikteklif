@@ -87,5 +87,20 @@
    ]
   }
  ],
- "reels": []
+ "reels": [],
+ "yayin": {
+  "hesap": "17841474767654199",
+  "durum": "yayın bekliyor",
+  "medya": {
+   "tasarim": [
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/8b3379c7-5e31-47b1-876a-afe598909fbd.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/2928b6cf-74d0-411a-a565-c6f830143047.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/77fbedaf-66ce-4dc3-81ea-24c7599fc1f1.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/fad729e8-8bd6-469f-a37b-61e498f3cfa3.jpg",
+    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/152d0288-24a8-43a9-8f46-009784d1a155.jpg"
+   ],
+   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6242f99b-7acb-4741-8f0c-3f88e4ae8c0e.jpg",
+   "reels": []
+  }
+ }
 }
