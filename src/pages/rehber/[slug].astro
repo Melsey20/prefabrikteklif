@@ -7,8 +7,11 @@ export async function getStaticPaths() {
 const { m } = Astro.props;
 const f = m.frontmatter;
 const Icerik = m.Content;
+// Başlık sonundaki "(2026)" eki yalnızca o yıl içinde görünür; yıl değişince eski yıl arama sonucunda kalmasın
+const yil = new Date().getFullYear();
+const title = String(f.title || f.baslik).replace(/\s*\((20\d\d)\)$/, (tam: string, y: string) => (+y < yil ? '' : tam));
 const kelime = String(m.rawContent?.() || '').split(/\s+/).length;
 ---
-<Makale title={f.title || f.baslik} h1={f.baslik} description={f.aciklama} tarih={f.tarih} gorsel={f.gorsel} kategori={f.kategori} sss={f.sss || []} kaynaklar={f.kaynaklar || []} sure={Math.max(3, Math.round(kelime / 200))}>
+<Makale title={title} h1={f.baslik} description={f.aciklama} tarih={f.tarih} gorsel={f.gorsel} kategori={f.kategori} sss={f.sss || []} kaynaklar={f.kaynaklar || []} sure={Math.max(3, Math.round(kelime / 200))}>
   <Icerik />
 </Makale>

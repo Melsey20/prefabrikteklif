@@ -4,7 +4,7 @@ import Crumbs from './Crumbs.astro';
 import Faq from './Faq.astro';
 import { SITE } from '../site.config';
 import { img, tarihYazi } from '../lib/data';
-import { yazilar } from '../lib/rehber';
+import { ilgiliYazilar } from '../lib/rehber';
 interface Props { title: string; h1: string; description: string; tarih: string; kaynaklar?: { ad: string; url: string }[]; gorsel?: string; kategori?: string; sss?: { s: string; c: string }[]; slug?: string; sure?: number }
 const { title, h1, description, tarih, kaynaklar = [], gorsel = 'prefabrik', kategori = 'Rehber', sss = [], sure } = Astro.props;
 const slug = Astro.props.slug || Astro.url.pathname.split('/').filter(Boolean).pop();
@@ -14,7 +14,7 @@ const ld = [{
   datePublished: tarih, dateModified: tarih, author: { '@type': 'Organization', name: `${SITE.ad} Rehber Ekibi`, url: `${SITE.url}/hakkimizda/` }, publisher: { '@id': `${SITE.url}/#org` },
   mainEntityOfPage: url, articleSection: kategori,
 }];
-const ilgili = yazilar.filter((y) => y.slug !== slug).sort((a, b) => Number(b.kategori === kategori) - Number(a.kategori === kategori)).slice(0, 3);
+const ilgili = ilgiliYazilar(slug || '', kategori, 4);
 ---
 <Base title={title} description={description} jsonLd={ld} ogType="article" ogImage={`/img/${gorsel}-og.jpg`} preload={img(gorsel, 960)}>
   <div class="wrap narrow">

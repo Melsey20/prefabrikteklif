@@ -18,3 +18,26 @@ const yeni: Yazi[] = Object.entries(md).map(([p, m]) => {
   return { slug, url: `/rehber/${slug}/`, baslik: f.baslik, aciklama: f.aciklama, kategori: f.kategori, tarih: f.tarih, gorsel: f.gorsel || 'prefabrik', sure: Math.max(3, Math.round(kelime(m.rawContent()) / 200)) };
 });
 export const yazilar: Yazi[] = [...yeni, ...eski].sort((a, b) => b.tarih.localeCompare(a.tarih) || a.baslik.localeCompare(b.baslik, 'tr'));
+
+// Sayfaya göre sabit ama sayfadan sayfaya değişen başlangıç noktası (derlemeler arasında aynı kalır)
+const tohum = (x: string) => [...x].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7);
+const donusumlu = <T,>(l: T[], bas: number, n: number): T[] => Array.from({ length: Math.min(n, l.length) }, (_, i) => l[(bas + i) % l.length]);
+const TIP_YAZI: Record<string, RegExp> = {
+  'tiny house': /^tiny-house/, celik: /celik/, 'agir-celik': /celik/, konteyner: /konteyner/, bungalov: /bungalov|bag-evi/, ahsap: /bungalov|bag-evi/,
+};
+const GENEL = yazilar.filter((y) => !/^tiny-house|celik|konteyner|bungalov|bag-evi/.test(y.slug));
+/** Ev tipine uygun rehberler: önce tipe özel yazılar, sonra genel yazılardan dönüşümlü seçim. Böylece eski yazılar da site içinden bağlantı alır. */
+export function tipRehberi(tip: string, sayfa: string, n = 4): Yazi[] {
+  const ozel = TIP_YAZI[tip] ? yazilar.filter((y) => TIP_YAZI[tip].test(y.slug)) : [];
+  const h = tohum(sayfa);
+  const a = donusumlu(ozel, h, Math.min(ozel.length, Math.ceil(n / 2)));
+  return [...a, ...donusumlu(GENEL, h, n - a.length)];
+}
+/** Yazının altındaki "İlgili yazılar": aynı kategoride listede sonra gelen yazılar (başa döner), yetmezse diğerleri. */
+export function ilgiliYazilar(slug: string, kategori: string, n = 4): Yazi[] {
+  const ayni = yazilar.filter((y) => y.kategori === kategori);
+  const i = ayni.findIndex((y) => y.slug === slug);
+  const a = donusumlu(ayni, i + 1, ayni.length).filter((y) => y.slug !== slug).slice(0, n);
+  const kalan = yazilar.filter((y) => y.kategori !== kategori);
+  return [...a, ...donusumlu(kalan, tohum(slug), n - a.length)];
+}

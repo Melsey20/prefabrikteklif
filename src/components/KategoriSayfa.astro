@@ -10,6 +10,7 @@ import { TIP_ICERIK } from '../lib/icerik';
 import FiyatAnaliz from './FiyatAnaliz.astro';
 import { KONULAR } from '../lib/konular';
 import { m2Modelleri, sayi } from '../lib/data';
+import { tipRehberi } from '../lib/rehber';
 
 interface Props { tip: string; list: Model[]; baslik: string; altBaslik?: string; aktif?: string; crumbs: { ad: string; url?: string }[]; aciklama?: string }
 const { tip, list, baslik, aktif = '', crumbs, aciklama } = Astro.props;
@@ -26,6 +27,27 @@ const ekSss = [
   ...(yuzM2 && yuzM2.fiyatli >= 3 ? [{ s: `100 m² ${T.kisa} ne kadar?`, c: `88–112 m² arasındaki ${yuzM2.fiyatli} fiyatlı ${T.kisa} modelinde fiyatlar ${kisaTl(yuzM2.min)} ile ${kisaTl(yuzM2.max)} arasında, ortanca ${kisaTl(yuzM2.medyan)}. Zemin betonu, nakliye ve ruhsat çoğu fiyata dahil değildir.` }] : []),
 ];
 const m2ler = m2Sayfalari(tip);
+// Oda ve m² sayfaları: genel sorular yerine yalnızca o sayfadaki modellerden hesaplanan sorular (her sayfa özgün kalsın)
+const fl = list.filter((m) => m.fiyatTuru === 'model' && m.fiyat).sort((a, b) => a.fiyat! - b.fiyat!);
+const adet = (f: (m: Model) => boolean) => fl.filter(f).length;
+const ek = (m: Model) => (m.kdv === 'haric' ? ' + KDV' : m.kdv === 'dahil' ? ' (KDV dahil)' : '');
+const guvenilir = fl.filter((m) => !m.uyari);
+const ucuz = guvenilir.slice(0, 3);
+const kapsamYazi = [
+  [adet((m) => m.montaj === 'dahil'), 'montajı'], [adet((m) => m.nakliye === 'dahil'), 'nakliyeyi'], [adet((m) => m.zemin === 'dahil'), 'zemin betonunu'], [adet((m) => m.kdv === 'dahil'), 'KDV’yi'],
+] as [number, string][];
+const m2Hepsi = list.filter((m) => m.m2).map((m) => m.m2!).sort((a, b) => a - b);
+const altAd = baslik.replace(/ Fiyatları$/, '');
+const altSss = aktif && fl.length >= 3 ? [
+  { s: `${altAd} ne kadar?`, c: `Listedeki ${fl.length} fiyatlı modelde fiyatlar ${kisaTl(s.min)} ile ${kisaTl(s.max)} arasında; ortanca fiyat ${kisaTl(s.medyan)}${s.m2Medyan ? `, ortanca m² fiyatı ${sayi(s.m2Medyan)} TL` : ''}. Fiyatlar ${meta.sonKontrolYazi}’de firma sitelerinden kontrol edildi.` },
+  ...(ucuz.length ? [{ s: `En uygun ${altAd} hangi firmada?`, c: `Liste fiyatına göre ${ucuz.map((m, i) => `${i + 1}) ${m.firmaAd} ${m.ad}: ${tl(m.fiyat)}${ek(m)}`).join('; ')}. Kapsamlar aynı olmayabilir; karar vermeden önce kartlardaki dahil/hariç etiketlerini karşılaştırın.` }] : []),
+  { s: `${altAd} fiyatına montaj, nakliye ve KDV dahil mi?`, c: kapsamYazi.some(([n]) => n > 0)
+    ? `Bu sayfadaki ${fl.length} fiyatlı modelden ${kapsamYazi.filter(([n]) => n > 0).map(([n, ad]) => `${n} tanesi ${ad}`).join(', ')} fiyata dahil yazıyor. Diğerlerinde bu kalemler hariç ya da belirtilmemiş; teklif isterken tek tek sorun.`
+    : `Bu sayfadaki ${fl.length} fiyatlı modelin hiçbirinde firma montaj, nakliye, zemin betonu ya da KDV’nin dahil olduğunu yazmamış. Bu kalemler ayrıca fiyatlanabilir; teklif isterken tek tek sorun.` },
+  ...(!/m2$/.test(aktif) && m2Hepsi.length >= 3 && m2Hepsi[0] !== m2Hepsi.at(-1) ? [{ s: `${altAd} kaç m² olur?`, c: `Listedeki ${aktif} modeller ${sayi(m2Hepsi[0])} m² ile ${sayi(m2Hepsi.at(-1)!)} m² arasında; ortadaki model ${sayi(m2Hepsi[Math.floor(m2Hepsi.length / 2)])} m².` }] : []),
+] : [];
+const sorular = altSss.length ? altSss : [...ekSss, ...icerik.sss];
+const rehberler = [...icerik.rehber, ...tipRehberi(tip, `${tip}/${aktif}`, 5).map((y) => ({ ad: y.baslik, url: y.url }))].filter((r, i, l) => l.findIndex((x) => x.url === r.url) === i);
 const h1 = `${baslik} ${meta.donem}`;
 const desc = aciklama ?? `${s.firma} firmanın ${s.model} ${T.kisa} modeli${s.min ? `, ${kisaTl(s.min)}’den başlayan fiyatlarla` : ''}. KDV, nakliye ve montaj dahil mi görün, kıyaslayın, ${SITE.teklifSaat} saatte ücretsiz teklif alın.`;
 const priced = list.filter((m) => m.fiyatTuru === 'model' && m.fiyat);
@@ -87,7 +109,7 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
       <div class="prose">
         <h2>{T.baslik} hakkında</h2>
         <p>{icerik.giris}</p>
-        <Faq items={[...ekSss, ...icerik.sss]} />
+        <Faq items={sorular} />
       </div>
       <aside class="sticky-side">
         <div class="box dk">
@@ -98,7 +120,7 @@ const firmaEnUcuz = Object.values(priced.reduce((acc, m) => { if (!acc[m.firma] 
         </div>
         <div class="box" style="margin-top:12px">
           <h3 style="margin-top:0">Rehberler</h3>
-          <ul class="small" style="padding-left:18px;margin:0">{icerik.rehber.map((r) => <li><a href={r.url}>{r.ad}</a></li>)}</ul>
+          <ul class="small" style="padding-left:18px;margin:0">{rehberler.map((r) => <li><a href={r.url}>{r.ad}</a></li>)}</ul>
         </div>
       </aside>
     </div>

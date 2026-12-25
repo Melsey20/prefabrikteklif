@@ -92,6 +92,23 @@ export function m2Sayfalari(tip: string) {
   return M2_HEDEFLER.filter((h) => m2Modelleri(tip, h).filter((m) => m.fiyatTuru === 'model' && m.fiyat).length >= 3);
 }
 
+/** Modelin girdiği oda ve m² fiyat sayfaları (yalnızca gerçekten var olan sayfalar) */
+export function fiyatSayfalari(m: Model): { ad: string; url: string }[] {
+  const T = TIPLER[m.tip]; const out: { ad: string; url: string }[] = [];
+  if (m.oda && odaSayfalari(m.tip).includes(m.oda)) out.push({ ad: `${m.oda} ${T.kisa} fiyatları`, url: `/${T.slug}/${odaSlug(m.oda)}/` });
+  if (m.m2) for (const h of m2Sayfalari(m.tip)) { const [a, b] = m2Aralik(h); if (m.m2 >= a && m.m2 <= b) out.push({ ad: `${h} m² ${T.kisa} fiyatları`, url: `/${T.slug}/${h}-m2/` }); }
+  return out;
+}
+/** Modelin m² fiyatının, aynı tip ve benzer büyüklükteki (±%12) diğer modellerin ortancası. Oda sayısı belliyse yalnızca aynı odalı modellerle kıyaslanır (boş konteyner ile 1+1 ev karışmasın); en az 5 model yoksa yazılmaz. */
+export function m2Kiyas(m: Model) {
+  if (!m.m2 || !m.m2Fiyat || !m.fiyat || m.fiyatTuru !== 'model') return null;
+  const a = Math.round(m.m2 * 0.88), b = Math.round(m.m2 * 1.12);
+  const l = models.filter((x) => x !== m && x.tip === m.tip && (!m.oda || x.oda === m.oda) && x.m2 && x.m2 >= a && x.m2 <= b && x.m2Fiyat && !x.uyari && x.fiyatTuru === 'model' && x.fiyat);
+  const ort = istatistik(l).m2Medyan;
+  if (l.length < 5 || !ort) return null;
+  return { adet: l.length, a, b, ort };
+}
+
 export function benzerler(m: Model, n = 6) {
   return sirala(
     models.filter((x) => x !== m && x.tip === m.tip && x.firma !== m.firma && x.fiyatTuru === 'model' && x.fiyat &&

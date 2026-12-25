@@ -44,6 +44,13 @@ const org = {
 const COK_ARANAN = ['en-ucuz-prefabrik-ev-fiyatlari', 'anahtar-teslim-prefabrik-ev-fiyatlari', 'tek-katli-prefabrik-ev-fiyatlari', 'dubleks-prefabrik-ev-fiyatlari', 'prefabrik-villa-fiyatlari', 'bahce-evi-fiyatlari'];
 const konuIlk = COK_ARANAN.map((sl) => KONULAR.find((k) => k.slug === sl)).filter((k): k is (typeof KONULAR)[number] => !!k);
 const konuDiger = KONULAR.filter((k) => !COK_ARANAN.includes(k.slug));
+// Search Console'da aranan ama site içinden az bağlantı alan ölçü/oda sayfaları
+const altAranan = [
+  { ad: '1+1 Bungalov Ev Fiyatları', url: '/bungalov-fiyatlari/1-1/' },
+  { ad: '30 m² Bungalov Fiyatları', url: '/bungalov-fiyatlari/30-m2/' },
+  { ad: '3+1 Tiny House Fiyatları', url: '/tiny-house-fiyatlari/3-1/' },
+  { ad: '1+1 Konteyner Ev Fiyatları', url: '/konteyner-ev-fiyatlari/1-1/' },
+];
 const tipler = TIP_SIRA.filter((k) => TIPLER[k]).map((k) => ({ k, ...TIPLER[k], min: meta.istatistik[k]?.min }));
 // Firma kazanımı: açılış kampanyası bandı (müşteri işlem sayfalarında ve firma sayfalarında gösterilmez)
 const seritYok = ['/firma-kayit/', '/firma-paneli/', '/yonetim/', '/hesabim/', '/teklif-al/', '/teklif-ver/', '/giris/', '/sifre-belirle/', '/firmalar-icin/', '/karsilastir/'].some((p) => Astro.url.pathname.startsWith(p)) || lang !== 'tr';
@@ -242,7 +249,7 @@ const ic = {
         <div>
           <h2>Çok arananlar</h2>
           <ul>{konuIlk.map((k) => <li><a href={`/${k.slug}/`}>{k.baslik}</a></li>)}</ul>
-          <details class="ftr-daha"><summary>Tümünü gör ({konuDiger.length})</summary><ul>{konuDiger.map((k) => <li><a href={`/${k.slug}/`}>{k.baslik}</a></li>)}</ul></details>
+          <details class="ftr-daha"><summary>Tümünü gör ({konuDiger.length + altAranan.length})</summary><ul>{konuDiger.map((k) => <li><a href={`/${k.slug}/`}>{k.baslik}</a></li>)}{altAranan.map((x) => <li><a href={x.url}>{x.ad}</a></li>)}</ul></details>
         </div>
         <div>
           <h2>Rehber ve araçlar</h2>

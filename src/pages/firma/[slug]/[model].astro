@@ -5,7 +5,9 @@ import Crumbs from '../../../components/Crumbs.astro';
 import ModelCard from '../../../components/ModelCard.astro';
 import Puanlar from '../../../components/Puanlar.astro';
 import { SITE } from '../../../site.config';
-import { models, firmBySlug, TIPLER, meta, fiyatYazi, sayi, benzerler, modelUrl, tipImg, modelImg, modelId, monogram, katYazi, TIP_IMG } from '../../../lib/data';
+import { models, firmBySlug, TIPLER, meta, fiyatYazi, sayi, benzerler, modelUrl, tipImg, modelImg, modelId, monogram, katYazi, TIP_IMG, fiyatSayfalari, m2Kiyas } from '../../../lib/data';
+import { KONULAR } from '../../../lib/konular';
+import { tipRehberi } from '../../../lib/rehber';
 export function getStaticPaths() {
   return models.map((m) => ({ params: { slug: m.firma, model: m.slug }, props: { m } }));
 }
@@ -14,6 +16,11 @@ const f = firmBySlug(m.firma)!;
 const T = TIPLER[m.tip];
 const benzer = benzerler(m);
 const id = modelId(m);
+const kiyas = m2Kiyas(m);
+// Bu modelin girdiği fiyat sayfaları: oda, m² ve konu sayfaları (çok geniş kapsamlı olanlar hariç)
+const GENIS = ['hazir-ev-fiyatlari', 'prefabrik-ev-metrekare-fiyatlari'];
+const fiyatSayfa = [...fiyatSayfalari(m), ...KONULAR.filter((k) => !GENIS.includes(k.slug) && k.filtre(m)).map((k) => ({ ad: k.baslik, url: `/${k.slug}/` }))].slice(0, 7);
+const rehber = tipRehberi(m.tip, id, 4);
 const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const kontrolYazi = /^\d{4}-\d\d-\d\d$/.test(m.kontrol || '') ? (([y, a, g]) => `${+g} ${AY[+a - 1]} ${y}`)(m.kontrol.split('-')) : meta.sonKontrolYazi;
 const kalemler = [
@@ -106,6 +113,13 @@ const tq = `tip=${encodeURIComponent(m.tip)}${m.oda ? `&oda=${encodeURIComponent
           <p class="small muted" style="margin:14px 0 0"><b>Firma sayfasında yazan:</b> {m.kapsam}</p>
           {belirsiz.length > 0 && <p class="small" style="margin:10px 0 0">Teklif isterken belirtilmeyen kalemleri ayrıca sorarız; gelen teklifleri eşit şartlarda karşılaştırırsınız.</p>}
         </section>
+        {kiyas && (
+          <section class="box">
+            <h2 style="margin:0 0 8px;font-size:1.15rem">Benzer modellerin m² fiyatı</h2>
+            <p style="margin:0">Bu modelin m² fiyatı <b>{sayi(m.m2Fiyat!)} TL</b>. Listemizdeki {sayi(kiyas.a)}–{sayi(kiyas.b)} m² arası diğer {kiyas.adet} {T.kisa} modelinin{m.oda ? ` (${m.oda})` : ''} ortanca m² fiyatı {sayi(kiyas.ort)} TL.</p>
+            <p class="small muted" style="margin:8px 0 0">Aradaki fark çoğu zaman kapsamdan gelir: KDV, nakliye, montaj ve iç bitiş bir firmada dahil, diğerinde hariç olabilir.</p>
+          </section>
+        )}
         <Puanlar slug={f.slug} />
       </div>
       <aside class="sticky-side">
@@ -123,6 +137,14 @@ const tq = `tip=${encodeURIComponent(m.tip)}${m.oda ? `&oda=${encodeURIComponent
         <div class="hscroll c4">{benzer.map((b) => <ModelCard m={b} />)}</div>
       </section>
     )}
+    <section class="sec" style="padding-top:28px">
+      {fiyatSayfa.length > 0 && <>
+        <h2 style="margin-top:0;font-size:1.25rem">Bu ölçü ve tipteki tüm fiyatlar</h2>
+        <ul class="pills">{fiyatSayfa.map((x) => <li><a href={x.url}>{x.ad}</a></li>)}</ul>
+      </>}
+      <h2 style="font-size:1.25rem">Almadan önce okuyun</h2>
+      <ul style="margin:0;padding-left:18px;line-height:1.9">{rehber.map((y) => <li><a href={y.url}>{y.baslik}</a></li>)}</ul>
+    </section>
   </div>
   <div class="mbar">
     <a class="btn btn-p" style="flex:1" href={`/teklif-al/?${tq}&firmalar=${f.slug}`}>Teklif al</a>

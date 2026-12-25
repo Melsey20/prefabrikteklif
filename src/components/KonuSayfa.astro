@@ -7,7 +7,7 @@ import ModelList from './ModelList.astro';
 import Faq from './Faq.astro';
 import FiyatAnaliz from './FiyatAnaliz.astro';
 import { SITE } from '../site.config';
-import { TIPLER, meta, istatistik, tl, sayi, kisaTl, modelUrl, tipImg, tipUrl, TIP_IMG, type Model } from '../lib/data';
+import { TIPLER, meta, istatistik, tl, sayi, kisaTl, modelUrl, tipImg, tipUrl, TIP_IMG, type Model, odaSayfalari, m2Sayfalari, odaSlug } from '../lib/data';
 import { konuBul, konuModelleri, tipOzet, KONULAR } from '../lib/konular';
 
 interface Props { slug: string; limit?: number; ozet?: 'tip' | 'm2' }
@@ -95,6 +95,13 @@ const ayniTip = k.sehir ? [] : [{ ad: TIPLER[k.tip].baslik, url: tipUrl(k.tip) }
     {limit && tum.length > limit && <p class="small muted">En uygun {liste.length} model gösteriliyor. Tüm modeller için tip sayfalarına geçin: {Object.keys(TIPLER).map((t, i) => <>{i ? ', ' : ''}<a href={tipUrl(t)}>{TIPLER[t].kisa}</a></>)}.</p>}
 
     {!ozet && <FiyatAnaliz list={tum} tip={k.tip} kisa={k.kisa} ilgili={ayniTip} />}
+    <nav aria-label="Oda ve ölçüye göre fiyatlar" style="margin:14px 0">
+      <h2 style="font-size:1.1rem">Oda ve ölçüye göre {TIPLER[k.tip].kisa} fiyatları</h2>
+      <ul class="pills">
+        {odaSayfalari(k.tip).map((o) => <li><a href={`/${TIPLER[k.tip].slug}/${odaSlug(o)}/`}>{o} {TIPLER[k.tip].kisa}</a></li>)}
+        {m2Sayfalari(k.tip).map((h) => <li><a href={`/${TIPLER[k.tip].slug}/${h}-m2/`}>{h} m² {TIPLER[k.tip].kisa}</a></li>)}
+      </ul>
+    </nav>
 
     {!ozet && firmaEnUcuz.length > 2 && (
       <section>
