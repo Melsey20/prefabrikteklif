@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 25.12.2026 15:10
+# Instagram istatistik raporu — 26.12.2026 14:40
 
-Hesap: @prefabrik.teklif · takipçi **3.369** · gönderi 235 · son 30 günün 75 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **3.413** · gönderi 236 · son 30 günün 73 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,10 +9,11 @@ Hesap: @prefabrik.teklif · takipçi **3.369** · gönderi 235 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 24.12 19:51 | Karusel | ? | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tin](https://www.instagram.com/p/DhVrD1bJGJt/) | — | — | — | — | — | 1 | 0 | — | — |
+| 25.12 19:00 | Karusel | ev arayan | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/p/DhYKEOwGlaN/) | — | — | — | — | — | 0 | 0 | — | — |
+| 24.12 19:51 | Karusel | ? | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tin](https://www.instagram.com/p/DhVrD1bJGJt/) | — | — | — | — | — | 2 | 0 | — | — |
 | 24.12 19:00 | Karusel | ev arayan | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu?](https://www.instagram.com/p/DhVlRKbDXLX/) | — | — | — | — | — | 1 | 0 | — | — |
 | 23.12 19:00 | Karusel | ev arayan | [Bungalov ev 162 bin mi, 1,38 milyon mu?](https://www.instagram.com/p/DhTAezpldng/) | — | — | — | — | — | 1 | 0 | — | — |
-| 22.12 19:00 | Karusel | ev arayan | [2 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DhQbr2sG1I1/) | — | — | — | — | — | 1 | 0 | — | — |
+| 22.12 19:00 | Karusel | ev arayan | [2 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DhQbr2sG1I1/) | — | — | — | — | — | 3 | 0 | — | — |
 | 21.12 19:01 | Reels | ev arayan | [Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dah](https://www.instagram.com/reel/DhN229-i8S0/) | — | — | — | — | — | 0 | 0 | — | — |
 | 20.12 19:01 | Reels | ev arayan | [Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır,](https://www.instagram.com/reel/DhLSDzSTjLd/) | — | — | — | — | — | 0 | 0 | — | — |
 | 19.12 19:01 | Reels | firma | [Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gel](https://www.instagram.com/reel/DhItXGXIPed/) | — | — | — | — | — | 0 | 0 | — | — |
@@ -81,9 +82,6 @@ Hesap: @prefabrik.teklif · takipçi **3.369** · gönderi 235 · son 30 günün
 | 26.11 19:40 | Reels | firma | [Konteyner ya da çelik ev mi satıyorsunuz?](https://www.instagram.com/reel/DgNjjx1OjTx/) | — | — | — | — | — | 3 | 0 | — | — |
 | 26.11 19:21 | Reels | ev arayan | [Prefabrik eve kredi çıkar mı?](https://www.instagram.com/reel/DgNhVKoqwKp/) | — | — | — | — | — | 2 | 2 | — | — |
 | 26.11 19:00 | Karusel | firma | [Bu talepler size gelebilirdi.](https://www.instagram.com/p/DgNfAIAjseW/) | — | — | — | — | — | 6 | 0 | — | — |
-| 26.11 10:00 | Karusel | ev arayan | [Tiny house kışın üşütür mü?](https://www.instagram.com/p/DgMhOmok7bj/) | — | — | — | — | — | 1 | 0 | — | — |
-| 25.11 19:20 | Reels | ev arayan | [500 bin TL'ye hangi ev alınır?](https://www.instagram.com/reel/DgK8emSqPyC/) | — | — | — | — | — | 1 | 3 | — | — |
-| 25.11 19:00 | Karusel | ev arayan | [Prefabrik ev kaç yıl dayanır?](https://www.instagram.com/p/DgK6N6PAMCa/) | — | — | — | — | — | 1 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
