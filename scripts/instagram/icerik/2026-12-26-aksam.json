@@ -2,60 +2,189 @@
   "tarih": "2026-12-26",
   "slot": "aksam",
   "saat": "19:00",
-  "tasarimlar": [],
-  "reels": [
+  "tasarimlar": [
     {
-      "sure": 16.5,
-      "seslendirme": "Prefabrik ev satıyor musunuz? Müşteri aramayın, talep size gelsin. Talep; ili, metrekaresi ve bütçesiyle panelinize düşer. Komisyon yok, kart bilgisi yok; ilk elli firmaya bir ay ücretsiz. Hangi illere hizmet veriyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
-      "sahneler": [
+      "ad": "A",
+      "aciklama": "Prefabrik ev satıyor musunuz? Müşteri aramayın, prefabrik ev talepleri size gelsin: 3 adımda nasıl çalışır 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTelefondan kaydolun, en geç 1 iş günü içinde onaylanın; talep il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir. Fiyatınızı girdiğiniz anda müşterinin iletişim bilgileri açılır. Komisyon yok, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n📌 Kaydedin.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #prefabrikevüreticileri #prefabrikevfirmaları #çelikev #konteynerev",
+      "alt_text": "Kaydırmalı 4 kart, prefabrik ev firmaları için. Kapak: Prefabrik ev satıyor musunuz? Müşteri aramayın, talep size gelsin. İkinci kart: 3 adımda nasıl çalışır: telefondan kaydolun (yapı tipleri, hizmet illeri, vergi levhası), en geç 1 iş günü içinde onay, talep gelince fiyat verin ve müşterinin iletişim bilgileri açılsın. Üçüncü kart: üye olunca: size uyan talepler, fiyat öncesi soru, Üye firma rozeti, kendi sayfanızı yönetme, komisyon yok. Son kart: Hangi illere hizmet veriyorsunuz? Vergi levhası yeter, kart bilgisi istenmez, ilk 50 firmaya 1 ay ücretsiz. Temsilî çelik ve ahşap ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Firmalar için",
+          "h": "Prefabrik ev<br><em>satıyor musunuz?</em>",
+          "boy": 84,
+          "p": "Müşteri aramayın, talep size gelsin. 3 adımda nasıl çalışır: kaydırın.",
+          "img": "celik-960.webp",
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 4",
+          "h": "3 adımda <em>nasıl çalışır?</em>",
+          "boy": 84,
+          "p": "Kayıt telefondan birkaç dakika sürer.",
+          "maddeler": [
+            [
+              "1 · Kaydolun",
+              "Yapı tipleri, iller, vergi levhası"
+            ],
+            [
+              "2 · Onay",
+              "En geç 1 iş günü"
+            ],
+            [
+              "3 · Fiyat verin",
+              "İletişim bilgisi açılır"
+            ]
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "3 / 4",
+          "h": "Üye olunca <em>neler var?</em>",
+          "boy": 84,
+          "p": "Satış sizinle müşteri arasında.",
+          "maddeler": [
+            "Size uyan talepler",
+            "Fiyat öncesi soru",
+            "“Üye firma” rozeti",
+            "Kendi sayfanızı yönetin",
+            "Komisyon yok"
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "4 / 4",
+          "h": "Hangi illere<br><em>hizmet veriyorsunuz?</em>",
+          "boy": 80,
+          "p": "Vergi levhası yeter, kart bilgisi istenmez. İlk 50 firmaya 1 ay ücretsiz.",
+          "img": "ahsap-c-960.webp",
+          "cipler": [
+            "Komisyon yok",
+            "1 iş gününde onay",
+            "Üye firma"
+          ],
+          "alt_sol": "prefabrikteklif.com.tr/firmalar-icin",
+          "alt_sag": "Başvuru →"
+        }
+      ]
+    }
+  ],
+  "reels": [],
+  "not": "Cumartesi: firma ekran kaydı Reels'i planlandı (Prefabrik ev satıyor musunuz?, /firmalar-icin/), ama ElevenLabs kotası hâlâ dolu (seslendirme 26 Aralık 05:55 quota_exceeded: 10.000 kredinin 28'i kaldı, 58 gerekiyordu) → kural gereği Reels yerine firma karuseli. Bilgiler /firmalar-icin/ sayfasından (26 Aralık). Planlanan Reels: reels_plan.",
+  "reels_plan": {
+    "sure": 16.5,
+    "seslendirme": "Prefabrik ev satıyor musunuz? Müşteri aramayın, talep size gelsin. Talep; ili, metrekaresi ve bütçesiyle panelinize düşer. Komisyon yok, kart bilgisi yok; ilk elli firmaya bir ay ücretsiz. Hangi illere hizmet veriyorsunuz? Yoruma yazın, başvuru bağlantısı profilde.",
+    "sahneler": [
+      {
+        "t": 0,
+        "baslik": "Prefabrik ev<br><em>satıyor musunuz?</em>",
+        "altyazi": "Prefabrik ev satıyor musunuz? Müşteri aramayın, talep size gelsin."
+      },
+      {
+        "t": 4.2,
+        "baslik": "Talep il, m², bütçeyle<br><em>panelinize düşer</em>",
+        "altyazi": "Talep; il, m² ve bütçesiyle panelinize düşer."
+      },
+      {
+        "t": 7.6,
+        "baslik": "Komisyon yok,<br><em>ilk ay ücretsiz</em>",
+        "altyazi": "Komisyon yok, kart bilgisi yok; ilk 50 firmaya 1 ay ücretsiz."
+      },
+      {
+        "t": 11.6,
+        "baslik": "Hangi illere<br><em>hizmet veriyorsunuz?</em>",
+        "altyazi": "Hangi illere hizmet veriyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
+      }
+    ],
+    "ekran": {
+      "sayfa": "/firmalar-icin/",
+      "etiket": "prefabrikteklif.com.tr · Firmalar için",
+      "gizle": [
+        "metin:499 TL"
+      ],
+      "adimlar": [
         {
           "t": 0,
-          "baslik": "Prefabrik ev<br><em>satıyor musunuz?</em>",
-          "altyazi": "Prefabrik ev satıyor musunuz? Müşteri aramayın, talep size gelsin."
+          "kaydir": 0
+        },
+        {
+          "t": 0.3,
+          "kaydir": 80,
+          "sure": 1.0
+        },
+        {
+          "t": 1.2,
+          "vurgula": "h1"
+        },
+        {
+          "t": 4.0,
+          "vurgula": ""
         },
         {
           "t": 4.2,
-          "baslik": "Talep il, m², bütçeyle<br><em>panelinize düşer</em>",
-          "altyazi": "Talep; il, m² ve bütçesiyle panelinize düşer."
+          "vurgula": "metin:ili, metrekaresi"
+        },
+        {
+          "t": 6.0,
+          "vurgula": ""
+        },
+        {
+          "t": 6.1,
+          "kaydir": "metin:Size uyan talepler hem",
+          "sure": 1.0
+        },
+        {
+          "t": 6.4,
+          "vurgula": "metin:Size uyan talepler hem"
+        },
+        {
+          "t": 7.5,
+          "vurgula": ""
         },
         {
           "t": 7.6,
-          "baslik": "Komisyon yok,<br><em>ilk ay ücretsiz</em>",
-          "altyazi": "Komisyon yok, kart bilgisi yok; ilk 50 firmaya 1 ay ücretsiz."
+          "kaydir": "metin:Satış sizinle müşteri arasında",
+          "sure": 0.8
+        },
+        {
+          "t": 7.9,
+          "vurgula": "metin:Satış sizinle müşteri arasında"
+        },
+        {
+          "t": 9.3,
+          "vurgula": ""
+        },
+        {
+          "t": 9.4,
+          "kaydir": "metin:İlk 50 firmaya 1 ay ücretsiz",
+          "sure": 0.8
+        },
+        {
+          "t": 9.8,
+          "vurgula": "metin:İlk 50 firmaya 1 ay ücretsiz"
+        },
+        {
+          "t": 11.4,
+          "vurgula": ""
         },
         {
           "t": 11.6,
-          "baslik": "Hangi illere<br><em>hizmet veriyorsunuz?</em>",
-          "altyazi": "Hangi illere hizmet veriyorsunuz? Yoruma yazın, başvuru bağlantısı profilde."
+          "kaydir": "a.btn-w",
+          "sure": 0.8
+        },
+        {
+          "t": 12.5,
+          "vurgula": "a.btn-w"
         }
-      ],
-      "ekran": {
-        "sayfa": "/firmalar-icin/",
-        "etiket": "prefabrikteklif.com.tr · Firmalar için",
-        "gizle": [
-          "metin:499 TL"
-        ],
-        "adimlar": [
-          {"t": 0, "kaydir": 0},
-          {"t": 0.3, "kaydir": 80, "sure": 1.0},
-          {"t": 1.2, "vurgula": "h1"},
-          {"t": 4.0, "vurgula": ""},
-          {"t": 4.2, "vurgula": "metin:ili, metrekaresi"},
-          {"t": 6.0, "vurgula": ""},
-          {"t": 6.1, "kaydir": "metin:Size uyan talepler hem", "sure": 1.0},
-          {"t": 6.4, "vurgula": "metin:Size uyan talepler hem"},
-          {"t": 7.5, "vurgula": ""},
-          {"t": 7.6, "kaydir": "metin:Satış sizinle müşteri arasında", "sure": 0.8},
-          {"t": 7.9, "vurgula": "metin:Satış sizinle müşteri arasında"},
-          {"t": 9.3, "vurgula": ""},
-          {"t": 9.4, "kaydir": "metin:İlk 50 firmaya 1 ay ücretsiz", "sure": 0.8},
-          {"t": 9.8, "vurgula": "metin:İlk 50 firmaya 1 ay ücretsiz"},
-          {"t": 11.4, "vurgula": ""},
-          {"t": 11.6, "kaydir": "a.btn-w", "sure": 0.8},
-          {"t": 12.5, "vurgula": "a.btn-w"}
-        ]
-      },
-      "aciklama": "Prefabrik ev satıyor musunuz? Müşteri aramayın, prefabrik ev talepleri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalep il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Komisyon yok, kart bilgisi istenmez, vergi levhanız yeter. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #prefabrikevüreticileri #çelikev #konteynerev #tinyhouse"
-    }
-  ]
+      ]
+    },
+    "aciklama": "Prefabrik ev satıyor musunuz? Müşteri aramayın, prefabrik ev talepleri size gelsin 👇\n\nPrefabrikTeklif; prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştıran, ev arayanlara uygun firmaların tekliflerini 72 saatte getiren platform.\nTalep il, ev tipi, m², bütçe ve arsa durumuyla panelinize gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Komisyon yok, kart bilgisi istenmez, vergi levhanız yeter. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #prefabrikevüreticileri #çelikev #konteynerev #tinyhouse"
+  }
 }
