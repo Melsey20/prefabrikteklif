@@ -189,7 +189,7 @@
   },
   "yayin": {
     "hesap": "17841474767654199",
-    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "durum": "yayında (Meta Graph API): 2/2 öğe yayınlandı",
     "medya": {
       "tasarim": [
         "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/ec9ca41f-09e1-4f39-8e39-c8eb3c66ff55.jpg",
@@ -204,6 +204,10 @@
       "tasarim": {
         "id": "18095838569686296",
         "zaman": "2026-12-26 19:00"
+      },
+      "story": {
+        "id": "18124789511001237",
+        "zaman": "2026-12-26 19:45"
       }
     }
   }
