@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 26.12.2026 14:40
+# Instagram istatistik raporu — 27.12.2026 14:48
 
-Hesap: @prefabrik.teklif · takipçi **3.413** · gönderi 236 · son 30 günün 73 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **3.484** · gönderi 237 · son 30 günün 70 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,6 +9,7 @@ Hesap: @prefabrik.teklif · takipçi **3.413** · gönderi 236 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 26.12 19:00 | Karusel | firma | [Prefabrik ev satıyor musunuz?](https://www.instagram.com/p/Dhau2rRjGBS/) | — | — | — | — | — | 0 | 0 | — | — |
 | 25.12 19:00 | Karusel | ev arayan | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/p/DhYKEOwGlaN/) | — | — | — | — | — | 0 | 0 | — | — |
 | 24.12 19:51 | Karusel | ? | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tin](https://www.instagram.com/p/DhVrD1bJGJt/) | — | — | — | — | — | 2 | 0 | — | — |
 | 24.12 19:00 | Karusel | ev arayan | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu?](https://www.instagram.com/p/DhVlRKbDXLX/) | — | — | — | — | — | 1 | 0 | — | — |
@@ -25,7 +26,7 @@ Hesap: @prefabrik.teklif · takipçi **3.413** · gönderi 236 · son 30 günün
 | 14.12 19:20 | Reels | ev arayan | [Tiny house neden hep dar?](https://www.instagram.com/reel/Dg73lHEwoUo/) | — | — | — | — | — | 0 | 0 | — | — |
 | 14.12 19:00 | Tekli | firma | [Talep geldi. Fiyatınız hazır mı?](https://www.instagram.com/p/Dg71SLgj0Er/) | — | — | — | — | — | 4 | 0 | — | — |
 | 14.12 10:00 | Karusel | ev arayan | [Prefabrik ev sağlığa zararlı mı?](https://www.instagram.com/p/Dg63hrvjecZ/) | — | — | — | — | — | 1 | 0 | — | — |
-| 13.12 19:20 | Reels | ev arayan | [Çelik ev betonarmeden ucuz mu?](https://www.instagram.com/reel/Dg5SyJWprzo/) | — | — | — | — | — | 3 | 0 | — | — |
+| 13.12 19:20 | Reels | ev arayan | [Çelik ev betonarmeden ucuz mu?](https://www.instagram.com/reel/Dg5SyJWprzo/) | — | — | — | — | — | 4 | 0 | — | — |
 | 13.12 19:00 | Karusel | ev arayan | [Prefabrik evin 4 dezavantajı](https://www.instagram.com/p/Dg5QhKrjDt-/) | — | — | — | — | — | 4 | 0 | — | — |
 | 13.12 10:00 | Karusel | ev arayan | [1,5 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/Dg4SuU0iWy0/) | — | — | — | — | — | 3 | 0 | — | — |
 | 12.12 19:20 | Reels | ev arayan | [Tiny house'ta soba yakılır mı?](https://www.instagram.com/reel/Dg2t_TIupZl/) | — | — | — | — | — | 0 | 0 | — | — |
@@ -78,10 +79,6 @@ Hesap: @prefabrik.teklif · takipçi **3.413** · gönderi 236 · son 30 günün
 | 28.11 19:00 | Tekli | firma | [Prefabrik ev mi üretiyorsunuz? İlk ay bizden.](https://www.instagram.com/p/DgSokNeFSyz/) | — | — | — | — | — | 1 | 0 | — | — |
 | 28.11 10:00 | Karusel | ev arayan | [Bungalov mu, tiny house mu?](https://www.instagram.com/p/DgRqzRVjWUV/) | — | — | — | — | — | 1 | 0 | — | — |
 | 27.11 19:00 | Karusel | ev arayan | [100 m² ev kaça çıkar? Tipe göre 3 kat fark.](https://www.instagram.com/p/DgQDznHjD0o/) | — | — | — | — | — | 1 | 0 | — | — |
-| 27.11 10:00 | Karusel | ev arayan | [Prefabrik ev desteği herkese verilmez.](https://www.instagram.com/p/DgPGBUFjWpF/) | — | — | — | — | — | 1 | 0 | — | — |
-| 26.11 19:40 | Reels | firma | [Konteyner ya da çelik ev mi satıyorsunuz?](https://www.instagram.com/reel/DgNjjx1OjTx/) | — | — | — | — | — | 3 | 0 | — | — |
-| 26.11 19:21 | Reels | ev arayan | [Prefabrik eve kredi çıkar mı?](https://www.instagram.com/reel/DgNhVKoqwKp/) | — | — | — | — | — | 2 | 2 | — | — |
-| 26.11 19:00 | Karusel | firma | [Bu talepler size gelebilirdi.](https://www.instagram.com/p/DgNfAIAjseW/) | — | — | — | — | — | 6 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
