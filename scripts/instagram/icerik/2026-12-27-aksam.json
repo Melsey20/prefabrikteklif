@@ -1,0 +1,51 @@
+{
+ "tarih": "2026-12-27",
+ "slot": "aksam",
+ "saat": "19:00",
+ "tasarimlar": [],
+ "reels": [
+  {
+   "sure": 17.0,
+   "seslendirme": "En ucuz prefabrik ev kaç lira? Tahmin edin. Yirmi yedi firmanın seksen dört modelini sıraladık: en ucuzu iki yüz yirmi beş bin lira, ortancası beş yüz yirmi üç bin. Ama nakliye dahil olan yalnızca yüzde beş. Sizin bütçeniz ne kadar? Yoruma yazın, bağlantı profilde.",
+   "sahneler": [
+    {
+     "t": 0,
+     "baslik": "En ucuz prefabrik ev<br><em>kaç TL? Tahmin edin.</em>",
+     "altyazi": "En ucuz prefabrik ev kaç TL? Tahmin edin."
+    },
+    {
+     "t": 3.0,
+     "baslik": "En ucuzu 225 bin<br><em>ortancası 523 bin TL</em>",
+     "altyazi": "27 firmanın 84 modeli: en ucuzu 225 bin TL, ortancası 523 bin TL."
+    },
+    {
+     "t": 9.5,
+     "baslik": "Nakliye dahil olan<br><em>yalnızca %5</em>",
+     "altyazi": "Ama nakliye dahil olan yalnızca %5."
+    },
+    {
+     "t": 12.8,
+     "baslik": "Sizin bütçeniz<br><em>ne kadar?</em>",
+     "altyazi": "Sizin bütçeniz ne kadar? Yoruma yazın, bağlantı profilde."
+    }
+   ],
+   "ekran": {
+    "sayfa": "/en-ucuz-prefabrik-ev-fiyatlari/",
+    "adimlar": [
+     {"t": 0, "kaydir": 0},
+     {"t": 0.2, "kaydir": "metin:Firma / model", "sure": 1.0},
+     {"t": 1.4, "vurgula": "metin:27 / 84"},
+     {"t": 4.6, "vurgula": "metin:225 bin TL"},
+     {"t": 7.2, "vurgula": "metin:523 bin TL"},
+     {"t": 9.3, "vurgula": ""},
+     {"t": 9.4, "kaydir": "h2:has-text('Fiyatlara neler dahil?')", "sure": 0.9},
+     {"t": 10.5, "vurgula": "li:has-text('%5 Nakliye dahil')"},
+     {"t": 12.6, "vurgula": ""},
+     {"t": 12.8, "kaydir": "metin:Modeller ve fiyatlar", "sure": 1.4},
+     {"t": 14.6, "kaydir": "metin:43 m² Tek Katlı Prefabrik Ev", "sure": 1.2}
+    ]
+   },
+   "aciklama": "En ucuz prefabrik ev fiyatları 2026: en ucuzu kaç TL? 27 firmanın 84 modelini sıraladık 👇\n\nSitemizde 600 bin TL altındaki 84 modelde en düşük fiyat 225 bin TL, ortanca 523 bin TL. Nakliye dahil yazan yalnızca %5'i; belirtilmeyen kalemleri teklifte yazılı sorun.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır ve kriterlerinize uyan firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Sizin bütçeniz ne kadar?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #ucuzprefabrikev #ekonomikev"
+  }
+ ]
+}

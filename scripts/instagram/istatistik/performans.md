@@ -1,4 +1,4 @@
-# @prefabrik.teklif performans — 26.12.2026
+# @prefabrik.teklif performans — 27.12.2026
 
 Kaynak: Mitra Veri Merkezi (IG_Gonderiler, IG_Gunluk). Erişim = gönderiyi gören tekil hesap. Sıralamalar en az 48 saatlik gönderilerle yapılır.
 
@@ -6,7 +6,6 @@ Kaynak: Mitra Veri Merkezi (IG_Gonderiler, IG_Gunluk). Erişim = gönderiyi gör
 
 Tarih | Takipçi | Yeni takipçi | Erişim | Görüntülenme | Etkileşim
 ---|---|---|---|---|---
-12.12 | 2584 | 105 | 3618 | 6194 | 48
 13.12 | 2696 | 81 | 4487 | 8660 | 64
 14.12 | 2771 | 80 | 3900 | 7262 | 71
 15.12 | 2847 | 56 | 3654 | 6261 | 49
@@ -18,48 +17,49 @@ Tarih | Takipçi | Yeni takipçi | Erişim | Görüntülenme | Etkileşim
 21.12 | 3194 | 60 | 2678 | 4493 | 39
 22.12 | 3243 | 50 | 2738 | 4386 | 31
 23.12 | 3299 | 58 | 2627 | 4268 | 39
-24.12 | 3351 | 0 | 2796 | 4667 | 36
+24.12 | 3351 | 51 | 2796 | 4667 | 36
 25.12 | 3402 | 0 | 2929 | 4584 | 52
+26.12 | 3455 | 0 | 2859 | 4475 | 34
 
 ## Türlere göre ortalama (son 14 gün, olgun gönderiler)
 
 Tür | Hedef | Adet | Erişim (ort.) | Erişim (medyan) | Kaydetme | Paylaşım | Beğeni
 ---|---|---|---|---|---|---|---
-Gönderi | firma | 1 | 489 | 489 | 1.0 | 0.0 | 4.0
-Kaydırmalı | ? | 1 | 197 | 197 | 0.0 | 1.0 | 2.0
-Kaydırmalı | ev arayan | 11 | 533 | 569 | 4.7 | 0.9 | 2.4
-Kaydırmalı | firma | 2 | 511 | 511 | 1.0 | 0.5 | 0.5
-Reels | ev arayan | 10 | 511 | 506 | 1.1 | 0.3 | 0.7
-Reels | firma | 3 | 433 | 459 | 1.0 | 1.0 | 1.0
+Gönderi | firma | 1 | 512 | 512 | 2.0 | 0.0 | 4.0
+Kaydırmalı | ? | 1 | 243 | 243 | 0.0 | 1.0 | 2.0
+Kaydırmalı | ev arayan | 11 | 502 | 571 | 4.8 | 0.6 | 1.8
+Kaydırmalı | firma | 1 | 544 | 544 | 1.0 | 0.0 | 1.0
+Reels | ev arayan | 9 | 515 | 503 | 1.2 | 0.3 | 0.8
+Reels | firma | 2 | 389 | 389 | 0.5 | 1.0 | 0.5
 
-## En iyi 8 (tüm zamanlar; puan = erişim + 20 × (kaydet + paylaş + yorum)) — erişim medyanı 348
+## En iyi 8 (tüm zamanlar; puan = erişim + 20 × (kaydet + paylaş + yorum)) — erişim medyanı 344
 
-- 09.11 · Reels · **Tekerlekli tiny house ruhsat ister mi? Tekerlekli tiny house, O2 belge** — erişim 1399 (4.0× medyan), kaydet 7, paylaş 7, beğeni 12
+- 09.11 · Reels · **Tekerlekli tiny house ruhsat ister mi? Tekerlekli tiny house, O2 belge** — erişim 1399 (4.1× medyan), kaydet 7, paylaş 7, beğeni 12
 - 01.12 · Kaydırmalı · **1 milyon TL'ye kaç m² ev çıkar?** — erişim 1038 (3.0× medyan), kaydet 9, paylaş 8, beğeni 7
-- 05.12 · Reels · **Prefabrik ev fiyatına nakliye dahil mi?** — erişim 1198 (3.4× medyan), kaydet 1, paylaş 1, beğeni 5
-- 02.12 · Reels · **Prefabrik eve ruhsat gerekir mi?** — erişim 872 (2.5× medyan), kaydet 4, paylaş 0, beğeni 6
-- 29.11 · Kaydırmalı · **Bu 8 madde yoksa sözleşmeyi imzalamayın.** — erişim 599 (1.7× medyan), kaydet 15, paylaş 2, beğeni 2
-- 10.12 · Kaydırmalı · **60 m² ev: 536 bin mi, 1,6 milyon mu?** — erişim 767 (2.2× medyan), kaydet 2, paylaş 3, beğeni 7
-- 05.12 · Kaydırmalı · **Çelik ev mi, prefabrik mi? 100 m²'de 770 bin fark.** — erişim 667 (1.9× medyan), kaydet 7, paylaş 3, beğeni 8
-- 13.12 · Reels · **Çelik ev betonarmeden ucuz mu?** — erişim 776 (2.2× medyan), kaydet 3, paylaş 1, beğeni 3
+- 05.12 · Reels · **Prefabrik ev fiyatına nakliye dahil mi?** — erişim 1200 (3.5× medyan), kaydet 1, paylaş 1, beğeni 5
+- 02.12 · Reels · **Prefabrik eve ruhsat gerekir mi?** — erişim 876 (2.5× medyan), kaydet 4, paylaş 0, beğeni 6
+- 29.11 · Kaydırmalı · **Bu 8 madde yoksa sözleşmeyi imzalamayın.** — erişim 600 (1.7× medyan), kaydet 15, paylaş 2, beğeni 2
+- 13.12 · Reels · **Çelik ev betonarmeden ucuz mu?** — erişim 797 (2.3× medyan), kaydet 3, paylaş 1, beğeni 4
+- 10.12 · Kaydırmalı · **60 m² ev: 536 bin mi, 1,6 milyon mu?** — erişim 773 (2.2× medyan), kaydet 2, paylaş 3, beğeni 7
+- 13.12 · Kaydırmalı · **Prefabrik evin 4 dezavantajı** — erişim 612 (1.8× medyan), kaydet 13, paylaş 0, beğeni 4
 
 ## En zayıf 5 (son 14 gün)
 
-- 24.12 · Kaydırmalı · Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? — erişim 164
-- 24.12 · Kaydırmalı · Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve — erişim 197
-- 20.12 · Reels · Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniye — erişim 246
-- 19.12 · Reels · Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇 Pref — erişim 264
-- 23.12 · Kaydırmalı · Bungalov ev 162 bin mi, 1,38 milyon mu? — erişim 241
+- 25.12 · Kaydırmalı · Tiny house'u B ehliyetle çekebilir misiniz? — erişim 132
+- 24.12 · Kaydırmalı · Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? — erişim 215
+- 24.12 · Kaydırmalı · Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve — erişim 243
+- 20.12 · Reels · Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniye — erişim 270
+- 19.12 · Reels · Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇 Pref — erişim 292
 
 ## Son 7 günün tüm gönderileri
 
 Tarih | Tür | Başlık | Erişim | Görüntülenme | Kaydet | Paylaş | Beğeni | Yorum
 ---|---|---|---|---|---|---|---|---
-25.12 | Kaydırmalı | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/p/DhYKEOwGlaN/) | 76 | 161 | 0 | 0 | 0 | 0
-24.12 | Kaydırmalı | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve](https://www.instagram.com/p/DhVrD1bJGJt/) | 197 | 382 | 0 | 1 | 2 | 0
-24.12 | Kaydırmalı | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu?](https://www.instagram.com/p/DhVlRKbDXLX/) | 164 | 345 | 1 | 0 | 1 | 0
-23.12 | Kaydırmalı | [Bungalov ev 162 bin mi, 1,38 milyon mu?](https://www.instagram.com/p/DhTAezpldng/) | 241 | 499 | 2 | 1 | 1 | 0
-22.12 | Kaydırmalı | [2 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DhQbr2sG1I1/) | 441 | 832 | 5 | 0 | 2 | 0
-21.12 | Reels | [Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dahil yazan y](https://www.instagram.com/reel/DhN229-i8S0/) | 273 | 326 | 3 | 2 | 0 | 0
-20.12 | Reels | [Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniye](https://www.instagram.com/reel/DhLSDzSTjLd/) | 246 | 271 | 0 | 0 | 0 | 0
-19.12 | Reels | [Çelik ev mi üretiyorsunuz? Prefabrik ev müşterileri size gelsin 👇 Pref](https://www.instagram.com/reel/DhItXGXIPed/) | 264 | 281 | 0 | 1 | 0 | 0
+26.12 | Kaydırmalı | [Prefabrik ev satıyor musunuz?](https://www.instagram.com/p/Dhau2rRjGBS/) | 99 | 217 | 1 | 1 | 0 | 0
+25.12 | Kaydırmalı | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/p/DhYKEOwGlaN/) | 132 | 259 | 1 | 0 | 0 | 0
+24.12 | Kaydırmalı | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tiny house ve](https://www.instagram.com/p/DhVrD1bJGJt/) | 243 | 453 | 0 | 1 | 2 | 0
+24.12 | Kaydırmalı | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu?](https://www.instagram.com/p/DhVlRKbDXLX/) | 215 | 422 | 1 | 0 | 1 | 0
+23.12 | Kaydırmalı | [Bungalov ev 162 bin mi, 1,38 milyon mu?](https://www.instagram.com/p/DhTAezpldng/) | 298 | 580 | 2 | 1 | 1 | 0
+22.12 | Kaydırmalı | [2 milyon TL'ye kaç m² ev çıkar?](https://www.instagram.com/p/DhQbr2sG1I1/) | 507 | 936 | 7 | 0 | 3 | 0
+21.12 | Reels | [Çelik ev fiyatlarına nakliye dahil mi? 81 modele baktık, dahil yazan y](https://www.instagram.com/reel/DhN229-i8S0/) | 315 | 374 | 3 | 2 | 0 | 0
+20.12 | Reels | [Tiny house'ta kış geçer mi? Tiny house kışın nasıl ısıtılır, 15 saniye](https://www.instagram.com/reel/DhLSDzSTjLd/) | 270 | 306 | 0 | 0 | 0 | 0
