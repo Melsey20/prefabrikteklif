@@ -1,133 +1,139 @@
 {
- "tarih": "2026-12-27",
- "slot": "aksam",
- "saat": "19:00",
- "reels": [],
- "tasarimlar": [
-  {
-   "ad": "A",
-   "aciklama": "500 bin TL'ye hangi ev alınır? Prefabrik ev fiyatlarıyla tipe göre kaba hesap: 56 m² de olur, 13 m² de 👇\n\n23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla 500.000 TL yaklaşık 56 m² konteyner ev, 49 m² prefabrik ev, 26 m² bungalov ya da 13 m² tiny house ediyor. Çelik evde listemizdeki en ucuz model bile 562 bin TL. Nakliye, montaj, KDV ve zemin betonunu ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır, ihtiyacınızı yazdığınızda firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 500 binle hangi evi seçerdiniz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #konteynerevfiyatları #ucuzprefabrikev #prefabrikev #tinyhousefiyat",
-   "alt_text": "Kaydırmalı 5 kart. Kapak: 500 bin TL'ye hangi ev alınır? Birinde listede tek model yok. İkinci kart: m² ortancasıyla kaba hesap, 23 Aralık 2026 itibarıyla listemizde: konteyner ev yaklaşık 56 m², prefabrik ev 49 m², bungalov 26 m², ahşap ev 17 m², tiny house 13 m²; çelik evde 500 bin TL altı model yok. Üçüncü kart: en ucuz modeller: konteyner ev 67 bin, bungalov 162 bin, prefabrik ev 225 bin, tiny house 330 bin, ahşap ev yaklaşık 365 bin, çelik ev yaklaşık 562 bin TL. Dördüncü kart: ucuz modelde sorulacaklar: nakliye, montaj, iç bitiş, KDV, zemin betonu. Son kart: 500 binle hangisini seçerdiniz? Temsilî ev fotoğrafları ve PrefabrikTeklif logosu.",
-   "kartlar": [
+  "tarih": "2026-12-27",
+  "slot": "aksam",
+  "saat": "19:00",
+  "reels": [],
+  "tasarimlar": [
     {
-     "sablon": "kapak",
-     "etiket": "Kaba hesap",
-     "h": "500 bin TL'ye<br><em>hangi ev alınır?</em>",
-     "boy": 86,
-     "p": "Birinde listede tek model yok. Kaydırın.",
-     "img": "konteyner-b-960.webp"
-    },
-    {
-     "sablon": "liste",
-     "koyu": true,
-     "etiket": "2 / 5",
-     "h": "500 bin TL <em>≈ kaç m²?</em>",
-     "boy": 84,
-     "p": "m² ortancasıyla kaba hesap; 23 Aralık 2026 itibarıyla listemizde.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "Yaklaşık 56 m²"
-      ],
-      [
-       "Prefabrik ev",
-       "Yaklaşık 49 m²"
-      ],
-      [
-       "Bungalov",
-       "Yaklaşık 26 m²"
-      ],
-      [
-       "Ahşap ev",
-       "Yaklaşık 17 m²"
-      ],
-      [
-       "Tiny house",
-       "Yaklaşık 13 m²"
-      ],
-      [
-       "Çelik ev",
-       "Listede model yok"
+      "ad": "A",
+      "aciklama": "500 bin TL'ye hangi ev alınır? Prefabrik ev fiyatlarıyla tipe göre kaba hesap: 56 m² de olur, 13 m² de 👇\n\n23 Aralık 2026 itibarıyla listemizdeki m² ortancalarıyla 500.000 TL yaklaşık 56 m² konteyner ev, 49 m² prefabrik ev, 26 m² bungalov ya da 13 m² tiny house ediyor. Çelik evde listemizdeki en ucuz model bile 562 bin TL. Nakliye, montaj, KDV ve zemin betonunu ayrıca sorun.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır, ihtiyacınızı yazdığınızda firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 500 binle hangi evi seçerdiniz?\n📌 Kaydedin, bütçe yaparken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikevfiyatları #konteynerevfiyatları #ucuzprefabrikev #prefabrikev #tinyhousefiyat",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: 500 bin TL'ye hangi ev alınır? Birinde listede tek model yok. İkinci kart: m² ortancasıyla kaba hesap, 23 Aralık 2026 itibarıyla listemizde: konteyner ev yaklaşık 56 m², prefabrik ev 49 m², bungalov 26 m², ahşap ev 17 m², tiny house 13 m²; çelik evde 500 bin TL altı model yok. Üçüncü kart: en ucuz modeller: konteyner ev 67 bin, bungalov 162 bin, prefabrik ev 225 bin, tiny house 330 bin, ahşap ev yaklaşık 365 bin, çelik ev yaklaşık 562 bin TL. Dördüncü kart: ucuz modelde sorulacaklar: nakliye, montaj, iç bitiş, KDV, zemin betonu. Son kart: 500 binle hangisini seçerdiniz? Temsilî ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kaba hesap",
+          "h": "500 bin TL'ye<br><em>hangi ev alınır?</em>",
+          "boy": 86,
+          "p": "Birinde listede tek model yok. Kaydırın.",
+          "img": "konteyner-b-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "500 bin TL <em>≈ kaç m²?</em>",
+          "boy": 84,
+          "p": "m² ortancasıyla kaba hesap; 23 Aralık 2026 itibarıyla listemizde.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "Yaklaşık 56 m²"
+            ],
+            [
+              "Prefabrik ev",
+              "Yaklaşık 49 m²"
+            ],
+            [
+              "Bungalov",
+              "Yaklaşık 26 m²"
+            ],
+            [
+              "Ahşap ev",
+              "Yaklaşık 17 m²"
+            ],
+            [
+              "Tiny house",
+              "Yaklaşık 13 m²"
+            ],
+            [
+              "Çelik ev",
+              "Listede model yok"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "En ucuz model <em>kaç TL?</em>",
+          "boy": 84,
+          "p": "Listemizdeki en düşük fiyatlar; çelik evde 500 bin altı yok.",
+          "maddeler": [
+            [
+              "Konteyner ev",
+              "67 bin TL"
+            ],
+            [
+              "Bungalov",
+              "162 bin TL"
+            ],
+            [
+              "Prefabrik ev",
+              "225 bin TL"
+            ],
+            [
+              "Tiny house",
+              "330 bin TL"
+            ],
+            [
+              "Ahşap ev",
+              "≈ 365 bin TL"
+            ],
+            [
+              "Çelik ev",
+              "≈ 562 bin TL"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Ucuz modelde <em>bunu sorun</em>",
+          "boy": 84,
+          "p": "Belirtilmeyen kalem çoğunlukla fiyata dahil değildir.",
+          "maddeler": [
+            "Nakliye dahil mi?",
+            "Montaj dahil mi?",
+            "İç bitiş var mı?",
+            "KDV dahil mi?",
+            "Zemin betonu kimde?"
+          ],
+          "img": "prefabrik-b-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "500 binle<br><em>hangisini seçerdiniz?</em>",
+          "boy": 80,
+          "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
+          "img": "tiny-house-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
       ]
-     ]
-    },
-    {
-     "sablon": "liste",
-     "etiket": "3 / 5",
-     "h": "En ucuz model <em>kaç TL?</em>",
-     "boy": 84,
-     "p": "Listemizdeki en düşük fiyatlar; çelik evde 500 bin altı yok.",
-     "maddeler": [
-      [
-       "Konteyner ev",
-       "67 bin TL"
-      ],
-      [
-       "Bungalov",
-       "162 bin TL"
-      ],
-      [
-       "Prefabrik ev",
-       "225 bin TL"
-      ],
-      [
-       "Tiny house",
-       "330 bin TL"
-      ],
-      [
-       "Ahşap ev",
-       "≈ 365 bin TL"
-      ],
-      [
-       "Çelik ev",
-       "≈ 562 bin TL"
-      ]
-     ]
-    },
-    {
-     "sablon": "kontrol",
-     "etiket": "4 / 5",
-     "h": "Ucuz modelde <em>bunu sorun</em>",
-     "boy": 84,
-     "p": "Belirtilmeyen kalem çoğunlukla fiyata dahil değildir.",
-     "maddeler": [
-      "Nakliye dahil mi?",
-      "Montaj dahil mi?",
-      "İç bitiş var mı?",
-      "KDV dahil mi?",
-      "Zemin betonu kimde?"
-     ],
-     "img": "prefabrik-b-960.webp"
-    },
-    {
-     "sablon": "cta",
-     "etiket": "5 / 5",
-     "h": "500 binle<br><em>hangisini seçerdiniz?</em>",
-     "boy": 80,
-     "p": "İl, m² ve bütçenizi yazın; teklifler 72 saatte gelsin.",
-     "img": "tiny-house-c-960.webp",
-     "cipler": [
-      "Ücretsiz",
-      "{firmaSayisi} firma",
-      "{modelSayisi} model"
-     ]
     }
-   ]
+  ],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "tasarim": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/75280465-44c0-4550-9353-3882418af71a.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6b9cdacf-3db5-416d-9851-3f2c8f14215e.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/f240bdd6-4896-4091-9096-8d3358af6bb8.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6bbbdeab-362a-42f1-ae3c-2f6b98ac38cb.jpg",
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6e9c1fbe-c182-49b3-b09c-c4dc7d972b59.jpg"
+      ],
+      "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a4ae7cd5-d5f3-4d00-b0ff-43d19c08e25b.jpg",
+      "reels": []
+    },
+    "yayinlanan": {
+      "tasarim": {
+        "id": "18119278703150186",
+        "zaman": "2026-12-27 19:00"
+      }
+    }
   }
- ],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "tasarim": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/75280465-44c0-4550-9353-3882418af71a.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6b9cdacf-3db5-416d-9851-3f2c8f14215e.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/f240bdd6-4896-4091-9096-8d3358af6bb8.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6bbbdeab-362a-42f1-ae3c-2f6b98ac38cb.jpg",
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/6e9c1fbe-c182-49b3-b09c-c4dc7d972b59.jpg"
-   ],
-   "story": "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/a4ae7cd5-d5f3-4d00-b0ff-43d19c08e25b.jpg",
-   "reels": []
-  }
- }
 }
