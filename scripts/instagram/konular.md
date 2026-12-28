@@ -5,6 +5,36 @@ Kullanım: Her içeriğin kapak / ilk sahne başlığı ve açıklamasının ilk
 Marka adları (Karmod, A101, BİM vb.), tatil/kiralık bungalov, oyuncak ev ve havuz aramaları bize uymaz, kullanmayın.
 "2. el" aramaları yüksek ama ikinci el ev satmıyoruz: "2. el mi, sıfır mı?" sorusuyla, sıfır evin fiyat aralığını gösteren içerik olarak kullanılabilir.
 
+## İÇERİK ÇEŞİTLİLİĞİ: RENDER + İNSANLI MİNİ HİKÂYE (28 Aralık 2026, kullanıcı: "Hepsini aynı tarzda yapma, animasyonel şeylerde yap. Gerçek render videoları yap, insanlarla ilgili animasyonel yap, farklılaştır içerikleri") — BU BÖLÜM AŞAĞIDAKİ "GÜNDE 1 PAYLAŞIM" BÖLÜMÜNÜN GÜN DÜZENİNDEN ÖNCE GELİR
+
+Kullanıcı haftalık türleri seçti: **render ev videosu, insanlı mini hikâye, karusel kopya kâğıdı**. Ekran kaydı Reels'i artık yalnızca yedek (render/hikâye üretilemezse). Günde 1 paylaşım, 19:00, tek `icerik/YYYY-MM-DD-aksam.json` kuralları aynen sürer; ses yalnız ElevenLabs; OKUNURLUK, HOOK, rakam ve firma kuralları aynen geçerli.
+
+**Gün düzeni:**
+- **Pazartesi:** RENDER ev videosu (ev arayan).
+- **Salı:** karusel "kopya kâğıdı" (ev arayan).
+- **Çarşamba:** İNSANLI MİNİ HİKÂYE (ev arayan).
+- **Perşembe:** Drive "Reels ham videolar" klasöründe kullanılmamış klip varsa onunla Reels (kullanıcının çektiği ya da Google Flow'da ürettiği klipler bu klasöre konur); yoksa RENDER.
+- **Cuma:** karusel "kopya kâğıdı" (ev arayan; Salı'dakinden farklı konu).
+- **Cumartesi:** firma içeriği — İNSANLI MİNİ HİKÂYE'nin firma versiyonu (üretici karakter; talep paneline düşer, vergi levhası yeter, ilk ay ücretsiz; ÜCRET YAZMA; "👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin").
+- **Pazar:** önceki Pazar render olduysa İNSANLI MİNİ HİKÂYE, hikâye olduysa RENDER (dönüşümlü).
+Aynı tür üst üste iki gün gelmez; aynı görsel/klip iki kez kullanılmaz.
+
+**Görüntü kaynağı (sırayla dene, ilk olanı kullan):**
+1. **Drive klasörü** (`1TW1lMMhF63CH-dAqrWMs6Jd60Zjmnk1h`): kullanılmamış klip → `kullanilan.json`'a ekle.
+2. **Veo / Gemini API** (`render.yml` + `render.py`, `GEMINI_API_KEY` sırrı gerekir): JSON'a `"render": {"klipler": [{"prompt": "…İngilizce sahne tarifi…", "sure": 8}, …]}` (3 klip) yaz; taslak push'u "Render (Veo)" iş akışını tetikler, her klibe `url` (ya da `hata`) yazar. `url` gelirse `video.klipler`'e `{"kaynak": url, "bas": 0, "bit": <sahne süresi>}` olarak koy. `hata: GEMINI_API_KEY sırrı tanımlı değil` ise 3./4. maddeye geç ve bildirimde "Veo için GEMINI_API_KEY ekleyin" demeye gerek yok (yalnız kullanıcı anahtarı ekledikten sonra hata çıkarsa bildir).
+3. **Higgsfield video** (yalnız `balance` kredisi bir Reels'e yeterse; ~35 kredi/5 sn klip): `generate_video` model `auto`, 9:16, 720p, 5 sn, `generate_audio` false.
+4. **Ücretsiz yol (kredi yokken varsayılan):** Higgsfield Soul görselleri — `generate_image` model `soul_v2`, `use_free_gens: true` (kullanıcı ücretsiz yolu istedi), `aspect_ratio` "9:16", `quality` "1.5k", `use_case` "people_lifestyle" ya da "places"; `jobs_wait` ile sonucu al. Her sahneye ayrı görsel (4–5 görsel), `video.klipler`'e `{"kaynak": "<görsel adresi>", "bas": 0, "bit": <sahne süresi>, "hareket": "yakinlas|uzaklas|sola|saga|yukari|asagi"}` — video.sh görseli kamera hareketli klibe çevirir. Ardışık sahnelerde farklı hareket kullan.
+Ev tarifinde gerçek prefabrik görünümü iste: "single-storey lightweight steel-frame prefabricated house, insulated sandwich panel cladding, pitched or flat roof, PVC windows" (tiny house: "tiny house on a trailer, timber cladding"; konteyner: "converted shipping container home"). Lüks beton villa çıkarsa yeniden üret. Yazı/logo/tabela isteme.
+
+**Reels yapısı (render ve hikâye ortak; video.sh yolu, şema `video/ornek-test.json`):** `"video": {"klipler": […], "ses": "seslendirme"}`, `"altyazi": "otomatik"`, sahneler `"tur": "video"` + sonda `"tur": "son"` (son sahne ≥ 3 sn, başlık yorum sorusu). 14–18 sn, 4 sahne (3 video + son), başlık ≤ 8 kelime, sahne ≥ 3 sn. Sahne t'leri ve klip `bit`leri whisper cümle başlangıçlarına göre (klip süresi = sonraki sahne t − bu sahne t). Whisper altyazıda yazım hatası yaparsa `"altyazi_duzelt": {"yanlış": "doğru"}` ekle (kontrol karelerinde altyazıyı oku). "Temsili görüntü" etiketi otomatik gelir. Kontrol kareleri: `tmp/kareN/sNN.jpg` ya da çıktıdan ffmpeg ile 1., 6., 11., 15. sn.
+- Rakamlar: ekran kaydı denetimi burada yok → başlık/seslendirme rakamları yalnız `src/data/meta.json` (kaba hesap = m² × m2Medyan, "yaklaşık") ya da rehber/*.md'den; yazmadan önce dosyadan oku.
+- Açıklamaya her zaman şu satırı ekle: "🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir." (gerçek çekimde ekleme).
+
+**RENDER ev videosu:** konuya uyan ev tipinin 3 planı — (1) dış cephe, drone/yürüyüş yaklaşımı (hook), (2) iç mekân: salon/mutfak gezintisi (bilgi/rakam), (3) yaşam anı: veranda, akşam ışığı, kar ya da bahçe (püf/uyarı) + son kart. Konu: fiyat/kaba hesap, "ne dahil", ev tipi karşılaştırması, kış/yalıtım, m² sorusu.
+
+**İNSANLI MİNİ HİKÂYE (dizi):** Sabit, kurgusal karakterler — **Elif ve Murat** (30'larında bir çift; ilk evlerini arsalarına prefabrik olarak kurmak istiyorlar). Her bölüm tek bir soru: arsa uygun mu, bütçe kaç m²'ye yeter, fiyata ne dahil, ruhsat/kredi, teklif nasıl karşılaştırılır, kurulum günü. Görsel tarifinde karakterleri her seferinde aynı yaz: "Elif: Turkish woman early 30s, shoulder-length dark brown wavy hair, mustard wool coat; Murat: Turkish man early 30s, short dark beard, navy jacket, grey cap". Sahneler: (1) karakterlerin sorunu/sorusu = hook ("Elif ile Murat'ın bütçesi 1 milyon TL: kaç m² ev çıkar?"), (2) sorun/püf (arsada, mutfak masasında hesap, telefonda teklif), (3) cevap (rakam/kural), (4) son: yorum sorusu. Seslendirme anlatıcı ağzından (tek ElevenLabs sesi); karakterlere tırnak içinde replik, platform övgüsü, "PrefabrikTeklif'le ev aldık" gibi müşteri yorumu YAZDIRMA (karakterler gerçek müşteri değildir). Bölüm başlığı açıklamada: "Elif ile Murat ev arıyor · Bölüm N" (N = önceki bölümlerin sayısı + 1; icerik/ dosyalarında "seri": "elif-murat" alanıyla say).
+**Firma versiyonu (Cumartesi):** kurgusal üretici **Kemal Usta** (50'lerinde, atölyesinde çelik/prefabrik ev üreten, iş tulumlu). Hook "Prefabrik ev satıyor musunuz?" türü; talep telefonuna/paneline düşer; ücret yok.
+
 ## GÜNDE 1 PAYLAŞIM ve YENİ VİDEO STİLİ (15 Aralık 2026, Yusuf Bey: "Paylaşımlarımızı günde 1 adetle sınırlayalım. İçeriklerimizi değiştirelim, video stillerini özellikle; organik erişimimiz 0") — BU BÖLÜM AŞAĞIDAKİ TÜM ESKİ DÜZEN/REELS KURALLARINDAN ÖNCE GELİR
 
 **Neden:** 1–14 Aralık'ta günde 3–4 akış paylaşımı yapıldı; gönderi başına erişim 200–500'de kaldı ve son günlerde 45–280'e düştü. Hesap ~2.800 takipçiye çıktı ama her yeni gönderi aynı kitleye bölünüyor. Animasyonlu metin şablonu + stok (Pexels) klip + yapay seslendirme kalıbı her gün aynı göründüğü için Instagram'ın "özgün içerik" sinyali zayıf; Reels takipçi dışına dağılmıyor.

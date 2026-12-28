@@ -1,0 +1,57 @@
+# Render klipleri — Google Veo / Gemini API (scripts/instagram/render.py).
+# Günlük içerik görevi reels[].render.klipler (prompt + süre) yazıp main'e push edince çalışır;
+# url'si olmayan klipleri üretir, "render-klipleri" sürümüne yükler ve JSON'a url yazar.
+# Gerekli sır: GEMINI_API_KEY (Settings → Secrets and variables → Actions). İsteğe bağlı değişken: VEO_MODEL.
+name: Render (Veo)
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/instagram/icerik/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VEO_MODEL: ${{ vars.VEO_MODEL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bekleyen render var mı?
+        id: var
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, json, datetime
+          bugun = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime('%Y-%m-%d')
+          n = 0
+          for f in glob.glob('scripts/instagram/icerik/*.json'):
+              d = json.load(open(f))
+              if str(d.get('tarih', '')) < bugun: continue
+              R = d.get('reels') or []
+              for r in ([R] if isinstance(R, dict) else R):
+                  n += sum(1 for c in (r.get('render') or {}).get('klipler') or [] if c.get('prompt') and not c.get('url') and not c.get('hata'))
+          print(f'n={n}')
+          PY
+      - name: Klipleri üret
+        if: steps.var.outputs.n != '0'
+        run: python3 -u scripts/instagram/render.py
+      - name: Sürüme yükle ve kaydet
+        if: steps.var.outputs.n != '0'
+        run: |
+          if ls render-cikti/*.mp4 >/dev/null 2>&1; then
+            gh release view render-klipleri >/dev/null 2>&1 || gh release create render-klipleri --title "Render klipleri" --notes "Instagram Reels için Veo render klipleri (otomatik)."
+            gh release upload render-klipleri render-cikti/*.mp4 --clobber
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/instagram/icerik
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -m "Instagram: Veo render klipleri"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
