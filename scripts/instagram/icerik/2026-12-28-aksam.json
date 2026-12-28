@@ -1,112 +1,118 @@
 {
- "tarih": "2026-12-28",
- "slot": "aksam",
- "saat": "19:00",
- "not": "Pazartesi: ekran kaydı Reels'i (ev arayan). Konu: performansın en iyilerinden 'Prefabrik eve ruhsat gerekir mi?' (879 erişim) ve 'nakliye dahil mi?' (1205) çizgisinde şaşırtan kural hook'u; sayfa /rehber/prefabrik-ev-kredi-ile-alinir-mi/ (28 Aralık'ta sayfa-metni.cjs ile okundu). Bilgiler yalnızca o rehber yazısından. Seslendirme 18 sn'ye yaklaştırmak için iki kez yeniden üretildi (ilk 18,9 sn, ikinci 21,4 sn, üçüncü 18,2 sn).",
- "tasarimlar": [],
- "reels": [
-  {
-   "sure": 18.5,
-   "seslendirme": "Prefabrik eve kredi çıkar mı? Mümkün, ama her bankada değil. Teminat çoğunlukla arsanızdır; hisseli tarlada kredi zor çıkar. Ruhsatsız yapıya ise konut kredisi verilmez. Krediyle mi, peşin mi alacaksınız? Yoruma yazın, bağlantı profilde.",
-   "sahneler": [
+  "tarih": "2026-12-28",
+  "slot": "aksam",
+  "saat": "19:00",
+  "not": "Pazartesi: ekran kaydı Reels'i (ev arayan). Konu: performansın en iyilerinden 'Prefabrik eve ruhsat gerekir mi?' (879 erişim) ve 'nakliye dahil mi?' (1205) çizgisinde şaşırtan kural hook'u; sayfa /rehber/prefabrik-ev-kredi-ile-alinir-mi/ (28 Aralık'ta sayfa-metni.cjs ile okundu). Bilgiler yalnızca o rehber yazısından. Seslendirme 18 sn'ye yaklaştırmak için iki kez yeniden üretildi (ilk 18,9 sn, ikinci 21,4 sn, üçüncü 18,2 sn).",
+  "tasarimlar": [],
+  "reels": [
     {
-     "t": 0,
-     "baslik": "Prefabrik eve<br><em>kredi çıkar mı?</em>",
-     "altyazi": "Prefabrik eve kredi çıkar mı? Mümkün, ama her bankada değil."
-    },
-    {
-     "t": 5.1,
-     "baslik": "Hisseli tarlada<br><em>kredi zor çıkar</em>",
-     "altyazi": "Teminat çoğunlukla arsanız; hisseli tarlada kredi zor çıkar."
-    },
-    {
-     "t": 10.0,
-     "baslik": "Ruhsatsız yapıya<br><em>konut kredisi yok</em>",
-     "altyazi": "Ruhsatsız yapıya ise konut kredisi verilmez."
-    },
-    {
-     "t": 13.1,
-     "baslik": "Krediyle mi,<br><em>peşin mi?</em>",
-     "altyazi": "Krediyle mi, peşin mi alacaksınız? Yoruma yazın, bağlantı profilde."
+      "sure": 18.5,
+      "seslendirme": "Prefabrik eve kredi çıkar mı? Mümkün, ama her bankada değil. Teminat çoğunlukla arsanızdır; hisseli tarlada kredi zor çıkar. Ruhsatsız yapıya ise konut kredisi verilmez. Krediyle mi, peşin mi alacaksınız? Yoruma yazın, bağlantı profilde.",
+      "sahneler": [
+        {
+          "t": 0,
+          "baslik": "Prefabrik eve<br><em>kredi çıkar mı?</em>",
+          "altyazi": "Prefabrik eve kredi çıkar mı? Mümkün, ama her bankada değil."
+        },
+        {
+          "t": 5.1,
+          "baslik": "Hisseli tarlada<br><em>kredi zor çıkar</em>",
+          "altyazi": "Teminat çoğunlukla arsanız; hisseli tarlada kredi zor çıkar."
+        },
+        {
+          "t": 10.0,
+          "baslik": "Ruhsatsız yapıya<br><em>konut kredisi yok</em>",
+          "altyazi": "Ruhsatsız yapıya ise konut kredisi verilmez."
+        },
+        {
+          "t": 13.1,
+          "baslik": "Krediyle mi,<br><em>peşin mi?</em>",
+          "altyazi": "Krediyle mi, peşin mi alacaksınız? Yoruma yazın, bağlantı profilde."
+        }
+      ],
+      "ekran": {
+        "sayfa": "/rehber/prefabrik-ev-kredi-ile-alinir-mi/",
+        "etiket": "prefabrikteklif.com.tr · Prefabrik ev kredisi",
+        "adimlar": [
+          {
+            "t": 0,
+            "kaydir": 0
+          },
+          {
+            "t": 0.3,
+            "kaydir": "metin:Kısa cevap:",
+            "sure": 0.9
+          },
+          {
+            "t": 1.4,
+            "vurgula": "metin:Kısa cevap:"
+          },
+          {
+            "t": 2.4,
+            "vurgula": "metin:Mümkün, ama her bankada"
+          },
+          {
+            "t": 4.9,
+            "vurgula": ""
+          },
+          {
+            "t": 5.1,
+            "vurgula": "metin:teminat çoğunlukla arsanın kendisidir"
+          },
+          {
+            "t": 6.9,
+            "kaydir": "metin:Bankalar neye bakar?",
+            "sure": 0.5
+          },
+          {
+            "t": 7.4,
+            "vurgula": "metin:Hisseli tarlada kredi çıkması zordur"
+          },
+          {
+            "t": 9.8,
+            "vurgula": ""
+          },
+          {
+            "t": 10.1,
+            "vurgula": "metin:Ruhsatsız yapılara konut kredisi verilmez"
+          },
+          {
+            "t": 12.9,
+            "vurgula": ""
+          },
+          {
+            "t": 13.1,
+            "kaydir": "metin:Kredi türleri",
+            "sure": 0.8
+          },
+          {
+            "t": 14.0,
+            "vurgula": "metin:Firma vadesi"
+          }
+        ]
+      },
+      "aciklama": "Prefabrik eve kredi çıkar mı? Prefabrik ev kredisi 2026: bankalar neye bakar, 15 saniyede 👇\n\nKısa cevap: mümkün, ama her bankada ve her durumda değil. Teminat çoğunlukla arsanın kendisi; hisseli tarlada kredi çıkması zor, ruhsatsız yapıya konut kredisi verilmez. Genel bilgidir; güncel şartları bankanızdan öğrenin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Krediyle mi, peşin mi alacaksınız?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevkredisi #konutkredisi #prefabrikevfiyatları",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-28-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
-   ],
-   "ekran": {
-    "sayfa": "/rehber/prefabrik-ev-kredi-ile-alinir-mi/",
-    "etiket": "prefabrikteklif.com.tr · Prefabrik ev kredisi",
-    "adimlar": [
-     {
-      "t": 0,
-      "kaydir": 0
-     },
-     {
-      "t": 0.3,
-      "kaydir": "metin:Kısa cevap:",
-      "sure": 0.9
-     },
-     {
-      "t": 1.4,
-      "vurgula": "metin:Kısa cevap:"
-     },
-     {
-      "t": 2.4,
-      "vurgula": "metin:Mümkün, ama her bankada"
-     },
-     {
-      "t": 4.9,
-      "vurgula": ""
-     },
-     {
-      "t": 5.1,
-      "vurgula": "metin:teminat çoğunlukla arsanın kendisidir"
-     },
-     {
-      "t": 6.9,
-      "kaydir": "metin:Bankalar neye bakar?",
-      "sure": 0.5
-     },
-     {
-      "t": 7.4,
-      "vurgula": "metin:Hisseli tarlada kredi çıkması zordur"
-     },
-     {
-      "t": 9.8,
-      "vurgula": ""
-     },
-     {
-      "t": 10.1,
-      "vurgula": "metin:Ruhsatsız yapılara konut kredisi verilmez"
-     },
-     {
-      "t": 12.9,
-      "vurgula": ""
-     },
-     {
-      "t": 13.1,
-      "kaydir": "metin:Kredi türleri",
-      "sure": 0.8
-     },
-     {
-      "t": 14.0,
-      "vurgula": "metin:Firma vadesi"
-     }
-    ]
-   },
-   "aciklama": "Prefabrik eve kredi çıkar mı? Prefabrik ev kredisi 2026: bankalar neye bakar, 15 saniyede 👇\n\nKısa cevap: mümkün, ama her bankada ve her durumda değil. Teminat çoğunlukla arsanın kendisi; hisseli tarlada kredi çıkması zor, ruhsatsız yapıya konut kredisi verilmez. Genel bilgidir; güncel şartları bankanızdan öğrenin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Krediyle mi, peşin mi alacaksınız?\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevkredisi #konutkredisi #prefabrikevfiyatları",
-   "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-28-aksam-1.mp3",
-   "ses": {
-    "kaynak": "elevenlabs",
-    "model": "eleven_multilingual_v2",
-    "voice_id": "IuRRIAcbQK5AQk1XevPj"
-   }
+  ],
+  "yayin": {
+    "hesap": "17841474767654199",
+    "durum": "yayında (Meta Graph API): 1/2 öğe yayınlandı",
+    "medya": {
+      "reels": [
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/e3fba43e-cdaf-408a-aaea-ac6349cafef2.mp4"
+      ]
+    },
+    "yayinlanan": {
+      "reels-1": {
+        "id": "18123915302069517",
+        "zaman": "2026-12-28 19:00"
+      }
+    }
   }
- ],
- "yayin": {
-  "hesap": "17841474767654199",
-  "durum": "yayın bekliyor",
-  "medya": {
-   "reels": [
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/e3fba43e-cdaf-408a-aaea-ac6349cafef2.mp4"
-   ]
-  }
- }
 }
