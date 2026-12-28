@@ -307,10 +307,10 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const son = tarihYazi(new Date(t0 + saat * 3600000));
     const baslikEk = `${test ? '[TEST] ' : ''}${TIP_AD[d.tip]}${d.oda ? ` ${d.oda}` : ''}${d.m2 ? `, ${d.m2} m²` : ''}, ${d.il}`;
     const davetMail = (v) => {
-      if (v.tur === 'uye') return ileti(v.eposta, `Yeni talep: ${baslikEk}`, sablon('Size uygun yeni bir müşteri talebi var', `<p>Merhaba,</p><p>Kriterlerinize uyan bir müşteri ev arıyor. <b>${saat} saat içinde</b> firma panelinize giriş yapıp fiyatınızı girin; süre dolunca müşteriye yalnızca zamanında gelen teklifler tek tabloda iletilir.</p>${ozet}<p style="margin:0">Son teklif zamanı: <b>${esc(son)}</b></p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panele giriş yap ve teklif ver')}<p style="font-size:13px;color:#5b6760;margin:14px 0 0">Müşterinin adı, telefonu ve e-postası gizlidir; fiyatınızı girdiğiniz anda panelinizde açılır ve müşteriye “yeni teklif” bildirimi gider. Panele bu e-postanın geldiği adresle girersiniz.</p>`, { ust: `Yeni talep · ${saat} saat`, onizleme: `${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} için teklif bekleniyor` }), { tur: 'davet' });
+      if (v.tur === 'uye') return ileti(v.eposta, `Yeni talep: ${baslikEk}`, sablon('Size uygun yeni bir müşteri talebi var', `<p>Merhaba,</p><p>Kriterlerinize uyan bir müşteri ev arıyor. <b>${saat} saat içinde</b> firma panelinize giriş yapıp fiyatınızı girin; süre dolunca müşteriye yalnızca zamanında gelen teklifler tek tabloda iletilir.</p>${ozet}<p style="margin:0">Son teklif zamanı: <b>${esc(son)}</b></p>${buton(`${a.site}/firma-paneli/#talepler`, 'Panele giriş yap ve teklif ver')}<p style="font-size:13px;color:#5b6760;margin:14px 0 0">Müşterinin adı, telefonu ve e-postası gizlidir; fiyatınızı girince müşteriye “yeni teklif” bildirimi gider, müşteri teklifinizle ilgilendiğini bildirince iletişim bilgileri panelinizde açılır. Panele bu e-postanın geldiği adresle girersiniz.</p>`, { ust: `Yeni talep · ${saat} saat`, onizleme: `${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} için teklif bekleniyor` }), { tur: 'davet' });
       if (v.tur === 'odeme') return ileti(v.eposta, `Size uygun bir talep var: ${baslikEk}`, sablon('Size uygun bir talep var', `<p>Merhaba,</p><p>PrefabrikTeklif’te firmanıza uyan bir müşteri talebi var. Bu talebe ve sonraki taleplere fiyat verebilmek için <b>aylık ${ABONELIK_TL} TL üyelik ödemenizi</b> tamamlamanız yeterli; ödeme onaylandığında talep panelinizde fiyat vermeye açılır.</p>${kurucuK > 0 ? `<p>${kurucuMetni(kurucuK)} Kampanyadan yararlanmak için bu e-postayı yanıtlamanız yeterli.</p>` : ''}${ozet}${v.odemeLinki ? buton(v.odemeLinki, 'Üyelik ödemesini yap') : ''}${buton(`${a.site}/firma-paneli/#talepler`, 'Firma panelime git')}<p style="font-size:13px;color:#4a5751">Talep süresi: ${esc(son)}.</p>`), { tur: 'davet' });
       const st = FIRMS.find((x) => x.slug === v.slug) || {};
-      return ileti(v.eposta, `${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} arayan bir müşteri var`, sablon(`${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} arayan bir müşteri var`, `<p>Merhaba ${esc(st.kisaAd || '')} yetkilisi,</p><p>PrefabrikTeklif.com.tr’de bir müşteri şu özelliklerde ev arıyor ve firmanızdan fiyat almak istiyor olabilir:</p>${ozet}<p>Bu talebe teklif verebilmek için firmanızı PrefabrikTeklif’e kaydetmeniz gerekiyor. Kayıt birkaç dakika sürer; ${kurucuK > 0 ? 'başvurunuz onaylanınca <b>1 ay ücretsiz</b> üyelikle bu talebi ve size uyan yeni talepleri panelinizden görüp fiyat verebilirsiniz' : 'üyeliğiniz onaylanıp aylık üyelik ödemesi yapıldığında bu talebi ve size uyan yeni talepleri panelinizden görüp fiyat verebilirsiniz'}. Müşteri teklifinizle ilgilenince iletişim bilgileri panelinizde açılır.</p>${kurucuK > 0 ? `<p style="background:#e7f3ec;border-radius:8px;padding:10px 12px;font-size:14px">${kurucuMetni(kurucuK)}</p>` : ''}${buton(`${a.site}/firma-kayit/?firma=${encodeURIComponent(v.slug)}&davet=${encodeURIComponent(`${ref.id}.${v.kod}`)}`, 'Firmamı kaydet, teklif ver')}<p style="font-size:13px;color:#4a5751">Talep süresi: ${esc(son)}. Sorularınız için bu e-postayı yanıtlayabilirsiniz.</p><p style="font-size:12px;color:#7a857f">Firmanız, kendi web sitenizde herkese açık yayınladığınız bilgilerle sitemizde listelendiği için bu e-postayı web sitenizdeki adrese gönderdik. Talep bildirimi almak istemiyorsanız: <a href="${esc(a.site)}/bildirim-iptal/?f=${encodeURIComponent(`${v.slug}.${v.iptalKod}`)}">bildirimleri durdur</a>.</p>`), { tur: 'davet', iptal: `${a.site}/bildirim-iptal/?f=${encodeURIComponent(`${v.slug}.${v.iptalKod}`)}` });
+      return ileti(v.eposta, `${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} arayan bir müşteri var`, sablon(`${d.il} ilinde ${TIP_AD[d.tip].toLocaleLowerCase('tr')} arayan bir müşteri var`, `<p>Merhaba ${esc(st.kisaAd || '')} yetkilisi,</p><p>PrefabrikTeklif.com.tr’de bir müşteri şu özelliklerde ev arıyor ve firmanızdan fiyat almak istiyor olabilir:</p>${ozet}<p><b>Fiyatınızı hemen yazabilirsiniz; önce kayıt olmanız gerekmez.</b> Fiyatınızı kaydederiz; kısa firma kaydınız onaylanınca${kurucuK > 0 ? '' : ' ve üyeliğiniz açılınca'} müşteriye iletiriz. Müşteri teklifinizle ilgilenince adı, telefonu ve e-postası panelinizde açılır.</p>${kurucuK > 0 ? `<p style="background:#e7f3ec;border-radius:8px;padding:10px 12px;font-size:14px">${kurucuMetni(kurucuK)}</p>` : ''}${buton(v.link, 'Talebi aç, fiyatımı yaz')}<p style="font-size:13px;color:#4a5751">Talep süresi: ${esc(son)}. Sorularınız için bu e-postayı yanıtlayabilirsiniz.</p><p style="font-size:12px;color:#7a857f">Firmanız, kendi web sitenizde herkese açık yayınladığınız bilgilerle sitemizde listelendiği için bu e-postayı web sitenizdeki adrese gönderdik. Talep bildirimi almak istemiyorsanız: <a href="${esc(a.site)}/bildirim-iptal/?f=${encodeURIComponent(`${v.slug}.${v.iptalKod}`)}">bildirimleri durdur</a>.</p>`), { tur: 'davet', yanit: a.admin, iptal: `${a.site}/bildirim-iptal/?f=${encodeURIComponent(`${v.slug}.${v.iptalKod}`)}` });
     };
     const uyeSay = davetler.filter((v) => v.tur === 'uye').length;
     const elle = secilen.filter((s) => !davetler.some((v) => v.slug === s));
@@ -343,6 +343,11 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   const ILETISIM_KURAL = iletisimKural ?? Date.parse('2026-12-10T13:00:00+03:00');
   const iletisimAcik = (tk) => !!tk && (['ilgi', 'kabul'].includes(tk.musteriKarar) || ((tk.zaman?.toMillis?.() ?? tk.zaman ?? Infinity) < ILETISIM_KURAL));
   const FIYAT_ALT = 10000;
+  const fiyatOku = (ham) => {
+    const f = Math.round(typeof ham === 'string' ? Number(ham.replace(/[.\s]/g, '').replace(',', '.')) : Number(ham));
+    if (!(f >= FIYAT_ALT && f < 1e9)) hata(400, `Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000). ${FIYAT_ALT.toLocaleString('tr-TR')} TL altı kabul edilmez.`);
+    return f;
+  };
 
   // E-postadaki tek tık cevaplar: bağlantı teklif sayfasını ilgili seçim açık olarak getirir; müşteri tek dokunuşla onaylar
   // (e-posta güvenlik tarayıcıları bağlantıları otomatik açtığı için karar sayfada onayla kaydedilir)
@@ -355,8 +360,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     if (v.davet?.durum === 'red' && !panel) hata(409, 'Bu talebi daha önce reddettiniz. Fikrinizi değiştirdiyseniz firma panelinizden fiyat verebilirsiniz.');
     const reddi = v.davet?.durum === 'red';
     // "1.250.000" ya da "1 250 000" gibi noktalı/boşluklu yazımlar da kabul edilir
-    const fiyat = Math.round(typeof b.fiyat === 'string' ? Number(b.fiyat.replace(/[.\s]/g, '').replace(',', '.')) : Number(b.fiyat));
-    if (!(fiyat >= FIYAT_ALT && fiyat < 1e9)) hata(400, `Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000). ${FIYAT_ALT.toLocaleString('tr-TR')} TL altı kabul edilmez.`);
+    const fiyat = fiyatOku(b.fiyat);
     const ilk = !(await v.ref.collection('teklifler').doc(firmaSlug).get()).exists;
     await v.ref.collection('teklifler').doc(firmaSlug).set({
       firma: firmaSlug, fiyat, kdvDahil: !!b.kdvDahil, dahil: arr(b.dahil).filter((k) => DAHIL_AD[k]),
@@ -389,13 +393,59 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const tkVs = await v.ref.collection('teklifler').doc(v.slug).get(); const verildi = tkVs.exists; const tkV = tkVs.data();
     const fd = (await db.collection('firmalar').doc(v.slug).get()).data();
     const uyeDurum = uyeAktif(fd) ? 'aktif' : fd && fd.aktif !== false ? 'odeme' : 'yok';
-    return { ...anonim(v.talep), firmaAd: firmAd(v.slug), verildi, red: v.davet.durum === 'red', uyeDurum, kampanya: uyeDurum !== 'aktif' && (await kurucuKalan()) > 0, odemeLinki: uyeDurum === 'odeme' ? fd?.abonelik?.odemeLinki || '' : '', kayitLink: `/firma-kayit/?firma=${encodeURIComponent(v.slug)}&davet=${encodeURIComponent(`${v.ref.id}.${v.davet.kod}`)}`, ...(verildi && iletisimAcik(tkV) ? { musteri: musteri(v.talep) } : {}) };
+    // Davet bağlantısını açan firma: yönetim panelinde "ilgilenen firma" olarak görünür (aranacaklar listesi)
+    if (!v.davet.acildi) await v.davetRef.set({ acildi: now() }, { merge: true }).catch(() => {});
+    const on = uyeDurum === 'yok' ? (await db.collection('onTeklifler').doc(`${v.ref.id}_${v.slug}`).get()).data() : null;
+    return { ...anonim(v.talep), firmaAd: firmAd(v.slug), verildi, red: v.davet.durum === 'red', uyeDurum, onTeklifAcik: uyeDurum === 'yok', ...(on?.durum === 'bekliyor' ? { onTeklif: { fiyat: on.fiyat } } : {}), kampanya: uyeDurum !== 'aktif' && (await kurucuKalan()) > 0, odemeLinki: uyeDurum === 'odeme' ? fd?.abonelik?.odemeLinki || '' : '', kayitLink: `/firma-kayit/?firma=${encodeURIComponent(v.slug)}&davet=${encodeURIComponent(`${v.ref.id}.${v.davet.kod}`)}`, ...(verildi && iletisimAcik(tkV) ? { musteri: musteri(v.talep) } : {}) };
   }
   async function teklifVer(req) {
     const b = req.body || {};
     const v = await davetBul(b.t, b.f);
     if (!v) hata(404, 'Bağlantı geçersiz.');
     return teklifKaydet(v, b, v.slug);
+  }
+  // ---- POST /api/on-teklif: üye olmayan davetli firma önce fiyatını yazar. Fiyat müşteriye GİTMEZ; başvurusu onaylanıp
+  // üyeliği açılınca (yonetimBasvuru) talep hâlâ açıksa kendiliğinden iletilir. Yönetici, kaydını tamamlamayan firmayı arayabilir. ----
+  async function onTeklif(req) {
+    const b = req.body || {};
+    if (str(b.website)) return { ok: true };
+    const v = await davetBul(b.t, b.f);
+    if (!v) hata(404, 'Bağlantı geçersiz.');
+    if (v.talep.durum !== 'acik') hata(409, 'Bu talebin süresi doldu.');
+    const fd = (await db.collection('firmalar').doc(v.slug).get()).data();
+    if (fd) hata(409, 'Firmanız kayıtlı. Bu talebe firma panelinizden fiyat verebilirsiniz.');
+    const fiyat = fiyatOku(b.fiyat); const yetkili = str(b.yetkili, 80); const telefon = str(b.telefon, 20);
+    if (!yetkili || telefon.replace(/\D/g, '').length < 10) hata(400, 'Adınızı ve cep telefonunuzu yazın.');
+    if (b.kvkk !== true) hata(400, 'Devam etmek için aydınlatma metnini okuduğunuzu işaretleyin.');
+    if (!(await rateLimit(req, 'on-teklif', 15))) hata(429, 'Çok fazla deneme, sonra tekrar deneyin.');
+    const id = `${v.ref.id}_${v.slug}`; const ref = db.collection('onTeklifler').doc(id);
+    const ilk = !(await ref.get()).exists; const d = v.talep; const a = ayar();
+    await ref.set({ talep: v.ref.id, firma: v.slug, eposta: v.davet.eposta, yetkili, telefon, fiyat, kdvDahil: !!b.kdvDahil, dahil: arr(b.dahil).filter((k) => DAHIL_AD[k]), teslimGun: sayi(b.teslimGun, 1, 365), garantiYil: sayi(b.garantiYil, 0, 50), not: str(b.not, 2000), test: !!d.test, durum: 'bekliyor', zaman: FieldValue.serverTimestamp() });
+    await onayKaydet(req, { tur: 'on-teklif', kayit: id, eposta: v.davet.eposta, telefon, ad: yetkili, firma: v.slug, belgeler: ['kvkk'] });
+    const kayitLink = `/firma-kayit/?firma=${encodeURIComponent(v.slug)}&davet=${encodeURIComponent(`${v.ref.id}.${v.davet.kod}`)}`;
+    if (ilk) {
+      const yer = `${TIP_AD[d.tip]}, ${d.il}`; const kurucuK = await kurucuKalan();
+      await gonder([
+        ileti(v.davet.eposta, `Fiyatınız kaydedildi, son adım kaldı: ${yer}`, sablon('Fiyatınız hazır, son adım kaldı', `<p>Merhaba ${esc(yetkili)},</p><p>${esc(yer)} talebi için yazdığınız <b>${tl(fiyat)}</b> kaydedildi, <b>ama henüz müşteriye gitmedi.</b> Müşteriye iletebilmemiz için firma kaydınızı tamamlamanız gerekiyor: vergi numarası ve vergi levhasının fotoğrafı yeterli.</p>${kurucuK > 0 ? `<p>${kurucuMetni(kurucuK)}</p>` : ''}${buton(`${a.site}${kayitLink}`, 'Kaydımı tamamla')}<p style="font-size:13px;color:#5b6760">Sorunuz varsa bu e-postayı yanıtlayabilirsiniz.</p>`), { yanit: a.admin }),
+        ...yonetimIleti(`Fiyat yazan yeni firma: ${firmAd(v.slug)} (${yer})`, sablon('Üye olmayan bir firma fiyat yazdı', `<p>Firma fiyatını yazdı ama kaydını henüz tamamlamadı. Arayıp kaydına yardımcı olabilirsiniz; başvurusunu onayladığınızda fiyat müşteriye kendiliğinden iletilir.</p>${kart([['Firma', firmAd(v.slug)], ['Yetkili', yetkili], ['Telefon', telefon], ['E-posta', v.davet.eposta], ['Talep', yer], ['Fiyat', tl(fiyat)], ['Not', str(b.not, 2000)]])}${buton(`${a.site}/yonetim/#onaylar`, 'Yönetim panelinde aç')}`)),
+      ]);
+    }
+    return { ok: true, kayitLink, eposta: v.davet.eposta };
+  }
+  // Onaylanan firmanın beklettiğimiz fiyatlarını, süresi dolmamış taleplere iletir
+  async function onTeklifleriIlet(slugs, slug) {
+    let n = 0;
+    for (const s0 of new Set(slugs.filter(Boolean))) {
+      const q = await db.collection('onTeklifler').where('firma', '==', s0).get();
+      for (const o of q.docs) {
+        const x = o.data(); if (x.durum !== 'bekliyor') continue;
+        const tref = db.collection('talepler').doc(x.talep); const td = (await tref.get()).data();
+        const dvRef = tref.collection('davetler').doc(slug); const dv = (await dvRef.get()).data();
+        if (!td || td.durum !== 'acik' || (td.sonTarih?.toMillis?.() || 0) <= now()) { await o.ref.set({ durum: 'suresi-doldu' }, { merge: true }); continue; }
+        try { await teklifKaydet({ ref: tref, talep: td, slug, davet: dv || null, davetRef: dvRef }, x, slug, true); await o.ref.set({ durum: 'iletildi', iletildi: now() }, { merge: true }); n++; } catch (e) { console.error('Ön teklif iletilemedi', o.id, e?.message); }
+      }
+    }
+    return n;
   }
   async function teklifRed(req) {
     const b = req.body || {};
@@ -1349,7 +1399,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const talepP = Promise.all([
       al(db.collection('talepler').orderBy('olusturma', 'desc').limit(60)),
       db.collectionGroup('teklifler').get().catch(() => null),
-      db.collectionGroup('davetler').select('durum').get().catch(() => null),
+      db.collectionGroup('davetler').select('durum', 'acildi').get().catch(() => null),
     ]).then(async ([liste, tkq, dvq]) => {
       const grup = (q) => { const m = new Map(); for (const d of q.docs) { const ust = d.ref.parent?.parent; if (!ust || !String(ust.path || '').startsWith('talepler/')) continue; (m.get(ust.id) || m.set(ust.id, []).get(ust.id)).push(d); } return m; };
       let tkM; let dvM;
@@ -1360,7 +1410,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       }
       for (const t of liste) {
         const tk = tkM.get(t.id) || []; const dv = dvM.get(t.id) || [];
-        t.davetler = dv.map((d) => ({ firma: d.id, durum: d.data().durum }));
+        t.davetler = dv.map((d) => ({ firma: d.id, durum: d.data().durum, ...(d.data().acildi ? { acildi: d.data().acildi } : {}) }));
         t.teklifSayisi = tk.length; delete t.token;
         t.teklifler = tk.map((x) => { const y = x.data(); return { firma: x.id, firmaAd: firmAd(x.id), fiyat: y.fiyat || 0, kdvDahil: !!y.kdvDahil, dahil: (y.dahil || []).map((k) => DAHIL_AD[k] || k), teslimGun: y.teslimGun || null, garantiYil: y.garantiYil || null, not: y.not || '', zaman: y.zaman?.toMillis?.() || 0, karar: y.musteriKarar || '', kararNeden: RED_NEDEN[y.kararNeden] || '', kararNot: y.kararNot || '' }; }).sort((a, b) => a.fiyat - b.fiyat);
       }
@@ -1368,7 +1418,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     });
     // Tüm sorgular tek turda, paralel (önceden 4 tur art arda bekleniyordu)
     const sec = (q, ...alan) => (q.select ? q.select(...alan) : q);
-    const [degisiklik, basvuru, yorumB, geri, talep, siparis, firma, banner, kontrol, reklamT, iletisimM, epostaH, epostaDurum, kullaniciQ, sayacD, onayQ, tanitimD, tanitimQ, tumTalepQ, adaySayisi, planKodu, kurucuK] = await Promise.all([
+    const [degisiklik, basvuru, yorumB, geri, talep, siparis, firma, banner, kontrol, reklamT, iletisimM, epostaH, epostaDurum, kullaniciQ, sayacD, onayQ, tanitimD, tanitimQ, tumTalepQ, adaySayisi, planKodu, kurucuK, onTeklifQ] = await Promise.all([
       al(db.collection('urunDegisiklikleri').where('durum', '==', 'bekliyor').limit(100)),
       al(db.collection('firmaBasvurulari').where('durum', '==', 'bekliyor').limit(50)),
       al(db.collection('yorumlar').where('durum', '==', 'bekliyor').limit(50)),
@@ -1391,6 +1441,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       olc('aday', tanitimAdaySayisi()),
       iyzicoPlan(),
       olc('kurucu', kurucuKalan()),
+      al(db.collection('onTeklifler').where('durum', '==', 'bekliyor').limit(100)).catch(() => []),
     ]);
     zamanlar.okuma = Date.now() - t0;
     // Kullanıcılar: hesap açanlar + hesabı olmadan talep gönderenler; her biri için talep ve gelen teklif sayısı
@@ -1420,7 +1471,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       iyzico: { hazir: iyz().hazir, planKodu },
       istatistik, kullanicilar: kisiler.slice(0, 500), hesapsizMusteriler: [...hesapsiz.values()].slice(0, 300), onaylar: onayQ.map((o) => ({ ...o, zaman: ms(o.zaman), ip: undefined })), tanitim,
       degisiklikler: degisiklik.map((d) => ({ ...z(d), firmaAd: firmAd(d.firma), model: d.modelId ? (modelBul(d.modelId) || null) : null })),
-      basvurular: basvuru.map(z), yorumlar: yorumB.map((y) => ({ ...z(y), firmaAd: firmAd(y.firma) })),
+      basvurular: basvuru.map(z), onTeklifler: onTeklifQ.filter((x) => !x.test).map((x) => { const t = talep.find((y) => y.id === x.talep); return { ...z(x), firmaAd: firmAd(x.firma), yer: t ? `${TIP_AD[t.tip]}, ${t.il}` : '', acik: t?.durum === 'acik' }; }), yorumlar: yorumB.map((y) => ({ ...z(y), firmaAd: firmAd(y.firma) })),
       geriBildirimler: geri.map((g) => ({ ...z(g), firmaAd: firmAd(g.firma) })).sort((a, b) => (a.durum === 'kapandi') - (b.durum === 'kapandi') || b.zaman - a.zaman),
       talepler: talep.map(z), siparisler: siparis.map((s) => ({ ...z(s), firmaAd: s.firma ? firmAd(s.firma) : '', modelAd: s.model ? (modelBul(s.model)?.ad || s.model) : '' })),
       firmalar: firma.map((f) => ({ ...z(f), ad: firmAd(f.id) })), bannerlar: banner.map(z), sonKontrol: kontrol[0] ? z(kontrol[0]) : null,
@@ -1466,7 +1517,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     const ref = db.collection('firmaBasvurulari').doc(id); const s = await ref.get();
     if (!s.exists) hata(404, 'Başvuru bulunamadı.');
     const d = s.data();
-    let slug = str(req.body?.slug, 80) || d.mevcut; let baglanan = 0;
+    let slug = str(req.body?.slug, 80) || d.mevcut; let baglanan = 0; let iletilen = 0;
     const odemeLinki = httpsUrl(req.body?.odemeLinki);
     if (req.body?.odemeLinki && !odemeLinki) hata(400, 'Ödeme bağlantısı https:// ile başlamalı.');
     if (karar === 'onay') {
@@ -1493,13 +1544,14 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
         if (say) firmaSayac(slug, { istTalep: 1 });
         baglanan++;
       }
+      if (abonelik.durum === 'aktif') iletilen = await onTeklifleriIlet([d.mevcut, slug], slug);
       const sifre = sifreButon(await sifreLinki(d.eposta), d.eposta);
       if (kurucu) await mail(d.eposta, 'Üyeliğiniz aktif: 1 ay ücretsiz', kurucuHosgeldin(d.yetkili, abonelik.ucretsizBitis, odemeLinki, sifre));
       else await mail(d.eposta, 'Firma hesabınız açıldı', sablon('Hoş geldiniz', `<p>Sayın ${esc(d.yetkili)},</p>${sifre}<p>Başvurunuz onaylandı. <b>${esc(d.eposta)}</b> adresiyle firma paneline giriş yaparak (ilk kez giriyorsanız “Kayıt ol” ile şifre belirleyin ya da Google ile girin) ürünlerinizi, fiyatlarınızı ve fotoğraflarınızı yönetebilir, size uygun talepleri görebilirsiniz.</p><p>Aylık üyelik bedeli <b>${ABONELIK_TL} TL</b>’dir. ${odemeLinki ? 'Ödemeyi aşağıdaki bağlantıdan yapabilirsiniz; bağlantı firma panelinizde de durur.' : 'Ödeme bağlantısını ayrıca ileteceğiz.'}</p>${odemeLinki ? buton(odemeLinki, `${ABONELIK_TL} TL üyelik ödemesini yap`) : ''}${buton(`${ayar().site}/firma-paneli/`, 'Firma paneline git')}<p style="font-size:12px;color:#4a5751">Ödenen üyelik bedelleri iade edilmez. Ayrıntılar: <a href="${esc(ayar().site)}/firma-uyelik-sozlesmesi/">firma üyelik sözleşmesi</a>.</p>`));
     }
     if (karar === 'onay') for (const paket of (d.reklam || []).filter((k) => REKLAM_PAKET[k])) await db.collection('reklamTalepleri').add({ firma: slug, uid: '', eposta: d.eposta, paket, fiyat: REKLAM_PAKET[paket].fiyat, modelId: '', not: 'Firma başvurusunda seçildi', durum: 'bekliyor', kaynak: 'basvuru', zaman: FieldValue.serverTimestamp() });
     await ref.update({ durum: karar === 'onay' ? 'onayli' : 'red', slug: slug || '', kararZamani: FieldValue.serverTimestamp() });
-    return { ok: true, slug, acikTalep: baglanan };
+    return { ok: true, slug, acikTalep: baglanan, iletilenFiyat: iletilen };
   }
   async function yonetimBelge(req, res) {
     await yonetici(req);
@@ -1584,7 +1636,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
   }
   const tanitimHtml = (ad, iptalUrl, kurucuK = 0) => {
     const a = ayar();
-    const madde = [['Müşteri tüm detaylarıyla panelinizde', 'Her talepte ili, ev tipi, metrekare ve oda sayısı, bütçesi, arsa durumu ve ne zaman başlamak istediği yazar. Fiyat verdiğiniz anda adı, telefonu ve e-postası açılır.'], ['Sadece size uyan talepler', 'Hizmet verdiğiniz illere ve ürettiğiniz ev tiplerine göre gelir; boşa vakit harcamazsınız.'], ['Komisyon yok', 'Satışınızdan pay almıyoruz; müşteriyle doğrudan siz anlaşırsınız.'], kurucuK > 0 ? ['1 ay ücretsiz', `Açılış kampanyası: ilk ${KURUCU_KONTENJAN} firmaya, kart bilgisi istemeden. Sonra aylık ${ABONELIK_TL} TL; taahhüt yok, devam etmezseniz hiçbir şey ödemezsiniz.`] : [`Aylık ${ABONELIK_TL} TL`, 'Sözleşme süresi yok; dilediğiniz ay bırakırsınız.']];
+    const madde = [['Müşteri tüm detaylarıyla panelinizde', 'Her talepte ili, ev tipi, metrekare ve oda sayısı, bütçesi, arsa durumu ve ne zaman başlamak istediği yazar. Müşteri teklifinizle ilgilenince adı, telefonu ve e-postası panelinizde açılır.'], ['Sadece size uyan talepler', 'Hizmet verdiğiniz illere ve ürettiğiniz ev tiplerine göre gelir; boşa vakit harcamazsınız.'], ['Komisyon yok', 'Satışınızdan pay almıyoruz; müşteriyle doğrudan siz anlaşırsınız.'], kurucuK > 0 ? ['1 ay ücretsiz', `Açılış kampanyası: ilk ${KURUCU_KONTENJAN} firmaya, kart bilgisi istemeden. Sonra aylık ${ABONELIK_TL} TL; taahhüt yok, devam etmezseniz hiçbir şey ödemezsiniz.`] : [`Aylık ${ABONELIK_TL} TL`, 'Sözleşme süresi yok; dilediğiniz ay bırakırsınız.']];
     return sablon('Prefabrik ev arayan müşteriler, teklifinizi bekliyor', `<p>Merhaba${ad ? ` ${esc(ad)} yetkilisi` : ''},</p><p>${ARAMA_METNI} <b>PrefabrikTeklif</b> bu kişilerin fiyatları karşılaştırıp teklif istediği yer: ev arayan kişi ne istediğini yazıyor, talep doğrudan o bölgeye ve ev tipine hizmet veren üye firmalara gidiyor.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0">${madde.map(([b, t]) => `<tr><td style="padding:8px 0;vertical-align:top;width:30px"><div style="width:22px;height:22px;border-radius:50%;background:#e7f3ec;color:#17663f;font-weight:bold;text-align:center;line-height:22px;font-size:13px">✓</div></td><td style="padding:8px 0;font-size:14px"><b>${b}</b><br><span style="color:#5b6760">${t}</span></td></tr>`).join('')}</table>
 <p>Firmanız sitemizde bilgi amaçlı listeleniyor olabilir. Üye olduğunuzda ürün ve fiyatlarınızı kendiniz güncellersiniz, sayfanızda “Üye firma” rozeti görünür ve size uyan talepler hem panelinize hem e-postanıza düşer.</p>${buton(`${a.site}/firma-kayit/`, kurucuK > 0 ? '1 ay ücretsiz başlayın' : 'Firmamı kaydet')}${buton(`${a.site}/nasil-calisir/`, 'Nasıl çalışıyor?', true)}<p style="font-size:13px;color:#5b6760;margin:16px 0 0">Sorunuz varsa bu e-postayı yanıtlamanız yeterli.</p>`, { ust: 'Firmalar için', onizleme: kurucuK > 0 ? 'Prefabrik ev arayan müşterilere ulaşın: 1 ay ücretsiz' : 'Prefabrik ev arayan müşterilerden doğrudan teklif talebi alın', alt: `Bu e-posta, firmanızın internet sitesinde herkese açık yayımlanan kurumsal adrese, tacir ve esnafa yönelik bilgilendirme olarak gönderilmiştir. Almak istemiyorsanız <a href="${esc(iptalUrl)}" style="color:#6b766f">buradan</a> tek tıkla ayrılabilirsiniz; bir daha gönderilmez.` });
@@ -1598,7 +1650,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       const ref = db.collection('tanitimKayit').doc(x.id); const k = (await ref.get()).data() || {};
       const kod = k.kod || token();
       const iptalUrl = `${a.site}/bildirim-iptal/?f=${encodeURIComponent(`t-${x.id}.${kod}`)}`;
-      await mail(x.eposta, kurucuK > 0 ? 'Prefabrik ev arayan müşterilere ulaşın: 1 ay ücretsiz' : 'Prefabrik ev arayan müşterilerden teklif talebi alın', tanitimHtml(x.ad, iptalUrl, kurucuK), { iptal: iptalUrl, tur: 'davet' });
+      await mail(x.eposta, kurucuK > 0 ? 'Prefabrik ev arayan müşterilere ulaşın: 1 ay ücretsiz' : 'Prefabrik ev arayan müşterilerden teklif talebi alın', tanitimHtml(x.ad, iptalUrl, kurucuK), { iptal: iptalUrl, tur: 'davet', yanit: ayar().admin });
       await ref.set({ eposta: x.eposta, ad: x.ad, slug: x.slug, kod, sayi: (k.sayi || 0) + 1, son: FieldValue.serverTimestamp() }, { merge: true });
       n++;
     }
@@ -1644,7 +1696,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       const ad = str(b.ad, 120) || st?.kisaAd || '';
       const kod = k.kod || token(); const iptalUrl = `${ayar().site}/bildirim-iptal/?f=${encodeURIComponent(`t-${id}.${kod}`)}`;
       const kurucuK = await kurucuKalan();
-      await mail(e, kurucuK > 0 ? 'Prefabrik ev arayan müşterilere ulaşın: 1 ay ücretsiz' : 'Prefabrik ev arayan müşterilerden teklif talebi alın', tanitimHtml(ad, iptalUrl, kurucuK), { iptal: iptalUrl, tur: 'davet' });
+      await mail(e, kurucuK > 0 ? 'Prefabrik ev arayan müşterilere ulaşın: 1 ay ücretsiz' : 'Prefabrik ev arayan müşterilerden teklif talebi alın', tanitimHtml(ad, iptalUrl, kurucuK), { iptal: iptalUrl, tur: 'davet', yanit: ayar().admin });
       await ref.set({ eposta: e, ad, slug: st?.slug || '', kod, sayi: (k.sayi || 0) + 1, son: FieldValue.serverTimestamp(), elle: u.eposta }, { merge: true });
       return { ok: true, gonderildi: e, firma: ad, oncekiSayi: k.sayi || 0 };
     }
@@ -1692,7 +1744,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
       const iptalUrl = `${ayar().site}/bildirim-iptal/?f=${encodeURIComponent(`t-${x.id}.${kod}`)}`;
       let talepLink = '';
       if (x.talep && x.slug) { const dv = (await db.collection('talepler').doc(x.talep.id).collection('davetler').doc(x.slug).get()).data(); if (dv?.kod) talepLink = `${ayar().site}/teklif-ver/?t=${x.talep.id}.${x.talep.token}&f=${x.slug}.${dv.kod}`; }
-      await mail(x.eposta, duyuruBaslik(acikN), duyuruHtml(x, iptalUrl, talepLink, acikN), { iptal: iptalUrl, tur: 'davet' });
+      await mail(x.eposta, duyuruBaslik(acikN), duyuruHtml(x, iptalUrl, talepLink, acikN), { iptal: iptalUrl, tur: 'davet', yanit: ayar().admin });
       await db.collection('duyuruKayit').doc(x.id).set({ eposta: x.eposta, slug: x.slug, zaman: now(), talep: x.talep?.id || '' });
       n++;
     }
@@ -1728,7 +1780,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
         if ((await kurucuKalan()) <= 0) hata(409, `Açılış kampanyası kontenjanı (${KURUCU_KONTENJAN} firma) doldu.`);
         Object.assign(ab, kurucuAbonelik(ab));
         const to0 = eposta || once.eposta; if (to0) await mail(to0, 'Üyeliğiniz aktif: 1 ay ücretsiz', kurucuHosgeldin(once.ad || firmAd(slug), ab.ucretsizBitis, ab.odemeLinki, sifreButon(await sifreLinki(to0), to0)));
-      } else if (ab.durum === 'aktif' && oncekiDurum !== 'aktif') { const to0 = eposta || once.eposta; if (to0) await mail(to0, 'Üyeliğiniz aktif: artık fiyat verebilirsiniz', sablon('Üyeliğiniz aktif', `<p>Ödemeniz alındı, teşekkür ederiz. Firmanız sitemizde artık <b>“Üye firma”</b> rozetiyle görünüyor.</p><p>Size uyan talepler firma panelinizdeki “Teklif bekleyenler” bölümünde; her talebe fiyat ve not ekleyerek teklif verebilirsiniz. Fiyat verdiğiniz müşterinin iletişim bilgileri size açılır.</p>${buton(`${ayar().site}/firma-paneli/#talepler`, 'Teklif bekleyenleri gör')}`)); }
+      } else if (ab.durum === 'aktif' && oncekiDurum !== 'aktif') { const to0 = eposta || once.eposta; if (to0) await mail(to0, 'Üyeliğiniz aktif: artık fiyat verebilirsiniz', sablon('Üyeliğiniz aktif', `<p>Ödemeniz alındı, teşekkür ederiz. Firmanız sitemizde artık <b>“Üye firma”</b> rozetiyle görünüyor.</p><p>Size uyan talepler firma panelinizdeki “Teklif bekleyenler” bölümünde; her talebe fiyat ve not ekleyerek teklif verebilirsiniz. Müşteri teklifinizle ilgilenince iletişim bilgileri panelinizde açılır.</p>${buton(`${ayar().site}/firma-paneli/#talepler`, 'Teklif bekleyenleri gör')}`)); }
       if (typeof a.odemeLinki === 'string') { const u = httpsUrl(a.odemeLinki); if (a.odemeLinki && !u) hata(400, 'Ödeme bağlantısı https:// ile başlamalı.'); ab.odemeLinki = u; }
       if (a.sonOdeme !== undefined && (a.sonOdeme || !kurucuYeni)) ab.sonOdeme = tarih(a.sonOdeme);
       if (a.sonrakiOdeme !== undefined && (a.sonrakiOdeme || !kurucuYeni)) ab.sonrakiOdeme = tarih(a.sonrakiOdeme);
@@ -1866,7 +1918,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     await db.collection('davetKayit').doc(slug).set({ sonDavet: now(), eposta }, { merge: true });
     const link = `${ayar().site}/teklif-ver/?t=${ref.id}.${d.token}&f=${slug}.${kod}`;
     const kurucuK = await kurucuKalan();
-    await mail(eposta, `Yeni talep: ${TIP_AD[d.tip]}, ${d.il}`, sablon('Sitemizde size uygun bir talep var', `<p>PrefabrikTeklif’te ürünlerinize uyan bir müşteri talebi var. <b>Müşteri bilgileri gizlidir;</b> müşteri teklifinizle ilgilenince sizinle paylaşılır. ${kurucuK > 0 ? 'Fiyat verebilmek için firmanızı kaydetmeniz yeterli: başvurunuz onaylanınca <b>1 ay ücretsiz</b> üyelikle bu talebe ve size uyan yeni taleplere panelinizden fiyat verirsiniz.' : `Fiyat verebilmek için firma üyeliği gerekir: firmanızı kaydedin, e-postanıza gelen bağlantıdan aylık ${ABONELIK_TL} TL üyelik ödemesini yapın; üyeliğiniz aktif olunca bu talebe ve size uyan yeni taleplere panelinizden fiyat verirsiniz.`}</p>${kurucuK > 0 ? `<p style="background:#e7f3ec;border-radius:8px;padding:10px 12px;font-size:14px">${kurucuMetni(kurucuK)}</p>` : ''}${kart(talepOzeti(d))}${buton(link, 'Talebi gör')}<p style="font-size:12px;color:#4a5751">Firmanız sitemizde, kendi sitenizde herkese açık yayınladığınız bilgilerle bilgi amaçlı listelenmiştir. Firma üyeliği başlatılmazsa sayfanız ay sonunda sitemizden kaldırılır. Üye olarak (aylık ${ABONELIK_TL} TL) tüm talepleri panelden görebilir, bilgilerinizi kendiniz güncelleyebilirsiniz: ${esc(ayar().site)}/firma-kayit/</p>`));
+    await mail(eposta, `Yeni talep: ${TIP_AD[d.tip]}, ${d.il}`, sablon('Sitemizde size uygun bir talep var', `<p>PrefabrikTeklif’te ürünlerinize uyan bir müşteri talebi var. <b>Müşteri bilgileri gizlidir;</b> müşteri teklifinizle ilgilenince sizinle paylaşılır. <b>Fiyatınızı hemen yazabilirsiniz; önce kayıt olmanız gerekmez.</b> Kısa firma kaydınız onaylanınca fiyatınızı müşteriye iletiriz.</p>${kurucuK > 0 ? `<p style="background:#e7f3ec;border-radius:8px;padding:10px 12px;font-size:14px">${kurucuMetni(kurucuK)}</p>` : ''}${kart(talepOzeti(d))}${buton(link, 'Talebi aç, fiyatımı yaz')}<p style="font-size:12px;color:#4a5751">Firmanız sitemizde, kendi sitenizde herkese açık yayınladığınız bilgilerle bilgi amaçlı listelenmiştir. Üye olarak (aylık ${ABONELIK_TL} TL) tüm talepleri panelden görebilir, bilgilerinizi kendiniz güncelleyebilirsiniz: ${esc(ayar().site)}/firma-kayit/</p>`));
     return { ok: true };
   }
 
@@ -1874,7 +1926,7 @@ export function createApp({ db, auth, mail, ayar, FieldValue, Timestamp, FIRMS, 
     rateLimit, kim,
     zamanliTanitim, abonelikHatirlat, uyelikSureKontrol,
     routes: {
-      'POST /api/teklif': teklif, 'GET /api/talep': talep, 'POST /api/teklif-ver': teklifVer, 'POST /api/teklif-red': teklifRed,
+      'POST /api/teklif': teklif, 'GET /api/talep': talep, 'POST /api/teklif-ver': teklifVer, 'POST /api/teklif-red': teklifRed, 'POST /api/on-teklif': onTeklif,
       'POST /api/firma-basvuru': firmaBasvuru, 'POST /api/yonetim/iletisim-yanit': yonetimIletisimYanit, 'POST /api/yonetim/firma-eposta': yonetimFirmaEposta, 'POST /api/firma/sifre-baglanti': firmaSifreBaglanti, 'POST /api/sifre-kod': sifreKod, 'POST /api/belge': belge, 'GET /api/yonetim/belge': yonetimBelge, 'POST /api/bildirim-iptal': bildirimIptal, 'POST /api/firma/gorsel': firmaGorsel, 'POST /api/iletisim': iletisim, 'GET /api/google-puan': googlePuan, 'GET /api/yorumlar': yorumlar, 'POST /api/yorum': yorum,
       'GET /api/katalog': katalog, 'GET /api/bannerlar': bannerlar,
       'POST /api/firma/abonelik-baslat': firmaAbonelikBaslat, 'POST /api/firma/kart-guncelle': firmaKartGuncelle, 'POST /api/firma/abonelik-iptal': firmaAbonelikIptal, 'POST /api/iyzico/donus': iyzicoDonus, 'POST /api/iyzico/kart-donus': iyzicoKartDonus, 'POST /api/iyzico/bildirim': iyzicoBildirim, 'POST /api/yonetim/iyzico-plan': yonetimIyzicoPlan,

@@ -567,7 +567,7 @@ test('üye olmayan firmalar davet alır, ödeme yapmayan fiyat veremez, panelden
   const r = await call2('POST', '/api/teklif', { body: TALEP });
   assert.equal(r.statusCode, 200, JSON.stringify(r.body)); assert.equal(r.body.firmaSayisi, 2);
   const davet = mails2.find((m) => m.to === 'info@pramo.example');
-  assert.ok(davet && davet.html.includes('/firma-kayit/?firma=pramo&amp;davet=') && davet.o?.iptal, 'listelenmiş firmaya kayıt daveti ve bildirim iptali');
+  assert.ok(davet && /\/teklif-ver\/\?t=[^"]+pramo\./.test(davet.html) && davet.html.includes('önce kayıt olmanız gerekmez') && davet.o?.iptal && davet.o?.yanit, 'listelenmiş firma talebe gider, önce fiyat yazar; yanıt yönetici kutusuna düşer; bildirim iptali');
   assert.ok(!davet.html.includes('Ali Veli') && !davet.html.includes('0532'), 'davette müşteri bilgisi yok');
   const odeme = mails2.find((m) => m.to === 'satis@kardesler.com');
   assert.ok(odeme && odeme.html.includes('https://odeme.example/1'), 'ödeme bekleyen firmaya ödeme bağlantısı');
@@ -606,7 +606,7 @@ test('üye olmayan firmalar davet alır, ödeme yapmayan fiyat veremez, panelden
   // Doğrulanmış firma katalogda işaretlenir
   assert.ok((await call2('GET', '/api/katalog')).body.kayitlar.some((x) => x.id === 'uye:kardesler'));
   // Davet bağlantısıyla başvuru, sonra bildirim iptali; ikinci talepte davet gitmez
-  const kod = decodeURIComponent(davet.html.match(/davet=([^"&]+)/)[1]);
+  const [, dtid, dkod] = davet.html.match(/teklif-ver\/\?t=([^".&]+)\.[^"&]+&(?:amp;)?f=pramo\.([^"&]+)/); const kod = `${dtid}.${dkod}`;
   const ev1 = await evrakYukle(call2, 'vergi-levhasi'); const ev2 = await evrakYukle(call2, 'faaliyet', 3000, 'faaliyet.jpg', '\xff\xd8\xff\xe0');
   const bas = await call2('POST', '/api/firma-basvuru', { body: { ...TAM, evrak: [ev1.body, ev2.body], unvan: 'Pramo A.Ş.', vergiNo: '1234567890', yetkili: 'Ayşe', eposta: 'info@pramo.example', tipler: ['prefabrik'], iller: 'Tüm Türkiye', referanslar: 'Bursa 2025 teslim: Mehmet Bey 0555', sozlesmeOnay: true, abonelikOnay: true, mevcut: 'pramo', davet: kod } });
   assert.equal(bas.statusCode, 200, JSON.stringify(bas.body));
@@ -982,4 +982,46 @@ test('hız: yönetim özeti teklif ve davetleri doğru talebe bağlar; firma pan
   const f = (await call('GET', '/api/firma/ozet', { tok: 'tok-firma' })).body;
   const ft = f.talepler.find((t) => t.id === malatya);
   assert.equal(ft.teklif.fiyat, 650000); assert.equal(ft.davet, 'kabul');
+});
+
+test('ön teklif: üye olmayan firma önce fiyat yazar; müşteriye gitmez, başvurusu onaylanınca kendiliğinden iletilir', async () => {
+  const { db, mails, call } = kur();
+  const ileri = Timestamp.fromMillis(zaman.simdi() + 2 * 864e5);
+  const tref = db.collection('talepler').doc('t-on');
+  await tref.set({ olusturma: Timestamp.fromMillis(zaman.simdi()), token: 'TKN', durum: 'acik', tip: 'prefabrik', il: 'Malatya', oda: '2+1', m2: 80, firmalar: ['kardesler'], sonTarih: ileri, ad: 'Veli', telefon: '05001112233', eposta: 'musteri@m.com', sahipKod: 'SK' });
+  await tref.collection('davetler').doc('kardesler').set({ kod: 'KOD', eposta: 'info@kardes.com', tur: 'liste', durum: 'bekliyor' });
+  const g = await call('GET', '/api/talep', { query: { t: 't-on.TKN', f: 'kardesler.KOD' } });
+  assert.equal(g.statusCode, 200); assert.equal(g.body.onTeklifAcik, true); assert.equal(g.body.musteri, undefined);
+  assert.ok((await tref.collection('davetler').doc('kardesler').get()).data().acildi, 'bağlantının açıldığı kaydedilir');
+  const govde = { t: 't-on.TKN', f: 'kardesler.KOD', fiyat: '1.250.000', yetkili: 'Ali', telefon: '0532 111 22 33', kvkk: true, dahil: ['nakliye'] };
+  assert.equal((await call('POST', '/api/on-teklif', { body: { ...govde, fiyat: '1955' } })).statusCode, 400);
+  assert.equal((await call('POST', '/api/on-teklif', { body: { ...govde, kvkk: false } })).statusCode, 400);
+  assert.equal((await call('POST', '/api/on-teklif', { body: { ...govde, f: 'kardesler.YANLIS' } })).statusCode, 404);
+  const p = await call('POST', '/api/on-teklif', { body: govde });
+  assert.equal(p.statusCode, 200, JSON.stringify(p.body)); assert.match(p.body.kayitLink, /firma-kayit\/\?firma=kardesler&davet=t-on\.KOD/);
+  assert.equal((await tref.collection('teklifler').get()).size, 0, 'onaydan önce teklif oluşmaz');
+  assert.ok(!mails.some((m) => m.to === 'musteri@m.com'), 'müşteriye hiçbir şey gitmez');
+  assert.ok(mails.some((m) => m.to === 'info@kardes.com' && /son adım/.test(m.subject)));
+  assert.ok(!mails.some((m) => m.to === 'info@kardes.com' && /05001112233|musteri@m\.com|Veli/.test(m.html)), 'firmaya müşteri bilgisi sızmaz');
+  assert.equal((await call('GET', '/api/talep', { query: { t: 't-on.TKN', f: 'kardesler.KOD' } })).body.onTeklif.fiyat, 1250000);
+  const oz = (await call('GET', '/api/yonetim/ozet', { tok: 'tok-admin' })).body;
+  assert.equal(oz.onTeklifler.length, 1); assert.equal(oz.onTeklifler[0].telefon, '0532 111 22 33');
+  await db.collection('firmaBasvurulari').doc('b-on').set({ durum: 'bekliyor', mevcut: 'kardesler', unvan: 'Kardeşler Ltd.', yetkili: 'Ali', eposta: 'info@kardes.com', telefon: '05321112233', tipler: ['prefabrik'], iller: 'Tüm Türkiye' });
+  const o = await call('POST', '/api/yonetim/basvuru', { tok: 'tok-admin', body: { id: 'b-on', karar: 'onay' } });
+  assert.equal(o.statusCode, 200, JSON.stringify(o.body)); assert.equal(o.body.iletilenFiyat, 1);
+  const tk = (await tref.collection('teklifler').doc('kardesler').get()).data();
+  assert.equal(tk.fiyat, 1250000); assert.deepEqual(tk.dahil, ['nakliye']);
+  assert.ok(mails.some((m) => m.to === 'musteri@m.com' && /teklif/i.test(m.subject)), 'onaydan sonra müşteriye teklif bildirimi gider');
+  assert.equal((await call('GET', '/api/yonetim/ozet', { tok: 'tok-admin' })).body.onTeklifler.length, 0);
+  assert.equal((await call('POST', '/api/on-teklif', { body: govde })).statusCode, 409, 'üye firma ön teklif veremez');
+});
+
+test('ön teklif: talep süresi dolduysa onayda iletilmez', async () => {
+  const { db, call } = kur();
+  await db.collection('talepler').doc('t-son').set({ durum: 'gonderildi', tip: 'prefabrik', il: 'Malatya', firmalar: [], sonTarih: Timestamp.fromMillis(zaman.simdi() - 1000), eposta: 'm@m.com', ad: 'X' });
+  await db.collection('onTeklifler').doc('t-son_kardesler').set({ talep: 't-son', firma: 'kardesler', fiyat: 900000, durum: 'bekliyor' });
+  await db.collection('firmaBasvurulari').doc('b-s').set({ durum: 'bekliyor', mevcut: 'kardesler', unvan: 'K', yetkili: 'A', eposta: 'info@kardes.com', telefon: '05321112233', tipler: ['prefabrik'], iller: 'Tüm Türkiye' });
+  const o = await call('POST', '/api/yonetim/basvuru', { tok: 'tok-admin', body: { id: 'b-s', karar: 'onay' } });
+  assert.equal(o.body.iletilenFiyat, 0);
+  assert.equal((await db.collection('onTeklifler').doc('t-son_kardesler').get()).data().durum, 'suresi-doldu');
 });

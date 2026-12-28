@@ -86,6 +86,14 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
             h('button', { class: 'btn btn-p btn-s', type: 'button', onclick: () => yap('/api/yonetim/degisiklik', { id: d.id, karar: 'onay', fiyat: fiyatInp.value ? paraSayi(fiyatInp.value) : null, not: not.value }, 'Onaylandı, yayında') }, 'Onayla ve yayınla'),
             h('button', { class: 'btn btn-g btn-s', type: 'button', onclick: () => yap('/api/yonetim/degisiklik', { id: d.id, karar: 'red', not: not.value }, 'Reddedildi') }, d.tur === 'fiyat-kontrol' ? 'Değişiklik yok' : 'Reddet'))));
       }
+      for (const o of V.onTeklifler || []) {
+        const no = String(o.telefon || '').replace(/\D/g, '').replace(/^(90|0)/, '');
+        els.push(h('article', { class: 'item' },
+          h('div', { class: 'row' }, h('b', {}, `Fiyat yazdı, kaydını tamamlamadı · ${o.firmaAd}`), h('span', { class: 'st-b a' }, tarih(o.zaman))),
+          satir('Talep', `${o.yer}${o.acik ? '' : ' (süresi doldu)'}`), satir('Fiyat', tl(o.fiyat) + (o.kdvDahil ? ' (KDV dahil)' : '')), satir('Yetkili', o.yetkili), satir('E-posta', o.eposta), satir('Not', o.not),
+          h('p', { class: 'xs muted', style: { margin: 0 } }, 'Arayıp kaydını tamamlamasına yardımcı olun. Başvurusunu onayladığınızda fiyat müşteriye kendiliğinden iletilir.'),
+          h('div', { style: { display: 'flex', gap: '8px' } }, h('a', { class: 'btn btn-p btn-s', href: `tel:+90${no}` }, `Ara: ${o.telefon}`), h('a', { class: 'btn btn-g btn-s', href: `https://wa.me/90${no}`, target: '_blank', rel: 'noopener' }, 'WhatsApp'))));
+      }
       for (const b of V.basvurular) {
         const odeme = inp('odeme', { type: 'url', placeholder: 'https://… (iyzico / PayTR / banka ödeme linki)', style: { maxWidth: '420px' } });
         const kurucuChk = inp('kurucu', { type: 'checkbox', checked: true }) as HTMLInputElement;
@@ -132,7 +140,7 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
         return h('article', { class: 'item' },
           h('div', { class: 'row' }, h('b', {}, [t.test ? 'TEST' : '', t.mod === 'surec' ? 'SÜREÇ' : '', TIP[t.tip], ({ isyeri: 'İşyeri', fabrika: 'Fabrika / depo', tarim: 'Tarım yapısı', diger: 'Diğer kullanım' } as Record<string, string>)[t.amac] || '', t.oda, t.m2 ? `${t.m2} m²` : '', [t.il, t.ilce].filter(Boolean).join(' / ')].filter(Boolean).join(' · ')), h('span', { class: 'st-b ' + (acik ? 'a' : 'g') }, t.mod === 'surec' ? 'Süreç yönetimi' : acik ? kalan(t.sonTarih) : 'Özet gönderildi')),
           h('span', { class: 'small' }, `${t.ad} · `, h('a', { href: 'tel:' + t.telefon }, t.telefon), ' · ', h('a', { href: 'mailto:' + t.eposta }, t.eposta)),
-          h('span', { class: 'xs muted' }, `${tarih(t.olusturma)} · ${t.davetler?.length || 0} firmaya iletildi · ${t.teklifSayisi || 0} teklif` + (t.davetler?.length ? ' · ' + t.davetler.map((d: any) => `${d.firma} (${d.durum})`).join(', ') : '')),
+          h('span', { class: 'xs muted' }, `${tarih(t.olusturma)} · ${t.davetler?.length || 0} firmaya iletildi · ${(t.davetler || []).filter((d: any) => d.acildi).length} firma açtı · ${t.teklifSayisi || 0} teklif` + (t.davetler?.length ? ' · ' + t.davetler.map((d: any) => `${d.firma} (${d.durum}${d.acildi ? ', açtı' : ''})`).join(', ') : '')),
           t.not ? h('span', { class: 'small muted' }, '“' + t.not + '”') : null,
           t.butce ? h('span', { class: 'xs' }, 'Müşteri bütçesi: ', h('b', {}, ({ '0-500000': '500 bin TL altı', '500000-1000000': '500 bin – 1 milyon TL', '1000000-2000000': '1 – 2 milyon TL', '2000000-999999999': '2 milyon TL üstü' } as Record<string, string>)[t.butce] || t.butce)) : null,
           t.teklifler?.length ? h('div', { class: 'yt-tk' }, h('b', { class: 'small' }, `Gelen teklifler (${t.teklifler.length}) · en uygundan`),
@@ -368,7 +376,7 @@ const tipler = TIP_SIRA.map((k) => ({ k, ad: TIPLER[k].ad }));
       V = await api('/api/yonetim/ozet');
       V.statikFirmalar = [...(V.statikFirmalar || [])].sort((x: any, y: any) => String(x.ad).localeCompare(String(y.ad), 'tr'));
       document.querySelector('[data-rz=reklam]')!.textContent = String(V.reklamTalepleri.filter((r: any) => r.durum === 'bekliyor').length || '');
-      document.querySelector('[data-rz=onay]')!.textContent = String(V.degisiklikler.length + V.basvurular.length + V.yorumlar.length || '');
+      document.querySelector('[data-rz=onay]')!.textContent = String(V.degisiklikler.length + V.basvurular.length + V.yorumlar.length + (V.onTeklifler || []).length || '');
       document.querySelector('[data-rz=siparis]')!.textContent = V.siparisler.length || '';
       document.querySelector('[data-rz=gb]')!.textContent = V.geriBildirimler.filter((g: any) => g.durum === 'acik').length || '';
       const eh = (V.epostaHatalari || []).filter((x: any) => Date.now() - x.zaman < 3 * 86400000 && x.zaman > (V.epostaSonBasari || 0));

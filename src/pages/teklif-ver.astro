@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 <Base title="Talebe fiyat ver" description="Firmalar için fiyat verme sayfası." noindex>
   <div class="wrap narrow" style="padding-top:24px">
     <h1 id="tv-baslik">Sitemizde size uygun bir talep var</h1>
-    <p class="muted">Müşteri bilgileri gizlidir. Fiyat vermeyi kabul ederseniz ad, telefon ve e-posta size açılır.</p>
+    <p class="muted" id="tv-alt">Müşteri bilgileri gizlidir. Müşteri teklifinizle ilgilenince adı, telefonu ve e-postası size açılır.</p>
     <p class="err" id="hata" role="alert" hidden></p>
     <div id="talep" class="box" hidden style="display:flex;flex-direction:column;gap:6px"></div>
     <div id="musteri" class="okmsg" hidden style="margin-top:14px"></div>
@@ -23,17 +23,27 @@ import Base from '../layouts/Base.astro';
           <label class="chk"><input type="checkbox" name="dahil" value="ruhsat" /> Ruhsat ve proje</label>
         </div>
       </fieldset>
+      <details class="kf-ist" id="tv-ek" open><summary>Teslim süresi, garanti ve not (isteğe bağlı)</summary>
       <div class="two">
         <label class="f">Teslim süresi (gün)<input type="number" name="teslimGun" min="1" max="365" /></label>
         <label class="f">Garanti (yıl)<input type="number" name="garantiYil" min="0" max="50" /></label>
       </div>
       <label class="f">Teklif notu (koşullar, açıklamalar)<textarea name="not" maxlength="2000" rows="4" placeholder="Önerdiğiniz model, malzeme, ödeme planı; “arsa eğimliyse zemin betonu +40.000 TL” gibi koşullar…"></textarea></label>
-      <p class="xs muted" style="margin:0">Fiyat verdiğinizde müşteri bilgileri size açılır; bu bilgileri yalnızca bu talep için kullanmayı kabul edersiniz.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" type="submit">Fiyatı gönder</button><button class="btn btn-g" type="button" id="red">İlgilenmiyorum</button></div>
+      </details>
+      <div id="on-alan" hidden style="display:flex;flex-direction:column;gap:12px">
+        <div class="two">
+          <label class="f">Adınız soyadınız *<input type="text" name="yetkili" maxlength="80" autocomplete="name" /></label>
+          <label class="f">Cep telefonunuz *<input type="tel" name="telefon" maxlength="20" autocomplete="tel" /></label>
+        </div>
+        <label class="chk"><input type="checkbox" name="kvkk" value="1" /> <span><a href="/kvkk-aydinlatma-metni/" target="_blank">Aydınlatma metnini</a> okudum. *</span></label>
+        <div class="hp" aria-hidden="true"><label>Web<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      </div>
+      <p class="xs muted" id="tv-not" style="margin:0">Müşteri teklifinizle ilgilenince bilgileri size açılır; bu bilgileri yalnızca bu talep için kullanmayı kabul edersiniz.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" type="submit" id="gonder">Fiyatı gönder</button><button class="btn btn-g" type="button" id="red">İlgilenmiyorum</button></div>
     </form>
     <div class="ok" id="tamam" hidden style="margin-top:14px"></div>
     <div class="box mint" id="uyelik" hidden style="margin-top:14px;display:flex;flex-direction:column;gap:10px"></div>
-    <p class="small muted" style="margin-top:18px">Tüm talepleri <a href="/firma-paneli/">firma panelinden</a> de yönetebilirsiniz. Firmanız kayıtlı değilse <a href="/firma-kayit/">firma üyeliği için başvurun</a>.</p>
+    <p class="small muted" id="tv-panel" style="margin-top:18px">Tüm talepleri <a href="/firma-paneli/">firma panelinden</a> de yönetebilirsiniz. Firmanız kayıtlı değilse <a href="/firma-kayit/">firma üyeliği için başvurun</a>.</p>
   </div>
   <script>
     import { h, tl, paraAlan, paraSayi } from '../scripts/ui';
@@ -42,6 +52,16 @@ import Base from '../layouts/Base.astro';
     const $ = (id: string) => document.getElementById(id)!;
     const err = (m: string) => { $('hata').textContent = m; $('hata').hidden = false; };
     const musteriGoster = (m: any) => { $('musteri').replaceChildren(h('b', {}, 'Müşteri bilgileri'), h('p', { style: { margin: '6px 0 0' } }, `${m.ad} · `, h('a', { href: 'tel:' + m.telefon }, m.telefon), ' · ', h('a', { href: 'mailto:' + m.eposta }, m.eposta))); $('musteri').hidden = false; };
+    let on = false; let kampanya = false; let kayitLink = '/firma-kayit/';
+    // Fiyat kaydedildi: kalan tek iş firma kaydı
+    const sonAdim = (fiyat: number) => {
+      const u = $('uyelik');
+      u.replaceChildren(...[h('b', {}, `Fiyatınız kaydedildi: ${tl(fiyat)}`),
+        h('span', { class: 'small' }, 'Müşteriye iletebilmemiz için son adım kaldı: vergi numaranız ve vergi levhanızın fotoğrafı. Bilgilerinizin çoğunu sizin için doldurduk.'),
+        kampanya ? h('span', { class: 'small' }, 'İlk ay ücretsiz, kart bilgisi istemiyoruz. Komisyon yok; devam etmezseniz hiçbir şey ödemezsiniz.') : null,
+        h('a', { class: 'btn btn-p', href: kayitLink, style: { alignSelf: 'flex-start' } }, 'Kaydımı tamamla')].filter(Boolean) as Node[]);
+      u.hidden = false; ($('f') as HTMLElement).hidden = true; $('hata').hidden = true;
+    };
     async function post(yol: string, body: any) { const r = await fetch(yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.hata || 'Kaydedilemedi.'); return j; }
     (async () => {
       if (!t || !fr) return err('Bağlantı eksik. E-postadaki bağlantıyı kullanın.');
@@ -57,6 +77,15 @@ import Base from '../layouts/Base.astro';
         if (d.red) { $('tamam').replaceChildren(h('b', {}, 'Bu talep için “ilgilenmiyorum” dediniz.')); $('tamam').hidden = false; return; }
         if (d.kapali) return err('Bu talebin süresi doldu.');
         // Fiyat yalnızca üyeliği aktif (doğrulanmış) firmalar verebilir
+        if (d.onTeklifAcik) {
+          // Üye olmayan davetli firma: önce fiyatını yazar, sonra kısa kaydını tamamlar; fiyat onaydan sonra müşteriye iletilir
+          kayitLink = d.kayitLink; on = true; kampanya = !!d.kampanya;
+          $('tv-panel').hidden = true;
+          if (d.onTeklif) { sonAdim(d.onTeklif.fiyat); return; }
+          $('tv-alt').textContent = 'Fiyatınızı şimdi yazın; önce kayıt olmanız gerekmez. Müşteri bilgileri gizlidir; müşteri teklifinizle ilgilenince adı ve telefonu size açılır.';
+          $('tv-not').textContent = 'Fiyatınız hemen müşteriye gitmez. Kısa firma kaydınız onaylanınca iletilir.';
+          $('gonder').textContent = 'Fiyatımı kaydet'; $('on-alan').hidden = false; ($('tv-ek') as HTMLDetailsElement).open = false; $('f').hidden = false; return;
+        }
         if (d.uyeDurum !== 'aktif') {
           const u = $('uyelik');
           u.replaceChildren(...(d.uyeDurum === 'odeme'
@@ -87,6 +116,20 @@ import Base from '../layouts/Base.astro';
       new FormData(f).forEach((v, k) => { if (k === 'dahil') d.dahil.push(v); else d[k] = v; });
       d.kdvDahil = !!d.kdvDahil; d.fiyat = paraSayi(d.fiyat);
       if (d.fiyat < 10000) return err('Toplam fiyatı tam tutar olarak yazın (ör. 1.950.000).');
+      if (on) {
+        if (!String(d.yetkili || '').trim() || String(d.telefon || '').replace(/\D/g, '').length < 10) return err('Adınızı ve cep telefonunuzu yazın.');
+        if (!d.kvkk) return err('Aydınlatma metnini okuduğunuzu işaretleyin.');
+        d.kvkk = true; const btn = $('gonder') as HTMLButtonElement; btn.disabled = true;
+        try {
+          const j = await post('/api/on-teklif', d);
+          if (j.kayitLink) kayitLink = j.kayitLink;
+          // Kayıt formu bu bilgilerle dolu gelsin (yalnızca bu cihazda saklanır)
+          try { localStorage.setItem('pt_firma_kayit_taslak', JSON.stringify({ yetkili: d.yetkili, telefon: d.telefon, eposta: j.eposta || '' })); } catch { /* gizli mod */ }
+          sonAdim(+d.fiyat); $('uyelik').scrollIntoView({ block: 'center' });
+        } catch (x: any) { err(x.message); } finally { btn.disabled = false; }
+        return;
+      }
+      delete d.website;
       try { const j = await post('/api/teklif-ver', d); f.hidden = true; if (j.musteri && !j.musteri.gizli) musteriGoster(j.musteri); $('tamam').replaceChildren(h('b', {}, `Fiyatınız (${tl(+d.fiyat)}) kaydedildi.`), h('p', { style: { margin: '6px 0 0' } }, j.musteri ? 'Müşteriyi arayıp teklifinizi netleştirebilirsiniz.' : 'Teklifiniz müşteriye iletildi. Müşteri “İlgileniyorum” dediğinde ad ve telefon bilgisi e-postanıza gelir. Süre dolunca tüm teklifler müşteriye tek tabloda iletilecek.')); $('tamam').hidden = false; $('hata').hidden = true; }
       catch (x: any) { err(x.message); }
     });

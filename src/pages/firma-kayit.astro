@@ -13,25 +13,25 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
     <p class="muted">Sadece ilinize ve ürettiğiniz ev tipine uyan talepler gelir; fiyat verirsiniz, müşteri ilgilenince iletişim bilgileri panelinizde açılır.</p>
     <div class="box mint" id="davet-bilgi" hidden style="margin:14px 0;display:flex;gap:12px;align-items:flex-start">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17663F" stroke-width="2" aria-hidden="true" style="flex:none"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-      <span class="small"><b>Sizi bekleyen bir müşteri talebi var.</b> Kaydınızı tamamlayın; başvurunuz onaylanıp üyeliğiniz açıldığında bu talep firma panelinizdeki “Teklif bekleyenler” bölümünde fiyat vermeye açılır.</span>
+      <span class="small"><b>Sizi bekleyen bir müşteri talebi var.</b> Kaydınızı tamamlayın; başvurunuz onaylanınca yazdığınız fiyat müşteriye iletilir. Henüz fiyat yazmadıysanız panelinizden yazabilirsiniz.</span>
     </div>
-    <div class="card" id="kampanya-kutu" hidden={!SITE.kampanya.aktif} style="margin:16px 0 0;border:2px solid var(--green);display:flex;flex-direction:column;gap:10px">
+    <div class="card kf-tanitim" id="kampanya-kutu" hidden={!SITE.kampanya.aktif} style="margin:16px 0 0;border:2px solid var(--green);display:flex;flex-direction:column;gap:10px">
       <strong style="font-size:1.15rem;color:var(--green-d)">Açılış kampanyası: 1 ay ücretsiz üyelik</strong>
       <span class="small">Türkiye’de Google’da her ay <b>150 binden fazla</b> “prefabrik ev” ve “prefabrik ev fiyatları” araması yapılıyor; çelik ev, konteyner ev ve tiny house aramalarıyla bu sayı daha da büyüyor <span class="xs muted">(Semrush, Kasım 2026)</span>. Ev arayanlar burada fiyatları karşılaştırıp teklif istiyor.</span>
       <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
-        <li><b>Müşteri tüm detaylarıyla panelinizde:</b> ili, ev tipi, metrekare ve oda sayısı, bütçesi, arsa durumu ve ne zaman başlamak istediği; fiyat verdiğiniz anda adı, telefonu ve e-postası.</li>
+        <li><b>Müşteri tüm detaylarıyla panelinizde:</b> ili, ev tipi, metrekare ve oda sayısı, bütçesi, arsa durumu ve ne zaman başlamak istediği; müşteri teklifinizle ilgilenince adı, telefonu ve e-postası.</li>
         <li><b>Sadece size uyan talepler:</b> hizmet verdiğiniz iller ve ürettiğiniz ev tipleri.</li>
         <li><b>Komisyon yok:</b> satışınızdan pay almıyoruz.</li>
         <li><b>İlk 50 firmaya 1 ay ücretsiz,</b> kart bilgisi istemeden. Başvurunuz onaylanınca hemen teklif verirsiniz; sonra aylık {SITE.abonelik} TL, devam etmezseniz hiçbir şey ödemezsiniz.</li>
       </ul>
     </div>
-    <div class="card" style="margin:16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-ll);border-color:#cfe4d6">
+    <div class="card kf-tanitim" style="margin:16px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--green-ll);border-color:#cfe4d6">
       <div style="flex:1;min-width:220px"><strong style="font-size:1.05rem">{SITE.kampanya.aktif ? `Üyelik: 1 ay ücretsiz, sonra aylık ${SITE.abonelik} TL` : `Firma üyeliği: aylık ${SITE.abonelik} TL`}</strong><span class="small muted" style="display:block;margin-top:4px">{SITE.kampanya.aktif ? "Başvurunuzu inceleyip onaylarız; üyeliğiniz ödeme yapmadan açılır ve hemen teklif verirsiniz. Ücretsiz ay bitmeden size hatırlatırız; devam ederseniz ödemeyi e-postanıza gelen bağlantıdan yaparsınız. Komisyon ve taahhüt yok." : "Başvurunuzu inceleyip onaylarız, ödeme bağlantısını e-postanıza göndeririz. Ödemeyi her ay düzenli yaparsınız; komisyon ve taahhüt yok."} Reklam paketleri isteğe bağlıdır ve üyeliğe ektir: <a href="/reklam-ver/">fiyatlar</a>.</span></div>
     </div>
     <p class="small muted">Kayıt birkaç dakika sürer: firma ve yetkili bilgileri, ürettiğiniz ev tipleri ve vergi levhanızın fotoğrafı yeterli. Belgeyi telefondan çekip yükleyebilirsiniz.</p>
 
-    <div class="grid" style="margin:18px 0">
-      <div class="card"><strong>Listelenmiş</strong><span class="small muted">Fiyatlarınız bilgi amaçlı sitenizden alınır; teklif talebi gelmez. Üyelik başlatılmazsa sayfanız ay sonunda sitemizden kaldırılır.</span></div>
+    <div class="grid kf-tanitim" style="margin:18px 0">
+      <div class="card"><strong>Listelenmiş</strong><span class="small muted">Fiyatlarınız bilgi amaçlı sitenizden alınır; teklif talepleri panelinize düşmez.</span></div>
       <div class="card"><strong>Üye firma</strong><span class="small muted">{SITE.kampanya.aktif ? `İlk ay ücretsiz, sonra aylık ${SITE.abonelik} TL.` : `Aylık ${SITE.abonelik} TL.`} Vergi levhası kontrol edilir. Firma panelinden ürün, fiyat ve fotoğraflarınızı yönetir, size uygun talepleri alır, bize geri bildirim gönderirsiniz.</span></div>
       <div class="card" style="border:1.5px solid var(--green)"><strong style="color:var(--green-d)">Doğrulanmış üretici</strong><span class="small muted">Fabrika ziyareti ve tanıtım videosu, üretim belgeleri ve teslim edilmiş 3 proje kontrol edilir. Taleplerde öncelik ve rozet.</span></div>
     </div>
@@ -68,10 +68,12 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
       <p class="small muted" style="margin:-4px 0 0">PDF, PNG, JPEG ya da HEIC; dosya başına en fazla 10 MB. Belgeleriniz yalnızca doğrulama için ekibimizce görülür, sitede yayınlanmaz.</p>
       <div class="evrak" id="evrak">
         <div class="ev-s" data-tur="vergi-levhasi"><span><b>Vergi levhası *</b><small>Güncel yıla ait</small></span><label class="btn btn-g btn-s">Dosya seç<input type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,application/pdf,image/png,image/jpeg,image/heic,image/heif" hidden /></label><em></em></div>
+        <details class="kf-ist"><summary>Başka belge eklemek ister misiniz? (isteğe bağlı)</summary>
         <div class="ev-s" data-tur="faaliyet"><span><b>Faaliyet belgesi</b><small>İsteğe bağlı</small></span><label class="btn btn-g btn-s">Dosya seç<input type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,application/pdf,image/png,image/jpeg,image/heic,image/heif" hidden /></label><em></em></div>
         <div class="ev-s" data-tur="sicil-gazetesi"><span><b>Ticaret Sicil Gazetesi</b><small>İsteğe bağlı</small></span><label class="btn btn-g btn-s">Dosya seç<input type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,application/pdf,image/png,image/jpeg,image/heic,image/heif" hidden /></label><em></em></div>
         <div class="ev-s" data-tur="imza-sirkuleri"><span><b>İmza sirküleri</b><small>İsteğe bağlı</small></span><label class="btn btn-g btn-s">Dosya seç<input type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,application/pdf,image/png,image/jpeg,image/heic,image/heif" hidden /></label><em></em></div>
         <div class="ev-s" data-tur="diger"><span><b>Diğer (TSE, ISO, CE, O2 vb.)</b><small>İsteğe bağlı</small></span><label class="btn btn-g btn-s">Dosya seç<input type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,application/pdf,image/png,image/jpeg,image/heic,image/heif" hidden /></label><em></em></div>
+        </details>
       </div>
       <h2 class="kf-b">4. Ürünler ve hizmet bölgesi</h2>
       <fieldset>
@@ -90,9 +92,11 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
           <span class="xs muted" id="il-say">Henüz il seçilmedi. Talepler yalnızca seçtiğiniz illerden gelir.</span>
         </div>
       </fieldset>
+      <details class="kf-ist"><summary>Belge, referans ve not ekleyin (isteğe bağlı)</summary>
       <label class="f">Sahip olduğunuz belgeler (yazıyla)<input type="text" name="belgeler" maxlength="300" placeholder="Ör. TSE, ISO 9001, CE, O2 tip onay" /></label>
       <label class="f">Referanslarınız (isteğe bağlı)<textarea name="referanslar" maxlength="1500" placeholder="Teslim ettiğiniz en az 1–3 iş: il, yıl, ev tipi ve teyit için müşteri ya da yüklenici iletişim bilgisi"></textarea></label>
       <label class="f">Not<textarea name="not" maxlength="1000"></textarea></label>
+      </details>
       <div class="hp" aria-hidden="true"><label>Web<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
       <div class="kf-one">
         <label class="chk"><input type="checkbox" name="one" value="1" id="kf-one-ac" /> <span><b>Firmanız daha ön planda dursun mu?</b> Ana sayfadaki reklam alanlarını görün; isterseniz başvurunuza ekleyin. İsteğe bağlıdır.</span></label>
@@ -114,7 +118,7 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
         <li data-kurucu-yok>Başvurunuz onaylanınca <b>aylık {SITE.abonelik} TL</b> üyelik ödeme bağlantısı e-postanıza gelir.</li>
         <li data-kurucu-yok>Ödemeyi yaptığınızda firmanız sitede <b>“Üye firma”</b> rozetiyle görünür.</li>
         <li data-kurucu-var hidden>Açılış kampanyası kapsamında başvurunuz onaylanınca üyeliğiniz <b>1 ay ücretsiz</b> olarak hemen açılır; firmanız sitede “Üye firma” rozetiyle görünür.</li>
-        <li>Size uyan taleplere <a href="/firma-paneli/">firma panelinizden</a> fiyat verirsiniz; fiyat verdiğiniz müşterinin iletişim bilgileri size açılır.</li>
+        <li>Size uyan taleplere <a href="/firma-paneli/">firma panelinizden</a> fiyat verirsiniz; müşteri teklifinizle ilgilenince iletişim bilgileri panelinizde açılır.</li>
       </ol>
       <p class="small muted" style="margin:10px 0 0"><b>Şifre şimdi gerekmez:</b> başvurunuz onaylanınca e-postanıza “Şifremi belirle ve panele gir” bağlantısı gelir; tek tıkla şifrenizi belirleyip panele girersiniz. Bu adres bir Google hesabıysa Google ile de girebilirsiniz.</p>
     </div>
@@ -128,7 +132,7 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
       document.getElementById('kampanya-kutu')!.hidden = false;
       document.querySelectorAll<HTMLElement>('[data-kurucu-yok]').forEach((e) => (e.hidden = true));
       document.querySelectorAll<HTMLElement>('[data-kurucu-var]').forEach((e) => (e.hidden = false));
-      const d = document.querySelector('#davet-bilgi .small'); if (d) d.innerHTML = '<b>Sizi bekleyen bir müşteri talebi var.</b> Kaydınızı tamamlayın; başvurunuz onaylanınca 1 ay ücretsiz üyelikle bu talebe firma panelinizden fiyat verebilirsiniz.';
+      const d = document.querySelector('#davet-bilgi .small'); if (d) d.innerHTML = '<b>Sizi bekleyen bir müşteri talebi var.</b> Kaydınızı tamamlayın; başvurunuz onaylanınca üyeliğiniz 1 ay ücretsiz açılır (kart bilgisi istemiyoruz, sonra aylık üyelik; devam etmezseniz ödeme yok) ve yazdığınız fiyat müşteriye iletilir. Henüz fiyat yazmadıysanız panelinizden yazabilirsiniz.';
     });
   </script>
   <script is:inline>
@@ -158,7 +162,7 @@ const firmaOzet = Object.fromEntries(firms.map((f) => [f.slug, { u: f.ad, m: f.k
           finally { yukleniyor--; }
         });
       });
-      var davet = q.get('davet') || ''; if (davet) document.getElementById('davet-bilgi').hidden = false;
+      var davet = q.get('davet') || ''; if (davet) { document.getElementById('davet-bilgi').hidden = false; document.body.classList.add('kf-davetli'); }
       // Listedeki firmayı seçince bilinen bilgiler boş alanlara dolar
       var OZ = {}; try { OZ = JSON.parse(document.getElementById('firma-ozet').textContent || '{}'); } catch (e) {}
       function doldur(slug, zorla) {

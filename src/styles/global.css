@@ -645,6 +645,9 @@ body:has(.app) .by-dis { display: none; }
 .ev-s span { display: flex; flex-direction: column; } .ev-s small { color: var(--ink-2); font-size: .8rem; }
 .ev-s em { grid-column: 1 / -1; font-style: normal; font-size: .85rem; color: var(--ink-2); }
 .ev-s em:empty { display: none; }
+.kf-davetli .kf-tanitim { display: none !important; }
+.kf-ist > summary { cursor: pointer; font-weight: 700; color: var(--green-d); font-size: .92rem; padding: 6px 0; }
+.kf-ist[open] { display: grid; gap: 10px; }
 .ev-s.ok { border-style: solid; border-color: #9fd0b1; background: #f1f9f4; } .ev-s.ok em { color: #17663f; font-weight: 700; }
 .ev-s.hata { border-color: #e2a3a3; background: #fdf2f2; } .ev-s.hata em { color: #8a1c1c; font-weight: 700; }
 .ev-s label.btn { cursor: pointer; }
