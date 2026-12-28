@@ -91,15 +91,30 @@ def kontrol():
     except Hata as e:
         sys.exit(f'ANAHTAR_HATALI: {e}')
     veo = [m for m in modeller if m.startswith('veo')]
+    print(f'Anahtarın gördüğü {len(modeller)} model:', ', '.join(modeller))
     print('Veo modelleri:', ', '.join(veo) or 'yok')
     if not veo:
         sys.exit('VEO_YOK: anahtar çalışıyor ama Veo modeli görünmüyor (faturalandırma açık mı?).')
     print('ANAHTAR_OK')
 
 
+def deneme(prompt):
+    """Tek deneme klibi üretir (render-cikti/deneme-<zaman>.mp4); hata metnini olduğu gibi yazar."""
+    CIKTI.mkdir(exist_ok=True)
+    try:
+        mp4, model = uret(prompt, 8)
+    except Hata as e:
+        sys.exit(f'DENEME_HATA: {e}')
+    ad = 'deneme-' + time.strftime('%Y%m%d-%H%M') + '.mp4'
+    (CIKTI / ad).write_bytes(mp4)
+    print('DENEME_OK', ad, len(mp4), 'bayt', model, SURUM + ad)
+
+
 def main():
     if '--kontrol' in sys.argv:
         return kontrol()
+    if '--deneme' in sys.argv:
+        return deneme(sys.argv[sys.argv.index('--deneme') + 1])
     CIKTI.mkdir(exist_ok=True)
     bugun = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime('%Y-%m-%d')
     uretilen = hatali = 0

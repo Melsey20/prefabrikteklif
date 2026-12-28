@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths: ['scripts/instagram/icerik/**']
   workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Deneme klibi için sahne tarifi (boşsa yalnız anahtar kontrolü)'
+        type: string
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -25,7 +30,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Anahtar kontrolü (elle çalıştırınca)
         if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: python3 -u scripts/instagram/render.py --kontrol
+      - name: Deneme klibi
+        if: ${{ inputs.deneme != '' && inputs.deneme != null }}
+        env:
+          DENEME: ${{ inputs.deneme }}
+        run: |
+          python3 -u scripts/instagram/render.py --deneme "$DENEME"
+          gh release view render-klipleri >/dev/null 2>&1 || gh release create render-klipleri --title "Render klipleri" --notes "Instagram Reels için Veo render klipleri (otomatik)."
+          gh release upload render-klipleri render-cikti/*.mp4 --clobber
       - name: Bekleyen render var mı?
         id: var
         run: |
