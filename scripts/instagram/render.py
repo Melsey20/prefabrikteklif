@@ -87,7 +87,11 @@ def kontrol():
     if not KEY:
         sys.exit('ANAHTAR_YOK: GEMINI_API_KEY sırrı tanımlı değil.')
     try:
-        modeller = [m['name'].split('/')[-1] for m in istek(f'{API}models?pageSize=1000').get('models', [])]
+        ham = istek(f'{API}models?pageSize=1000').get('models', [])
+        modeller = [m['name'].split('/')[-1] for m in ham]
+        for m in ham:
+            if any(k in m['name'] for k in ('veo', 'omni', 'video')):
+                print('  ', m['name'], m.get('supportedGenerationMethods'), (m.get('description') or '')[:160])
     except Hata as e:
         sys.exit(f'ANAHTAR_HATALI: {e}')
     veo = [m for m in modeller if m.startswith('veo')]
