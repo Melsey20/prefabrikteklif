@@ -82,7 +82,24 @@ def uret(prompt, sure):
     raise Hata(son_hata or 'model bulunamadı')
 
 
+def kontrol():
+    """Anahtar tanımlı mı, Veo modelleri bu anahtarla görünüyor mu? (ücretsiz çağrı, video üretmez)"""
+    if not KEY:
+        sys.exit('ANAHTAR_YOK: GEMINI_API_KEY sırrı tanımlı değil.')
+    try:
+        modeller = [m['name'].split('/')[-1] for m in istek(f'{API}models?pageSize=1000').get('models', [])]
+    except Hata as e:
+        sys.exit(f'ANAHTAR_HATALI: {e}')
+    veo = [m for m in modeller if m.startswith('veo')]
+    print('Veo modelleri:', ', '.join(veo) or 'yok')
+    if not veo:
+        sys.exit('VEO_YOK: anahtar çalışıyor ama Veo modeli görünmüyor (faturalandırma açık mı?).')
+    print('ANAHTAR_OK')
+
+
 def main():
+    if '--kontrol' in sys.argv:
+        return kontrol()
     CIKTI.mkdir(exist_ok=True)
     bugun = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime('%Y-%m-%d')
     uretilen = hatali = 0
