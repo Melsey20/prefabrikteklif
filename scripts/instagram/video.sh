@@ -8,6 +8,7 @@
 # JSON'daki Reels öğesi:
 #   "video": {
 #     "klipler": [ {"kaynak": "drive:<dosya id>" | "https://…", "bas": 0, "bit": 6.5}, … ],
+#       (kaynak .png/.jpg/.webp ise durağan görsel: "hareket" ile kamera hareketli klip olur; süre = bit - bas)
 #     "ses": "orijinal"        → videodaki konuşma kullanılır (kamera karşısında anlatım)
 #          | "seslendirme"     → ses_url'deki ElevenLabs seslendirmesi, videonun kendi sesi %12'de altta kalır
 #   },
@@ -24,8 +25,27 @@ py() { python3 -c "$@"; }
 N=$(py "import json,sys;print(len(json.load(open(sys.argv[1]))['reels'][int(sys.argv[2])-1]['video']['klipler']))" "$J" "$K")
 : > "$W/liste.txt"
 for i in $(seq 0 $((N-1))); do
-  read -r SRC BAS BIT < <(py "import json,sys;c=json.load(open(sys.argv[1]))['reels'][int(sys.argv[2])-1]['video']['klipler'][int(sys.argv[3])];print(c['kaynak'],c.get('bas',0),c.get('bit',''))" "$J" "$K" "$i")
+  read -r SRC BAS BIT HAREKET < <(py "import json,sys;c=json.load(open(sys.argv[1]))['reels'][int(sys.argv[2])-1]['video']['klipler'][int(sys.argv[3])];print(c['kaynak'],c.get('bas',0),c.get('bit',''),c.get('hareket','-'))" "$J" "$K" "$i")
   HAM="$W/ham$i"
+  # Durağan görsel (yapay zekâ görseli, render karesi): kamera hareketiyle (Ken Burns) klibe çevrilir.
+  # "hareket": yakinlas | uzaklas | sola | saga | yukari | asagi ; süre = bit - bas (varsayılan 4 sn)
+  UZ="${SRC%%\?*}"; UZ="${UZ##*.}"; UZ="${UZ,,}"
+  if [[ "$UZ" =~ ^(png|jpg|jpeg|webp)$ ]]; then
+    curl -sfL -o "$HAM.$UZ" "$SRC"
+    D=$(py "print(float('${BIT:-0}' or 0)-float('$BAS') if '$BIT' else 4.0)"); F=$(py "print(max(30,int(round(float('$D')*30))))")
+    case "$HAREKET" in
+      uzaklas) Z="1.16-0.16*on/$F"; X="iw/2-(iw/zoom/2)"; Y="ih/2-(ih/zoom/2)";;
+      sola)    Z="1.14"; X="(iw-iw/zoom)*(1-on/$F)"; Y="ih/2-(ih/zoom/2)";;
+      saga)    Z="1.14"; X="(iw-iw/zoom)*on/$F"; Y="ih/2-(ih/zoom/2)";;
+      yukari)  Z="1.14"; X="iw/2-(iw/zoom/2)"; Y="(ih-ih/zoom)*(1-on/$F)";;
+      asagi)   Z="1.14"; X="iw/2-(iw/zoom/2)"; Y="(ih-ih/zoom)*on/$F";;
+      *)       Z="1+0.16*on/$F"; X="iw/2-(iw/zoom/2)"; Y="ih/2-(ih/zoom/2)";;
+    esac
+    ffmpeg -y -loglevel error -loop 1 -i "$HAM.$UZ" -f lavfi -i anullsrc=r=44100:cl=stereo -filter_complex \
+      "[0:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='$Z':x='$X':y='$Y':d=$F:s=1080x1920:fps=30,setsar=1,format=yuv420p[v]" \
+      -map "[v]" -map 1:a -frames:v "$F" -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 160k -shortest "$W/klip/$i.mp4"
+    echo "file '$W/klip/$i.mp4'" >> "$W/liste.txt"; continue
+  fi
   if [[ "$SRC" == drive:* ]]; then
     python3 -m gdown --version >/dev/null 2>&1 || pip install -q gdown >/dev/null 2>&1 || pip install -q --break-system-packages gdown >/dev/null
     python3 -m gdown -q --id "${SRC#drive:}" -O "$HAM"
