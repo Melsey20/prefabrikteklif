@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 27.12.2026 14:48
+# Instagram istatistik raporu — 28.12.2026 17:11
 
-Hesap: @prefabrik.teklif · takipçi **3.484** · gönderi 237 · son 30 günün 70 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **3.544** · gönderi 238 · son 30 günün 69 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,6 +9,7 @@ Hesap: @prefabrik.teklif · takipçi **3.484** · gönderi 237 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 27.12 19:00 | Karusel | ev arayan | [500 bin TL'ye hangi ev alınır?](https://www.instagram.com/p/DhdTqCqDTTg/) | — | — | — | — | — | 0 | 0 | — | — |
 | 26.12 19:00 | Karusel | firma | [Prefabrik ev satıyor musunuz?](https://www.instagram.com/p/Dhau2rRjGBS/) | — | — | — | — | — | 0 | 0 | — | — |
 | 25.12 19:00 | Karusel | ev arayan | [Tiny house'u B ehliyetle çekebilir misiniz?](https://www.instagram.com/p/DhYKEOwGlaN/) | — | — | — | — | — | 0 | 0 | — | — |
 | 24.12 19:51 | Karusel | ? | [Aynı 30 m² ev: 268 bin mi, 1,16 milyon mu? Konteyner ev, tin](https://www.instagram.com/p/DhVrD1bJGJt/) | — | — | — | — | — | 2 | 0 | — | — |
@@ -77,8 +78,6 @@ Hesap: @prefabrik.teklif · takipçi **3.484** · gönderi 237 · son 30 günün
 | 29.11 10:00 | Karusel | ev arayan | [Konteyner ev kaça çıkar?](https://www.instagram.com/p/DgUPmPDlugx/) | — | — | — | — | — | 4 | 0 | — | — |
 | 28.11 19:20 | Reels | ev arayan | [Prefabrik ev fiyatına temel dahil mi?](https://www.instagram.com/reel/DgSq3P3xdsR/) | — | — | — | — | — | 6 | 0 | — | — |
 | 28.11 19:00 | Tekli | firma | [Prefabrik ev mi üretiyorsunuz? İlk ay bizden.](https://www.instagram.com/p/DgSokNeFSyz/) | — | — | — | — | — | 1 | 0 | — | — |
-| 28.11 10:00 | Karusel | ev arayan | [Bungalov mu, tiny house mu?](https://www.instagram.com/p/DgRqzRVjWUV/) | — | — | — | — | — | 1 | 0 | — | — |
-| 27.11 19:00 | Karusel | ev arayan | [100 m² ev kaça çıkar? Tipe göre 3 kat fark.](https://www.instagram.com/p/DgQDznHjD0o/) | — | — | — | — | — | 1 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
