@@ -25,7 +25,10 @@ API = 'https://generativelanguage.googleapis.com/v1beta/'
 KEY = os.environ.get('GEMINI_API_KEY', '').strip()
 MODELLER = [m for m in [os.environ.get('VEO_MODEL', '').strip(),
                         'veo-3.1-fast-generate-preview', 'veo-3.1-generate-preview',
-                        'veo-3.0-fast-generate-001', 'veo-3.0-generate-001'] if m]
+                        'veo-3.1-fast-generate-001', 'veo-3.1-generate-001',
+                        'veo-4.0-fast-generate-preview', 'veo-4.0-generate-preview',
+                        'veo-4.0-fast-generate-001', 'veo-4.0-generate-001',
+                        'veo-3.0-fast-generate-001', 'veo-3.0-generate-001', 'veo-2.0-generate-001'] if m]
 EK = (' Vertical 9:16 video, photorealistic, natural light, smooth steady camera. '
       'No text, no captions, no logos, no watermarks. Ambient sound only, no dialogue, no music.')
 
@@ -60,6 +63,7 @@ def uret(prompt, sure):
             except Hata as e:
                 son_hata = f'{model}: {e}'
                 if 'HTTP 404' in str(e):
+                    print('yok:', model)
                     break            # model yok → sıradaki model
                 if 'HTTP 400' in str(e):
                     continue         # parametre desteklenmiyor → sadeleştir
@@ -87,7 +91,17 @@ def kontrol():
     if not KEY:
         sys.exit('ANAHTAR_YOK: GEMINI_API_KEY sırrı tanımlı değil.')
     try:
-        ham = istek(f'{API}models?pageSize=1000').get('models', [])
+        ham, tok = [], ''
+        for _ in range(20):  # sayfalı liste: nextPageToken bitene kadar
+            cev = istek(f'{API}models?pageSize=1000' + (f'&pageToken={tok}' if tok else ''))
+            ham += cev.get('models', []); tok = cev.get('nextPageToken', '')
+            if not tok: break
+        for v in ('v1beta', 'v1alpha', 'v1'):
+            try:
+                ek = istek(f'https://generativelanguage.googleapis.com/{v}/models?pageSize=1000').get('models', [])
+                print(f'{v}: {len(ek)} model; veo: {[m["name"] for m in ek if "veo" in m["name"]]}')
+            except Hata as e:
+                print(f'{v}: {e}')
         modeller = [m['name'].split('/')[-1] for m in ham]
         for m in ham:
             if any(k in m['name'] for k in ('veo', 'omni', 'video')):
