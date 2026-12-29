@@ -1,0 +1,107 @@
+{
+  "tarih": "2026-12-29",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "Prefabrik ev kışın soğuk olur mu? 602 modelden yalnızca 8'i yalıtımı yazıyor: prefabrik ev yalıtımı kopya kâğıdı 👇\n\n23 Kasım 2026 itibarıyla listemizdeki 602 fiyatlı modelin yalnızca 8'inin fiyat açıklamasında taş yünü, poliüretan, mantolama ya da ısı yalıtımı açıkça geçiyor. Kışın üşüten çoğu zaman yapı türü değil; iklime göre seçilmemiş ya da kesintili yalıtım.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır, ihtiyacınızı yazdığınızda firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Evinizi hangi ile kuracaksınız?\n📌 Kaydedin, teklif alırken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevfiyatları #ısıyalıtımı #çelikev #konteynerev",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: 602 modelden yalnızca 8'i yalıtımı yazıyor; 23 Kasım 2026 itibarıyla listemizdeki fiyatlı modellerin açıklamaları. İkinci kart: ısı en çok nereden kaçar: çatı, taban, panel ve pencere birleşimleri, iklime göre seçilmemiş yalıtım. Üçüncü kart: yalıtım malzemeleri: taş yünü yanmaz ve ses yalıtımı iyi, cam yünü hafif ve ekonomik, EPS düşük maliyetli ama yanıcılık sınıfı düşük, XPS su emmez ve tabanda kullanılır, poliüretan panel ince duvarda yüksek yalıtım sağlar. Dördüncü kart: teklifte yazılı sorulacaklar: duvar, çatı ve tabanda kaç mm yalıtım, ile göre ısı yalıtım hesabı, cam yapısı, taban yalıtımı ve mantolama fiyata dahil mi, yoğuşmada garanti kapsamı; TS 825 standardı 1 Nisan 2025'ten beri zorunlu. Son kart: Evinizi hangi ile kuracaksınız? Temsilî ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "Kış kopya kâğıdı",
+          "h": "602 modelden yalnızca 8'i<br><em>yalıtımı yazıyor</em>",
+          "boy": 84,
+          "p": "23 Kasım 2026 itibarıyla listemizdeki fiyatlı modellerin açıklamaları. Teklif almadan kaydırın.",
+          "img": "prefabrik-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "Isı en çok <em>nereden kaçar?</em>",
+          "boy": 84,
+          "p": "Kışın üşüten çoğu zaman yapı türü değil, zayıf ya da kesintili yalıtım.",
+          "maddeler": [
+            [
+              "Çatı",
+              "Isınan hava yükselir, en çok kayıp burada"
+            ],
+            [
+              "Taban",
+              "Ayaklı evde altı rüzgâra açık"
+            ],
+            [
+              "Birleşimler",
+              "Panel ekleri, köşeler, pencere çevresi"
+            ],
+            [
+              "Yanlış kalınlık",
+              "Ege'ye yeten panel Erzurum'a yetmez"
+            ]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Hangi malzeme <em>ne işe yarar?</em>",
+          "boy": 78,
+          "p": "Malzeme adı yetmez; kalınlık ve işçilik en az onun kadar önemli.",
+          "maddeler": [
+            [
+              "Taş yünü",
+              "Yanmaz, ses yalıtımı iyi"
+            ],
+            [
+              "Cam yünü",
+              "Hafif, ekonomik; çatı arası"
+            ],
+            [
+              "EPS",
+              "Ucuz ve hafif; yanıcılık sınıfı düşük"
+            ],
+            [
+              "XPS",
+              "Su emmez; taban ve zemin"
+            ],
+            [
+              "Poliüretan panel",
+              "İnce duvarda yüksek yalıtım"
+            ]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Teklifte <em>yazılı sorun</em>",
+          "boy": 84,
+          "p": "TS 825 yalıtım standardı 1 Nisan 2025'ten beri zorunlu; müstakil konutlar da kapsamda.",
+          "maddeler": [
+            "Kaç mm yalıtım var?",
+            "İlinizin iklimine göre hesap",
+            "Cam: çift mi, üç mü?",
+            "Taban yalıtımı dahil mi?",
+            "Mantolama dahil mi?",
+            "Yoğuşmada garanti kapsamı"
+          ],
+          "img": "ahsap-b-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "Evinizi hangi ile<br><em>kuracaksınız?</em>",
+          "boy": 80,
+          "p": "İlinizi ve beklediğiniz yalıtımı yazın; teklifler 72 saatte gelsin.",
+          "img": "bungalov-b-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
