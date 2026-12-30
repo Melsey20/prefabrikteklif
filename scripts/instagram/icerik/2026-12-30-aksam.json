@@ -9,7 +9,7 @@
   "reels": [
     {
       "sure": 17.0,
-      "seslendirme": "Prefabrik ev ruhsatsız kurulur mu? Elif ile Murat öyle sanıyordu. Oysa zemine sabitlenen ev yapı sayılır, kural olarak ruhsat ister. İlk adım: belediyeden arsanın imar durumu belgesi. Arsanızın imar durumu belli mi? Yoruma yazın, bağlantı profilde.",
+      "seslendirme": "Prefabrik ev ruhsatsız kurulur mu? Elif ile Murat öyle sandı. Zemine sabitlenen ev yapı sayılır, kural olarak ruhsat ister. İlk adım: imar durumu belgesi. Sizinki belli mi? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
         {
           "t": 0,
@@ -56,13 +56,7 @@
           }
         ]
       },
-      "aciklama": "Prefabrik ev ruhsatsız kurulur mu? Prefabrik ev ruhsatı nasıl alınır, ilk adım ne? 👇\nElif ile Murat ev arıyor · Bölüm 1\n\nElif ile Murat'ın arsası var, prefabrik evi birkaç günde kurup taşınmak istiyorlar. Ama zemine sabitlenen prefabrik ev hukuken yapı sayılır; kural olarak yapı ruhsatı gerekir. İlk adım, belediyeden arsanın imar durumu belgesini almak: kaç m² ev yapılabileceğini bu belge gösterir. Evi bundan sonra seçin. Belgeler belediyeden belediyeye değişebilir; imar müdürlüğünden teyit edin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Arsanızın imar durumu belli mi?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevruhsatı #imardurumu #prefabrikevfiyatları",
-      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-30-aksam-1.mp3",
-      "ses": {
-        "kaynak": "elevenlabs",
-        "model": "eleven_multilingual_v2",
-        "voice_id": "IuRRIAcbQK5AQk1XevPj"
-      }
+      "aciklama": "Prefabrik ev ruhsatsız kurulur mu? Prefabrik ev ruhsatı nasıl alınır, ilk adım ne? 👇\nElif ile Murat ev arıyor · Bölüm 1\n\nElif ile Murat'ın arsası var, prefabrik evi birkaç günde kurup taşınmak istiyorlar. Ama zemine sabitlenen prefabrik ev hukuken yapı sayılır; kural olarak yapı ruhsatı gerekir. İlk adım, belediyeden arsanın imar durumu belgesini almak: kaç m² ev yapılabileceğini bu belge gösterir. Evi bundan sonra seçin. Belgeler belediyeden belediyeye değişebilir; imar müdürlüğünden teyit edin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Arsanızın imar durumu belli mi?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevruhsatı #imardurumu #prefabrikevfiyatları"
     }
   ]
 }
