@@ -14,20 +14,20 @@
         {
           "t": 0,
           "tur": "video",
-          "h": "Prefabrik ev<br><em>ruhsatsız kurulur mu?</em>"
+          "h": "Prefabrik ev<br><em>ruhsatsız<br>kurulur mu?</em>"
         },
         {
           "t": 4.0,
           "tur": "video",
-          "h": "Zemine sabitlenen ev<br><em>ruhsat ister</em>"
+          "h": "Zemine sabitlenen<br>ev <em>ruhsat ister</em>"
         },
         {
-          "t": 7.75,
+          "t": 7.7,
           "tur": "video",
           "h": "İlk adım:<br><em>imar durumu belgesi</em>"
         },
         {
-          "t": 10.8,
+          "t": 10.7,
           "tur": "son",
           "h": "Arsanızın imar durumu<br><em>belli mi?</em>"
         }
@@ -45,7 +45,7 @@
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055415_6b832858-87a5-43ed-8eae-14b83b37b4f2.png",
             "bas": 0,
-            "bit": 3.75,
+            "bit": 3.7,
             "hareket": "yukari"
           },
           {
