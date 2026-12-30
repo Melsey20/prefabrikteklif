@@ -4,11 +4,11 @@
   "saat": "19:00",
   "seri": "elif-murat",
   "bolum": 1,
-  "not": "Çarşamba: İNSANLI MİNİ HİKÂYE, Elif ile Murat · Bölüm 1 (ev arayan). Konu: performansın en iyilerinden ruhsat (02.12 'Prefabrik eve ruhsat gerekir mi?' 890 erişim; 09.11 tekerlekli tiny house ruhsat 1400) yeni açıyla: dizinin ilk adımı, arsa ve ruhsat. Bilgiler yalnızca src/content/rehber/prefabrik-ev-ruhsati-nasil-alinir.md'den. Görüntü: ücretsiz yol (Higgsfield Soul v2 görselleri + video.sh Ken Burns); Veo kullanılmadı (28 Aralık deneme klibinde anahtarda Veo modeli yok).",
+  "not": "Çarşamba: İNSANLI MİNİ HİKÂYE, Elif ile Murat · Bölüm 1 (ev arayan). Konu: performansın en iyilerinden ruhsat (02.12 'Prefabrik eve ruhsat gerekir mi?' 890 erişim; 09.11 tekerlekli tiny house ruhsat 1400) yeni açıyla: dizinin ilk adımı, arsa ve ruhsat. Bilgiler yalnızca src/content/rehber/prefabrik-ev-ruhsati-nasil-alinir.md'den. Görüntü: ücretsiz yol (Higgsfield Soul v2 görselleri + video.sh Ken Burns); Seslendirme ilk denemede 20,6 sn çıktı, metin 31 kelimeye kısaltılıp yeniden üretildi (14,4 sn). Veo kullanılmadı (28 Aralık deneme klibinde anahtarda Veo modeli yok).",
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 17.0,
+      "sure": 14.8,
       "seslendirme": "Prefabrik ev ruhsatsız kurulur mu? Elif ile Murat öyle sandı. Zemine sabitlenen ev yapı sayılır, kural olarak ruhsat ister. İlk adım: imar durumu belgesi. Sizinki belli mi? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
         {
@@ -17,17 +17,17 @@
           "h": "Prefabrik ev<br><em>ruhsatsız kurulur mu?</em>"
         },
         {
-          "t": 4.2,
+          "t": 4.0,
           "tur": "video",
           "h": "Zemine sabitlenen ev<br><em>ruhsat ister</em>"
         },
         {
-          "t": 8.6,
+          "t": 7.75,
           "tur": "video",
           "h": "İlk adım:<br><em>imar durumu belgesi</em>"
         },
         {
-          "t": 12.4,
+          "t": 10.8,
           "tur": "son",
           "h": "Arsanızın imar durumu<br><em>belli mi?</em>"
         }
@@ -39,19 +39,19 @@
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055354_37b2abfa-f04e-442d-8dc5-ebe55c023676.png",
             "bas": 0,
-            "bit": 4.2,
+            "bit": 4.0,
             "hareket": "yakinlas"
           },
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055415_6b832858-87a5-43ed-8eae-14b83b37b4f2.png",
             "bas": 0,
-            "bit": 4.4,
+            "bit": 3.75,
             "hareket": "yukari"
           },
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055510_df4dc17d-6c85-4947-b38e-c0c314512d5f.png",
             "bas": 0,
-            "bit": 3.8,
+            "bit": 3.6,
             "hareket": "saga"
           }
         ]
@@ -62,6 +62,14 @@
         "kaynak": "elevenlabs",
         "model": "eleven_multilingual_v2",
         "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      },
+      "altyazi_duzelt": {
+        "...prefabrik": "Prefabrik",
+        "mu,": "mu?",
+        "öylesandı.": "öyle sandı.",
+        "yapısayıdır,": "yapı sayılır,",
+        "İmar": "imar",
+        "Durumu": "durumu"
       }
     }
   ]
