@@ -8,6 +8,7 @@
 # JSON'daki Reels öğesi:
 #   "video": {
 #     "klipler": [ {"kaynak": "drive:<dosya id>" | "https://…", "bas": 0, "bit": 6.5}, … ],
+#       (kaynak bir görselse — png/jpg/webp — bit-bas süreli, "hareket"li Ken Burns klibine çevrilir)
 #     "ses": "orijinal"        → videodaki konuşma kullanılır (kamera karşısında anlatım)
 #          | "seslendirme"     → ses_url'deki ElevenLabs seslendirmesi, videonun kendi sesi %12'de altta kalır
 #   },
@@ -33,6 +34,28 @@ for i in $(seq 0 $((N-1))); do
     curl -sfL -o "$HAM" "$SRC"
   fi
   SURE_ARG=(); [ -n "$BIT" ] && SURE_ARG=(-t "$(py "print(float('$BIT')-float('$BAS'))")")
+  # Durağan görsel (png/jpg/webp; Higgsfield Soul vb.) → kamera hareketli (Ken Burns) klip.
+  # "hareket": yakinlas | uzaklas | sola | saga | yukari | asagi (yoksa yakinlas)
+  BICIM=$(ffprobe -v error -show_entries format=format_name -of csv=p=0 "$HAM" 2>/dev/null || true)
+  if [[ "$BICIM" == *_pipe* || "$BICIM" == image2* || "$BICIM" == png* || "$BICIM" == webp* ]]; then
+    HAR=$(py "import json,sys;c=json.load(open(sys.argv[1]))['reels'][int(sys.argv[2])-1]['video']['klipler'][int(sys.argv[3])];print(c.get('hareket','yakinlas'))" "$J" "$K" "$i")
+    D=$(py "b='$BIT';print(round(float(b)-float('$BAS'),3) if b else 4)")
+    FR=$(py "print(max(2,round($D*30)))")
+    Z='1.12'; X='iw/2-(iw/zoom/2)'; Y='ih/2-(ih/zoom/2)'
+    case "$HAR" in
+      yakinlas) Z="1+0.12*on/($FR-1)";;
+      uzaklas)  Z="1.12-0.12*on/($FR-1)";;
+      sola)     X="(iw-iw/zoom)*(1-on/($FR-1))";;
+      saga)     X="(iw-iw/zoom)*on/($FR-1)";;
+      yukari)   Y="(ih-ih/zoom)*(1-on/($FR-1))";;
+      asagi)    Y="(ih-ih/zoom)*on/($FR-1)";;
+    esac
+    ffmpeg -y -loglevel error -i "$HAM" -f lavfi -i anullsrc=r=44100:cl=stereo -filter_complex \
+      "[0:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,setsar=1,zoompan=z='$Z':x='$X':y='$Y':d=$FR:s=1080x1920:fps=30,format=yuv420p[v]" \
+      -map "[v]" -map 1:a -frames:v "$FR" -t "$D" -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 160k "$W/klip/$i.mp4"
+    echo "file '$W/klip/$i.mp4'" >> "$W/liste.txt"
+    continue
+  fi
   ffmpeg -y -loglevel error -ss "$BAS" "${SURE_ARG[@]}" -i "$HAM" -f lavfi -i anullsrc=r=44100:cl=stereo \
     -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p[v];[0:a]aresample=44100,aformat=channel_layouts=stereo[a0];[a0][1:a]amix=inputs=2:duration=first:normalize=0[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 160k -shortest "$W/klip/$i.mp4" 2>/dev/null \
