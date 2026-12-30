@@ -11,21 +11,58 @@
       "sure": 17.0,
       "seslendirme": "Prefabrik ev ruhsatsız kurulur mu? Elif ile Murat öyle sanıyordu. Oysa zemine sabitlenen ev yapı sayılır, kural olarak ruhsat ister. İlk adım: belediyeden arsanın imar durumu belgesi. Arsanızın imar durumu belli mi? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
-        {"t": 0, "tur": "video", "h": "Prefabrik ev<br><em>ruhsatsız kurulur mu?</em>"},
-        {"t": 4.2, "tur": "video", "h": "Zemine sabitlenen ev<br><em>ruhsat ister</em>"},
-        {"t": 8.6, "tur": "video", "h": "İlk adım:<br><em>imar durumu belgesi</em>"},
-        {"t": 12.4, "tur": "son", "h": "Arsanızın imar durumu<br><em>belli mi?</em>"}
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Prefabrik ev<br><em>ruhsatsız kurulur mu?</em>"
+        },
+        {
+          "t": 4.2,
+          "tur": "video",
+          "h": "Zemine sabitlenen ev<br><em>ruhsat ister</em>"
+        },
+        {
+          "t": 8.6,
+          "tur": "video",
+          "h": "İlk adım:<br><em>imar durumu belgesi</em>"
+        },
+        {
+          "t": 12.4,
+          "tur": "son",
+          "h": "Arsanızın imar durumu<br><em>belli mi?</em>"
+        }
       ],
       "altyazi": "otomatik",
       "video": {
         "ses": "seslendirme",
         "klipler": [
-          {"kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055354_37b2abfa-f04e-442d-8dc5-ebe55c023676.png", "bas": 0, "bit": 4.2, "hareket": "yakinlas"},
-          {"kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055415_6b832858-87a5-43ed-8eae-14b83b37b4f2.png", "bas": 0, "bit": 4.4, "hareket": "yukari"},
-          {"kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055510_df4dc17d-6c85-4947-b38e-c0c314512d5f.png", "bas": 0, "bit": 3.8, "hareket": "saga"}
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055354_37b2abfa-f04e-442d-8dc5-ebe55c023676.png",
+            "bas": 0,
+            "bit": 4.2,
+            "hareket": "yakinlas"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055415_6b832858-87a5-43ed-8eae-14b83b37b4f2.png",
+            "bas": 0,
+            "bit": 4.4,
+            "hareket": "yukari"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261230_055510_df4dc17d-6c85-4947-b38e-c0c314512d5f.png",
+            "bas": 0,
+            "bit": 3.8,
+            "hareket": "saga"
+          }
         ]
       },
-      "aciklama": "Prefabrik ev ruhsatsız kurulur mu? Prefabrik ev ruhsatı nasıl alınır, ilk adım ne? 👇\nElif ile Murat ev arıyor · Bölüm 1\n\nElif ile Murat'ın arsası var, prefabrik evi birkaç günde kurup taşınmak istiyorlar. Ama zemine sabitlenen prefabrik ev hukuken yapı sayılır; kural olarak yapı ruhsatı gerekir. İlk adım, belediyeden arsanın imar durumu belgesini almak: kaç m² ev yapılabileceğini bu belge gösterir. Evi bundan sonra seçin. Belgeler belediyeden belediyeye değişebilir; imar müdürlüğünden teyit edin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Arsanızın imar durumu belli mi?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevruhsatı #imardurumu #prefabrikevfiyatları"
+      "aciklama": "Prefabrik ev ruhsatsız kurulur mu? Prefabrik ev ruhsatı nasıl alınır, ilk adım ne? 👇\nElif ile Murat ev arıyor · Bölüm 1\n\nElif ile Murat'ın arsası var, prefabrik evi birkaç günde kurup taşınmak istiyorlar. Ama zemine sabitlenen prefabrik ev hukuken yapı sayılır; kural olarak yapı ruhsatı gerekir. İlk adım, belediyeden arsanın imar durumu belgesini almak: kaç m² ev yapılabileceğini bu belge gösterir. Evi bundan sonra seçin. Belgeler belediyeden belediyeye değişebilir; imar müdürlüğünden teyit edin.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Arsanızın imar durumu belli mi?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #prefabrikevruhsatı #imardurumu #prefabrikevfiyatları",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-30-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
