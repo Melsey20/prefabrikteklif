@@ -6,7 +6,7 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 15.0,
+      "sure": 14.6,
       "seslendirme": "Yüz metrekare çelik ev kaça çıkar? Tahmin edin. Çelik evin metrekaresi ortanca on yedi bin yedi yüz lira. Kaba hesap yaklaşık bir milyon yedi yüz yetmiş bin. Tahmininiz tuttu mu? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
         {
@@ -15,17 +15,17 @@
           "h": "100 m² çelik ev<br><em>kaça çıkar?</em>"
         },
         {
-          "t": 3.5,
+          "t": 3.4,
           "tur": "video",
           "h": "Çelik evin m²'si<br><em>≈17.700 TL</em>"
         },
         {
-          "t": 7.5,
+          "t": 7.15,
           "tur": "video",
           "h": "Kaba hesap:<br><em>≈1,77 milyon TL</em>"
         },
         {
-          "t": 11.5,
+          "t": 10.58,
           "tur": "son",
           "h": "Tahmininiz<br><em>tuttu mu?</em>"
         }
@@ -37,8 +37,20 @@
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261231_055303_b647cea2-062e-4011-a13f-965f071204e3.png",
             "bas": 0,
-            "bit": 3.5,
+            "bit": 3.4,
             "hareket": "yakinlas"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261231_055321_242d307f-c5e9-4445-8aaf-2a901e033e1c.png",
+            "bas": 0,
+            "bit": 3.75,
+            "hareket": "sola"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261231_055409_e89a2bbb-1419-4559-854b-3014d24d7838.png",
+            "bas": 0,
+            "bit": 3.43,
+            "hareket": "uzaklas"
           }
         ]
       },
@@ -48,6 +60,10 @@
         "kaynak": "elevenlabs",
         "model": "eleven_multilingual_v2",
         "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      },
+      "altyazi_duzelt": {
+        "evkaça": "ev kaça",
+        "çıkar.": "çıkar?"
       }
     }
   ]
