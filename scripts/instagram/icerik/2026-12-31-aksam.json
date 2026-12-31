@@ -9,19 +9,46 @@
       "sure": 15.0,
       "seslendirme": "Yüz metrekare çelik ev kaça çıkar? Tahmin edin. Çelik evin metrekaresi ortanca on yedi bin yedi yüz lira. Kaba hesap yaklaşık bir milyon yedi yüz yetmiş bin. Tahmininiz tuttu mu? Yoruma yazın, bağlantı profilde.",
       "sahneler": [
-        {"t": 0, "tur": "video", "h": "100 m² çelik ev<br><em>kaça çıkar?</em>"},
-        {"t": 3.5, "tur": "video", "h": "Çelik evin m²'si<br><em>≈17.700 TL</em>"},
-        {"t": 7.5, "tur": "video", "h": "Kaba hesap:<br><em>≈1,77 milyon TL</em>"},
-        {"t": 11.5, "tur": "son", "h": "Tahmininiz<br><em>tuttu mu?</em>"}
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "100 m² çelik ev<br><em>kaça çıkar?</em>"
+        },
+        {
+          "t": 3.5,
+          "tur": "video",
+          "h": "Çelik evin m²'si<br><em>≈17.700 TL</em>"
+        },
+        {
+          "t": 7.5,
+          "tur": "video",
+          "h": "Kaba hesap:<br><em>≈1,77 milyon TL</em>"
+        },
+        {
+          "t": 11.5,
+          "tur": "son",
+          "h": "Tahmininiz<br><em>tuttu mu?</em>"
+        }
       ],
       "altyazi": "otomatik",
       "video": {
         "ses": "seslendirme",
         "klipler": [
-          {"kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261231_055303_b647cea2-062e-4011-a13f-965f071204e3.png", "bas": 0, "bit": 3.5, "hareket": "yakinlas"}
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20261231_055303_b647cea2-062e-4011-a13f-965f071204e3.png",
+            "bas": 0,
+            "bit": 3.5,
+            "hareket": "yakinlas"
+          }
         ]
       },
-      "aciklama": "100 m² çelik ev kaça çıkar? Çelik ev fiyatları 2026: tahmin edin, cevap videoda 👇\n\n23 Aralık 2026 itibarıyla listemizdeki çelik evlerde m² fiyatının ortancası 17.705 TL. Kaba hesap: 100 m² × 17.705 TL ≈ 1,77 milyon TL. Bu yaklaşık bir hesap; model, bitiş seviyesi ve şehre göre değişir. Temel, nakliye ve montajın fiyata dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif çelik, prefabrik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² çelik ev düşünüyorsunuz?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #prefabrikev #prefabrikevfiyatları #hafifçelikev"
+      "aciklama": "100 m² çelik ev kaça çıkar? Çelik ev fiyatları 2026: tahmin edin, cevap videoda 👇\n\n23 Aralık 2026 itibarıyla listemizdeki çelik evlerde m² fiyatının ortancası 17.705 TL. Kaba hesap: 100 m² × 17.705 TL ≈ 1,77 milyon TL. Bu yaklaşık bir hesap; model, bitiş seviyesi ve şehre göre değişir. Temel, nakliye ve montajın fiyata dahil olup olmadığını teklifte yazılı sorun.\n\nPrefabrikTeklif çelik, prefabrik, konteyner ev ve tiny house fiyatlarını karşılaştırır, uygun firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: Siz kaç m² çelik ev düşünüyorsunuz?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#çelikev #çelikevfiyatları #prefabrikev #prefabrikevfiyatları #hafifçelikev",
+      "ses_url": "https://raw.githubusercontent.com/Melsey20/prefabrikteklif/main/scripts/instagram/ses/2026-12-31-aksam-1.mp3",
+      "ses": {
+        "kaynak": "elevenlabs",
+        "model": "eleven_multilingual_v2",
+        "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      }
     }
   ]
 }
