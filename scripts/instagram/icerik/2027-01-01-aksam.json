@@ -17,37 +17,21 @@
           "img": "konteyner-c-960.webp"
         },
         {
-          "sablon": "liste",
-          "koyu": true,
+          "sablon": "kontrol",
+          "koyu": false,
           "etiket": "2 / 5",
           "h": "İlana eklenen <em>6 kalem</em>",
-          "boy": 80,
+          "boy": 84,
+          "p": "İlandaki fiyat yalnızca yapının bedeli. Eski zemin betonu evle gelmez, eski ruhsat yeni arsaya taşınmaz.",
           "maddeler": [
-            [
-              "Sökme işçiliği",
-              "Tesisat ve kaplama çoğu zaman gider"
-            ],
-            [
-              "Nakliye ve vinç",
-              "Mesafe ve araç sayısına göre"
-            ],
-            [
-              "Yeni zemin",
-              "Eski beton evle gelmez"
-            ],
-            [
-              "Yeniden montaj",
-              "Söken ekip kursun"
-            ],
-            [
-              "Yenileme",
-              "Kırık panel, conta, ıslak yalıtım"
-            ],
-            [
-              "Yeni ruhsat",
-              "Eski ruhsat yeni arsaya taşınmaz"
-            ]
-          ]
+            "Sökme işçiliği",
+            "Nakliye ve vinç",
+            "Yeni zemin",
+            "Yeniden montaj",
+            "Yenileme",
+            "Yeni ruhsat"
+          ],
+          "img": "montaj-960.webp"
         },
         {
           "sablon": "liste",
