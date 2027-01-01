@@ -1,0 +1,83 @@
+{
+  "tarih": "2027-01-01",
+  "slot": "aksam",
+  "saat": "19:00",
+  "tasarimlar": [
+    {
+      "ad": "A",
+      "aciklama": "2. el prefabrik ev ucuz mu? İlan fiyatına 6 kalem eklenir: ikinci el prefabrik ev kopya kâğıdı 👇\n\nSökülüp taşınacak evde ilandaki fiyat yalnızca yapının bedeli. Sökme, nakliye ve vinç, yeni zemin, yeniden montaj, yenileme ve yeni ruhsat eklenince toplam tutar sıfır bir evin fiyatına yaklaşabilir. Kıyas için 23 Aralık 2026 itibarıyla listemizdeki sıfır evlerin ortanca m² fiyatları kartlarda.\n\nPrefabrikTeklif prefabrik ev fiyatlarını karşılaştırır, ihtiyacınızı yazdığınızda firmaların tekliflerini 72 saatte size getirir.\n\n👇 Yoruma yazın: 2. el mi, sıfır mı?\n📌 Kaydedin, ilana bakarken lazım olacak.\n🔗 Bağlantı profilde: prefabrikteklif.com.tr\n\n#prefabrikev #ikincielprefabrikev #prefabrikevfiyatları #konteynerev #tinyhouse",
+      "alt_text": "Kaydırmalı 5 kart. Kapak: 2. el ilanın fiyatına 6 kalem eklenir; sökülüp taşınacak evde arsada kurulu toplam tutarı hesaplayın. İkinci kart: ilana eklenen 6 kalem: sökme işçiliği, nakliye ve vinç, yeni zemin, yeniden montaj, yenileme ve yeni ruhsat. Üçüncü kart: sıfırın ortanca m² fiyatı, 23 Aralık 2026 itibarıyla listemizde: konteyner ev 8.929 TL, prefabrik ev 10.153 TL, bungalov 19.333 TL, tiny house 38.750 TL; konteyner evde 80 modelin 62'si 500 bin TL'nin altında. Dördüncü kart: almadan önce kontrol edin: üretici ve üretim yılı, nem ve küf izi, karkasta pas, panel ve birleşimler, çatıda akıntı izi, tesisatın yaşı, ıslanmış yalıtım, ruhsat ya da tescil. Son kart: 2. el mi, sıfır mı? Temsilî ev fotoğrafları ve PrefabrikTeklif logosu.",
+      "kartlar": [
+        {
+          "sablon": "kapak",
+          "etiket": "2. el kopya kâğıdı",
+          "h": "2. el ilanın fiyatına<br><em>6 kalem eklenir</em>",
+          "boy": 84,
+          "p": "Sökülüp taşınacak evde arsada kurulu toplam tutarı hesaplayın. Almadan önce kaydırın.",
+          "img": "konteyner-c-960.webp"
+        },
+        {
+          "sablon": "liste",
+          "koyu": true,
+          "etiket": "2 / 5",
+          "h": "İlana eklenen <em>6 kalem</em>",
+          "boy": 84,
+          "p": "İlandaki fiyat yalnızca yapının bedeli; ev arsanızda kullanılır hâle gelene kadar bunlar eklenir.",
+          "maddeler": [
+            ["Sökme işçiliği", "Tesisat ve kaplama çoğu zaman yeniden kullanılamaz"],
+            ["Nakliye ve vinç", "Mesafe ve araç sayısına göre"],
+            ["Yeni zemin", "Eski beton evle birlikte gelmez"],
+            ["Yeniden montaj", "Söken ekip kursun, sorumluluk netleşsin"],
+            ["Yenileme", "Kırık panel, conta, ıslanmış yalıtım"],
+            ["Yeni ruhsat", "Eski ruhsat yeni arsaya taşınmaz"]
+          ]
+        },
+        {
+          "sablon": "liste",
+          "etiket": "3 / 5",
+          "h": "Sıfırı ne kadar? <em>Ortanca m²</em>",
+          "boy": 80,
+          "p": "23 Aralık 2026 itibarıyla listemizde. Konteyner evde 80 modelin 62'si 500 bin TL'nin altında.",
+          "maddeler": [
+            ["Konteyner ev", "8.929 TL"],
+            ["Prefabrik ev", "10.153 TL"],
+            ["Bungalov", "19.333 TL"],
+            ["Tiny house", "38.750 TL"]
+          ]
+        },
+        {
+          "sablon": "kontrol",
+          "etiket": "4 / 5",
+          "h": "Almadan önce <em>kontrol edin</em>",
+          "boy": 84,
+          "p": "Evi mümkünse kurulu hâlde, yağmurlu bir günden sonra görün.",
+          "maddeler": [
+            "Üretici ve üretim yılı",
+            "Nem ve küf izi",
+            "Karkasta pas",
+            "Panel ve birleşimler",
+            "Çatıda akıntı izi",
+            "Tesisatın yaşı",
+            "Islanmış yalıtım",
+            "Ruhsat ya da tescil"
+          ],
+          "img": "ahsap-960.webp"
+        },
+        {
+          "sablon": "cta",
+          "etiket": "5 / 5",
+          "h": "2. el mi,<br><em>sıfır mı?</em>",
+          "boy": 84,
+          "p": "Aynı büyüklükteki sıfır evin arsanızda kurulu fiyatını görün; teklifler 72 saatte gelsin.",
+          "img": "prefabrik-c-960.webp",
+          "cipler": [
+            "Ücretsiz",
+            "{firmaSayisi} firma",
+            "{modelSayisi} model"
+          ]
+        }
+      ]
+    }
+  ],
+  "reels": []
+}
