@@ -18,7 +18,6 @@
         },
         {
           "sablon": "kontrol",
-          "koyu": false,
           "etiket": "2 / 5",
           "h": "İlana eklenen <em>6 kalem</em>",
           "boy": 84,
@@ -30,7 +29,8 @@
             "Yeniden montaj",
             "Yenileme",
             "Yeni ruhsat"
-          ]
+          ],
+          "img": "montaj-960.webp"
         },
         {
           "sablon": "liste",
