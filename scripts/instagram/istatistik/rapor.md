@@ -1,6 +1,6 @@
-# Instagram istatistik raporu — 31.12.2026 16:02
+# Instagram istatistik raporu — 01.01.2027 16:38
 
-Hesap: @prefabrik.teklif · takipçi **3.750** · gönderi 241 · son 30 günün 62 gönderisi.
+Hesap: @prefabrik.teklif · takipçi **3.805** · gönderi 242 · son 30 günün 60 gönderisi.
 
 > **İZİN YOK:** gönderi metrikleri okunamadı. META_TOKEN jetonuna `instagram_manage_insights` izni verilmeli (Meta Business Suite → İşletme ayarları → Sistem kullanıcıları → jeton oluştururken izinler).
 > Jetonun şu anki izinleri: business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_show_list, public_profile
@@ -9,8 +9,9 @@ Hesap: @prefabrik.teklif · takipçi **3.750** · gönderi 241 · son 30 günün
 
 | Tarih | Tür | Hedef | Başlık | Erişim | İzlenme | Ort. sn | Kaydet | Paylaş | Beğeni | Yorum | Profil | Takip |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 31.12 19:01 | Reels | ev arayan | [100 m² çelik ev kaça çıkar?](https://www.instagram.com/reel/DhnmzbdJHcs/) | — | — | — | — | — | 0 | 0 | — | — |
 | 30.12 19:00 | Reels | ev arayan | [Prefabrik ev ruhsatsız kurulur mu?](https://www.instagram.com/reel/DhlCApNKa5r/) | — | — | — | — | — | 1 | 0 | — | — |
-| 29.12 19:00 | Karusel | ev arayan | [602 modelden yalnızca 8'i yalıtımı yazıyor](https://www.instagram.com/p/DhidQZRmKTU/) | — | — | — | — | — | 1 | 0 | — | — |
+| 29.12 19:00 | Karusel | ev arayan | [602 modelden yalnızca 8'i yalıtımı yazıyor](https://www.instagram.com/p/DhidQZRmKTU/) | — | — | — | — | — | 2 | 0 | — | — |
 | 28.12 19:00 | Reels | ev arayan | [Prefabrik eve kredi çıkar mı? Prefabrik ev kredisi 2026: ban](https://www.instagram.com/reel/Dhf4aqshw61/) | — | — | — | — | — | 1 | 0 | — | — |
 | 27.12 19:00 | Karusel | ev arayan | [500 bin TL'ye hangi ev alınır?](https://www.instagram.com/p/DhdTqCqDTTg/) | — | — | — | — | — | 2 | 0 | — | — |
 | 26.12 19:00 | Karusel | firma | [Prefabrik ev satıyor musunuz?](https://www.instagram.com/p/Dhau2rRjGBS/) | — | — | — | — | — | 0 | 0 | — | — |
@@ -68,9 +69,6 @@ Hesap: @prefabrik.teklif · takipçi **3.750** · gönderi 241 · son 30 günün
 | 03.12 10:00 | Karusel | ev arayan | [Arsanıza kaç m² ev sığar?](https://www.instagram.com/p/DgeiyfxI8vY/) | — | — | — | — | — | 4 | 0 | — | — |
 | 02.12 19:20 | Reels | ev arayan | [Prefabrik eve ruhsat gerekir mi?](https://www.instagram.com/reel/Dgc-Co7Ni1p/) | — | — | — | — | — | 6 | 2 | — | — |
 | 02.12 19:00 | Karusel | ev arayan | [30 m² bungalov kaça çıkar?](https://www.instagram.com/p/Dgc7yh-kSnm/) | — | — | — | — | — | 1 | 0 | — | — |
-| 02.12 10:00 | Karusel | ev arayan | [Bağ evi şartları 2026'da değişti.](https://www.instagram.com/p/Dgb9_folsPp/) | — | — | — | — | — | 0 | 0 | — | — |
-| 01.12 19:20 | Reels | ev arayan | [Çelik ev soğuk olur mu?](https://www.instagram.com/reel/DgaZPyEoOUU/) | — | — | — | — | — | 4 | 0 | — | — |
-| 01.12 19:00 | Karusel | ev arayan | [Tiny house kaç m² olmalı?](https://www.instagram.com/p/DgaW_zfIBrE/) | — | — | — | — | — | 0 | 0 | — | — |
 
 <details><summary>Okunamayan metrikler</summary>
 
