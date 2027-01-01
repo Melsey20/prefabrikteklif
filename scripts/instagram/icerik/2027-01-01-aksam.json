@@ -21,28 +21,57 @@
           "koyu": true,
           "etiket": "2 / 5",
           "h": "İlana eklenen <em>6 kalem</em>",
-          "boy": 84,
-          "p": "İlandaki fiyat yalnızca yapının bedeli; ev arsanızda kullanılır hâle gelene kadar bunlar eklenir.",
+          "boy": 80,
           "maddeler": [
-            ["Sökme işçiliği", "Tesisat ve kaplama çoğu zaman yeniden kullanılamaz"],
-            ["Nakliye ve vinç", "Mesafe ve araç sayısına göre"],
-            ["Yeni zemin", "Eski beton evle birlikte gelmez"],
-            ["Yeniden montaj", "Söken ekip kursun, sorumluluk netleşsin"],
-            ["Yenileme", "Kırık panel, conta, ıslanmış yalıtım"],
-            ["Yeni ruhsat", "Eski ruhsat yeni arsaya taşınmaz"]
+            [
+              "Sökme işçiliği",
+              "Tesisat ve kaplama çoğu zaman gider"
+            ],
+            [
+              "Nakliye ve vinç",
+              "Mesafe ve araç sayısına göre"
+            ],
+            [
+              "Yeni zemin",
+              "Eski beton evle gelmez"
+            ],
+            [
+              "Yeniden montaj",
+              "Söken ekip kursun"
+            ],
+            [
+              "Yenileme",
+              "Kırık panel, conta, ıslak yalıtım"
+            ],
+            [
+              "Yeni ruhsat",
+              "Eski ruhsat yeni arsaya taşınmaz"
+            ]
           ]
         },
         {
           "sablon": "liste",
           "etiket": "3 / 5",
-          "h": "Sıfırı ne kadar? <em>Ortanca m²</em>",
-          "boy": 80,
+          "h": "Sıfırı ne kadar?<br><em>Ortanca m² fiyatı</em>",
+          "boy": 76,
           "p": "23 Aralık 2026 itibarıyla listemizde. Konteyner evde 80 modelin 62'si 500 bin TL'nin altında.",
           "maddeler": [
-            ["Konteyner ev", "8.929 TL"],
-            ["Prefabrik ev", "10.153 TL"],
-            ["Bungalov", "19.333 TL"],
-            ["Tiny house", "38.750 TL"]
+            [
+              "Konteyner ev",
+              "8.929 TL"
+            ],
+            [
+              "Prefabrik ev",
+              "10.153 TL"
+            ],
+            [
+              "Bungalov",
+              "19.333 TL"
+            ],
+            [
+              "Tiny house",
+              "38.750 TL"
+            ]
           ]
         },
         {
