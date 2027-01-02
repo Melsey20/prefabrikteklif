@@ -1,0 +1,62 @@
+{
+  "tarih": "2027-01-02",
+  "slot": "aksam",
+  "saat": "19:00",
+  "seri": "kemal-usta",
+  "bolum": 1,
+  "not": "Cumartesi: haftanın firma içeriği, İNSANLI MİNİ HİKÂYE firma versiyonu, Kemal Usta · Bölüm 1. Performans: son 7 günde en çok erişen insanlı hikâye (30.12 Elif ile Murat, 612). 26.12 firma karuseli 'Prefabrik ev satıyor musunuz?' hook'unu kullandı → bugün 'Prefabrik ev mi üretiyorsunuz?'. Bilgiler konular.md 'Söylenebilenler' ve firma-kayit.astro kampanya kutusundan (kampanya aktif). Ücret yok, bekleyen müşteri sayısı yazılmadı (22 Kasım değeri eski). Görüntü: ücretsiz yol (Higgsfield Soul v2 + video.sh hareket); Veo denenmedi (kredi 0, anahtarda Veo yok).",
+  "tasarimlar": [],
+  "reels": [
+    {
+      "sure": 16,
+      "seslendirme": "Prefabrik ev mi üretiyorsunuz? Kemal Usta da öyle, ama müşteri aramıyor. Talep panele il, ev tipi, metrekare ve bütçeyle düşüyor. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi illere hizmet veriyorsunuz? Başvuru bağlantısı profilde.",
+      "sahneler": [
+        {
+          "t": 0,
+          "tur": "video",
+          "h": "Prefabrik ev mi<br><em>üretiyorsunuz?</em>"
+        },
+        {
+          "t": 4,
+          "tur": "video",
+          "h": "Talep panele düşer:<br><em>il, m², bütçe</em>"
+        },
+        {
+          "t": 8,
+          "tur": "video",
+          "h": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>"
+        },
+        {
+          "t": 12,
+          "tur": "son",
+          "h": "Hangi illere<br><em>hizmet veriyorsunuz?</em>"
+        }
+      ],
+      "altyazi": "otomatik",
+      "video": {
+        "ses": "seslendirme",
+        "klipler": [
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055435_276a67d3-e2f4-4861-a794-c1e15138eb23.png",
+            "bas": 0,
+            "bit": 4,
+            "hareket": "yakinlas"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055332_fd8f4d17-9796-41e9-8853-36683129d2d7.png",
+            "bas": 0,
+            "bit": 4,
+            "hareket": "sola"
+          },
+          {
+            "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055350_44d2ab69-1412-4594-8fa0-71ac1acf54ef.png",
+            "bas": 0,
+            "bit": 4,
+            "hareket": "uzaklas"
+          }
+        ]
+      },
+      "aciklama": "Prefabrik ev mi üretiyorsunuz? Prefabrik ev firmaları için müşteri talepleri panele geliyor 👇\nKemal Usta'nın atölyesi · Bölüm 1\n\nKemal Usta çelik ve prefabrik ev üretiyor; müşteri peşinde koşmak yerine talepleri panelinden görüyor. Talep il, ev tipi, m², bütçe ve arsa durumuyla gelir; yalnızca hizmet verdiğiniz illerden ve ürettiğiniz yapı tiplerinden. Kayıt telefondan birkaç dakika sürer, vergi levhası yeter, kart bilgisi istenmez. Açılış kampanyası: ilk 50 firmaya 1 ay ücretsiz.\n\nPrefabrikTeklif prefabrik, çelik, konteyner ev ve tiny house fiyatlarını karşılaştırır, ev arayanlara uygun firmaların tekliflerini 72 saatte getirir.\n\n👇 Yoruma yazın: Hangi illere hizmet veriyorsunuz?\n🎬 Görüntüler yapay zekâ ile üretilmiş temsili görüntülerdir.\n👉 Ücretsiz başvuru: prefabrikteklif.com.tr/firmalar-icin\n\n#prefabrikev #prefabrikevüreticileri #prefabrikevfirmaları #çelikev"
+    }
+  ]
+}
