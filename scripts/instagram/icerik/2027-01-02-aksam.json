@@ -8,7 +8,7 @@
   "tasarimlar": [],
   "reels": [
     {
-      "sure": 16,
+      "sure": 18.48,
       "seslendirme": "Prefabrik ev mi üretiyorsunuz? Kemal Usta da öyle, ama müşteri aramıyor. Talep panele il, ev tipi, metrekare ve bütçeyle düşüyor. Vergi levhası yeter, kart bilgisi yok, ilk ay ücretsiz. Hangi illere hizmet veriyorsunuz? Başvuru bağlantısı profilde.",
       "sahneler": [
         {
@@ -17,17 +17,17 @@
           "h": "Prefabrik ev mi<br><em>üretiyorsunuz?</em>"
         },
         {
-          "t": 4,
+          "t": 5.5,
           "tur": "video",
           "h": "Talep panele düşer:<br><em>il, m², bütçe</em>"
         },
         {
-          "t": 8,
+          "t": 10.0,
           "tur": "video",
           "h": "Vergi levhası yeter,<br><em>ilk ay ücretsiz</em>"
         },
         {
-          "t": 12,
+          "t": 14.1,
           "tur": "son",
           "h": "Hangi illere<br><em>hizmet veriyorsunuz?</em>"
         }
@@ -39,19 +39,19 @@
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055435_276a67d3-e2f4-4861-a794-c1e15138eb23.png",
             "bas": 0,
-            "bit": 4,
+            "bit": 5.5,
             "hareket": "yakinlas"
           },
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055332_fd8f4d17-9796-41e9-8853-36683129d2d7.png",
             "bas": 0,
-            "bit": 4,
+            "bit": 4.5,
             "hareket": "sola"
           },
           {
             "kaynak": "https://d8j0ntlcm91z4.cloudfront.net/user_30UbJTlDaBCR9kubjuKxPtTAw67/hf_20270102_055350_44d2ab69-1412-4594-8fa0-71ac1acf54ef.png",
             "bas": 0,
-            "bit": 4,
+            "bit": 4.1,
             "hareket": "uzaklas"
           }
         ]
@@ -62,6 +62,11 @@
         "kaynak": "elevenlabs",
         "model": "eleven_multilingual_v2",
         "voice_id": "IuRRIAcbQK5AQk1XevPj"
+      },
+      "altyazi_duzelt": {
+        "Taleb": "Talep",
+        "levası": "levhası",
+        "öyle": "öyle,"
       }
     }
   ]
